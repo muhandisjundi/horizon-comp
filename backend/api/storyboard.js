@@ -1,0 +1,35 @@
+// POST /api/storyboard — Agent 1 "Sutradara": PDF → storyboard.
+// Menerima multipart/form-data dengan field "pdf". PDF hanya diproses di memori,
+// tidak disimpan di server.
+//
+// STATUS: kerangka. Penerimaan & pemeriksaan PDF sudah jalan; pemanggilan agent
+// menunggu skema storyboard (langkah berikutnya).
+import { HttpError, json, withApi } from '../lib/http.js'
+
+// Batas body fungsi Vercel ±4,5 MB; sisakan ruang untuk overhead multipart.
+const MAX_PDF_BYTES = 4 * 1024 * 1024
+
+async function readPdf(request) {
+  const type = request.headers.get('content-type') || ''
+  if (!type.startsWith('multipart/form-data')) throw new HttpError(415, 'Kirim PDF sebagai multipart/form-data dengan field "pdf".')
+  const form = await request.formData()
+  const file = form.get('pdf')
+  if (!file || typeof file === 'string') throw new HttpError(400, 'Field "pdf" tidak ditemukan.')
+  if (file.size > MAX_PDF_BYTES) throw new HttpError(413, 'PDF terlalu besar (maks. 4 MB).')
+  const bytes = new Uint8Array(await file.arrayBuffer())
+  // Cek tanda tangan berkas, bukan hanya nama/MIME dari klien.
+  if (new TextDecoder().decode(bytes.subarray(0, 5)) !== '%PDF-') throw new HttpError(400, 'Berkas bukan PDF.')
+  return { name: file.name, bytes }
+}
+
+const api = withApi(async (request) => {
+  const pdf = await readPdf(request)
+  // TODO: jalankan agent Sutradara dengan runAgentModel(cfg.agents.sutradara, ...)
+  return json(
+    { error: 'Agent Sutradara belum diimplementasikan.', received: { name: pdf.name, bytes: pdf.bytes.length } },
+    501,
+  )
+})
+
+export const POST = api.handle
+export const OPTIONS = api.OPTIONS

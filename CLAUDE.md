@@ -1,0 +1,107 @@
+# CLAUDE.md — Proyek lomba Horizon 2026 (Web Development, "Crack the Egg")
+
+Dokumen serah terima proyek. Baca seluruhnya sebelum mulai. Bahasa komunikasi dengan pemilik proyek: **Bahasa Indonesia**.
+
+## 0. Aturan kerja dengan pemilik proyek
+- **Jangan pernah `git push`.** Pemilik proyek yang melakukan push sendiri. Commit hanya bila diminta.
+- **Setiap kali mengedit, jelaskan file apa yang diubah dan untuk apa.**
+- Banyak sesi berupa **diskusi arah produk**, bukan hanya update kode. Saat pemilik proyek bertanya atau melempar ide, diskusikan dulu (pendapat, untung-rugi, pertanyaan balik), jangan langsung mengubah kode kecuali diminta.
+
+## 1. Lomba dan aturan (dari guidebook)
+- Tema "Crack the Egg": kompetisi pemecahan kasus, membuat **website responsive** untuk SDG 4 (pendidikan berkualitas).
+- Sub-tema (pilih satu): (1) pendidikan inklusif untuk ABK, atau (2) **platform pembelajaran digital interaktif lewat visualisasi dan simulasi** ← proyek ini masuk sub-tema 2.
+- Tim 1–3 orang, 1 karya. Karya harus orisinal. **Template instan (WordPress/Wix dsb.) dilarang.**
+- AI boleh dipakai, tapi pengembang bertanggung jawab: etis, melindungi data dan privasi pengguna, tanpa celah keamanan, bebas pelanggaran hak cipta.
+- Karya harus **ready to use / sudah di-deploy** (disarankan Netlify atau Vercel).
+- Pengumpulan: tautan repo GitHub + tautan hosting. Repo wajib punya `README.md` berisi: latar belakang, tujuan, fitur, tech stack, cara penggunaan.
+- Jadwal di guidebook: pengerjaan 18–25 Nov 2026, pengumpulan 25 Nov 2026 23.59 WIB, penjurian 28 Nov. Pemilik proyek menyebut waktu pengerjaan sampai Desember → jadwal sebenarnya **perlu dikonfirmasi ke panitia**. Kriteria penilaian tidak ada di guidebook.
+
+## 2. Konsep produk
+Pengguna mengunggah materi (PDF) → sistem membaca dan membongkar materi → menentukan latar, karakter, alur, dan transisi antar scene → menulis naskah/dialog → menyuarakan → memutar **video animasi 2D interaktif langsung di browser** (bukan merender file video).
+
+Rumusan masalah: materi belajar umumnya PDF padat teks yang sulit dipahami; guru jarang punya waktu/kemampuan membuat media visual interaktif.
+
+Referensi gaya: Reel Skill (maskot tetap + panggung berganti), Ferron Labs (grafik interaktif + maskot), video beton jembatan dan Geotextiles (ilustrasi datar 2D, latar berganti). Target kualitas: 2D datar, bukan 3D.
+
+## 3. Keputusan yang sudah diambil
+- **Maskot pengajar tetap: "Profesor Juna".** Menggantikan Telu (maskot telur di prototipe). **Bentuknya bukan telur lagi; desain belum ditentukan.** Kode saat ini masih memakai Telu (`TELU_ID = 'telu'`, komponen `Telu`) dan perlu diganti setelah desain Profesor Juna ada. Yang berubah per materi: latar, properti, tokoh tambahan, isi papan tulis.
+- **Tidak merender video.** Animasi SVG diputar di browser. Kamera sinematik ditiru dengan pan/zoom layer. Alasan: interaktivitas (slider, klik, kuis) adalah inti sub-tema; text-to-video AI mahal, lambat, tokoh tidak konsisten, dan tidak interaktif.
+- **AI memilih dan menyusun, tidak menulis kode animasi.** AI mengembalikan JSON yang divalidasi zod, lalu pemutar merender dari pustaka aset buatan developer. Objek yang tidak ada di pustaka boleh digambar AI sebagai SVG sederhana, **disaring (whitelist tag, tanpa skrip/ref eksternal)** lalu di-cache.
+- **Dua agent (workflow 2 tahap dengan peran tetap, bukan agent otonom):**
+  - **Agent 1 "Sutradara"**: membaca PDF langsung → **storyboard** terstruktur (JSON, divalidasi zod): ringkasan materi, tujuan belajar, daftar scene beserta konsep, latar, tokoh, metafora, transisi ke scene berikutnya, garis besar dialog, ide interaksi, kuis, halaman sumber. Wajib diberi **katalog pustaka aset** di prompt agar hanya memilih yang bisa dirender. Model direncanakan **Gemini** (nama model persis belum dipastikan).
+  - **Agent 2 "Animator"**: storyboard + nomor scene → **JSON scene** (skema `scene.js`). Dipanggil **per scene, paralel**; scene 1 dipanggil duluan dan langsung diputar. Model **Claude Opus** (`claude-opus-5-5`), memakai structured outputs + validasi zod, perbaikan sekali bila gagal, lalu tampilan cadangan.
+  - Model tiap agent **diatur lewat konfigurasi/env**, dengan **cadangan** (mis. Agent 1 jatuh ke Claude bila Gemini gagal/kuota habis).
+  - **Tanpa tinjauan storyboard oleh pengguna**: unggah → storyboard → animasi langsung. Storyboard boleh ditampilkan di panel "proses AI" untuk juri.
+  - **Jumlah scene: 5–9 per materi, ditentukan Agent 1 sesuai kerumitan, maksimal 13** (skema storyboard: min 3, maks 13).
+- **Workflow disimpan sebagai kode di repo** (bukan n8n/Make): juri harus bisa melihat kodenya dan tidak boleh ada layanan pihak ketiga yang bisa mati saat penilaian. Endpoint serverless: `/api/storyboard`, `/api/scene`, `/api/tts`. Urutan panggilan diatur frontend sehingga tiap fungsi berumur pendek (aman dari batas waktu serverless); Agent 1 memakai streaming.
+- **Backend: JavaScript** (Node), agar skema zod dan katalog aset dipakai bersama frontend dan backend.
+- **API key hanya di sisi server** (environment variable di Vercel: `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`), beri rate limit.
+- **Suara: ElevenLabs direncanakan**, dengan fallback Web Speech API.
+  - Free plan: sekitar 10 ribu kredit/bulan (~10 menit TTS), tanpa lisensi komersial dan wajib atribusi; Starter ~$6/bulan memberi lisensi komersial dan 30 ribu kredit.
+  - Rencana: audio materi demo di-pre-generate; unggahan pengguna pakai ElevenLabs bila kuota ada, otomatis jatuh ke Web Speech bila habis/gagal; cache audio per kalimat.
+  - **Dukungan TTS bahasa Indonesia belum diverifikasi.**
+- Stack frontend: **React + Vite + Tailwind CSS**, SVG untuk visual, zod untuk validasi.
+- Privasi: jangan simpan PDF di server; README harus menyebut bahwa isi PDF dikirim ke penyedia AI (**Google dan Anthropic**); tanpa login; progres dan cache hasil di IndexedDB/localStorage.
+
+## 4. Alur pipeline (target)
+1. Unggah PDF di browser → kirim ke `/api/storyboard`.
+2. **Agent 1 (Sutradara)** membaca PDF → storyboard (validasi zod).
+3. **Agent 2 (Animator)** per scene: scene 1 dulu, lalu sisanya paralel → JSON scene (validasi zod; perbaiki sekali; gagal → tampilan cadangan).
+4. TTS per baris dialog.
+5. Pemutar: subtitle, kontrol, transisi antar scene, jeda untuk eksplorasi dan kuis. Jawaban benar memberi efek bintang.
+6. Cache hasil berdasarkan hash PDF. Materi demo untuk juri disimpan sebagai JSON statis di repo (hemat kuota API).
+
+## 5. Struktur repo dan status
+```
+CLAUDE.md
+frontend/      React + Vite + Tailwind (sudah jalan)
+  prototypes/  HTML mandiri: v1 (grafik Transformer), v2 (karakter+dialog), v3 (tiga materi, paling penting)
+  sample/      PPTX materi contoh (Deep Learning Session 6: Transformers) untuk uji pipeline
+  src/library/ pustaka aset: latar, properti, tokoh (Telu, Figure), papan tulis (LineChart, Timeline, FlowChain)
+  src/schema/scene.js  skema zod scene + parseScene (cek referensi silang)
+  src/player/  renderer yang membaca JSON scene
+  src/scenes/  3 materi demo (beton, sejarah, sains) dalam JSON
+backend/       Node ≥22, ES module; dideploy sebagai project Vercel terpisah (root backend/)
+  api/         satu file = satu endpoint (export GET/POST/OPTIONS, format Web Request/Response)
+    health.js      cek konfigurasi (tanpa menampilkan isi kunci)
+    storyboard.js  Agent 1: terima & periksa PDF (maks 4 MB) — pemanggilan agent belum
+    scene.js       Agent 2: terima {storyboard, index} — pemanggilan agent belum
+  lib/config.js    satu-satunya pembaca env; model per agent berformat provider:model + cadangan
+  lib/http.js      CORS (hanya ALLOWED_ORIGINS), rate limit di memori per instans, error aman
+  lib/llm/         claude.js & gemini.js (antarmuka sama: PDF opsional + skema zod → JSON),
+                   index.js (model utama → cadangan, validasi zod, perbaikan sekali)
+  dev-server.js    server lokal yang menjalankan api/*.js seperti Vercel (npm run dev, port 3001)
+  scripts/check-config.js  periksa .env tanpa memanggil API (npm run check)
+  .env.example     daftar variabel; .env tidak pernah di-commit
+```
+Sudah selesai: pustaka v3 dipecah menjadi modul React, skema zod scene, renderer JSON, 3 demo lolos validasi; kerangka backend (endpoint, CORS, rate limit, lapisan LLM dua provider) teruji lokal dengan env palsu.
+Belum: skema storyboard, lapisan "lesson" (banyak scene + transisi), folder bersama untuk skema/katalog, prompt dan isi agent, uji panggilan API sungguhan (Gemini & Claude), unggah PDF dari frontend, TTS, deploy, README lomba, maskot Profesor Juna (id `telu` → `juna`).
+
+### Skema scene (dasar `frontend/src/schema/scene.js`)
+```
+{ background: 'konstruksi'|'sejarah'|'alam',
+  props:[{asset, x, y, scale?}],
+  extras:[{id, name, x, y, scale, expr, tag, fig:{skin, hair:{style:'short'|'long'|'none',color}, hat:'none'|'helm'|'peci', top, bottom, vest?, labcoat?, item:'none'|'clipboard'|'flag'|'beaker'}}],
+  board:{type:'LineChart'|'Timeline'|'FlowChain', title, note, ...spesifik komponen},
+  lines:[{who, expr:'neutral'|'happy'|'confused'|'surprised'|'think', other?, text, act?:[{op:'showBoard'|'point'|'rest'|'setSlider'|'highlight'|'hop', ...}]}],
+  explore:'teks instruksi eksplorasi',
+  quiz:{q, opts:[], ans, ok, no} }
+```
+Angka di papan tulis **dihitung oleh kode** (`frontend/src/lib/compute.js`, mis. `f:{kind:'abrams'}`), bukan ditulis AI. Di v1, cara ini menemukan angka yang tidak cocok di slide sumber (slide 30, baris "am": materi menulis [0.175, 0.319, 0.506], hitung ulang [0.163, 0.297, 0.541]).
+
+## 6. Langkah berikutnya
+1. Siapkan `backend/` (Node, struktur agent) dan **pindahkan skema + katalog ke folder bersama** agar dipakai frontend dan backend.
+2. Rancang **skema storyboard** (kontrak Agent 1 → Agent 2) dan **lapisan lesson** (banyak scene + transisi) di skema dan pemutar.
+3. Tulis prompt Sutradara dan Animator; uji dengan `frontend/sample/` dan 1–2 PDF lain.
+4. Endpoint serverless + rate limit + cache; deploy ke Vercel sejak awal.
+5. Desain dan ganti maskot menjadi Profesor Juna.
+6. Perbanyak pustaka (latar, properti, komponen: grafik batang, tabel, diagram), lalu integrasi TTS.
+7. Tulis README sesuai syarat lomba, cantumkan sumber/lisensi aset (aset digambar sendiri dengan SVG).
+
+## 7. Hal yang belum diputuskan
+- Nama model Gemini persis untuk Agent 1 (pastikan bisa membaca PDF dan mendukung output JSON terstruktur).
+- Desain visual Profesor Juna.
+- Plan ElevenLabs (free vs Starter) dan apakah suara bahasa Indonesia memadai.
+- Jadwal pengumpulan sebenarnya (25 Nov vs Desember).
+- **Batas ukuran PDF**: body fungsi Vercel ±4,5 MB, jadi saat ini PDF dibatasi 4 MB. Bila materi sering lebih besar, perlu cara unggah lain (mis. unggah langsung ke penyimpanan, lalu backend membacanya).
+- Apakah output JSON Gemini menerima skema hasil `z.toJSONSchema` (mis. `$ref`) — belum diuji dengan API sungguhan.

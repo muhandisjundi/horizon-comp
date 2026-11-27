@@ -1,0 +1,19 @@
+{
+  "name": "horizon-backend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Backend pipeline 2 agent (Sutradara + Animator) untuk Crack the Egg",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env dev-server.js",
+    "check": "node --env-file-if-exists=.env scripts/check-config.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@google/genai": "^3.6.1",
+    "zod": "^4.6.7"
+  }
+}
