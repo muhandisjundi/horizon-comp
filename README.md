@@ -1,1 +1,1 @@
-# horizon-comp
+# studywithjuna

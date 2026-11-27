@@ -1,0 +1,198 @@
+{
+  "key": "beton",
+  "tab": "Konstruksi",
+  "sub": "Beton",
+  "source": "catatan teknik sipil (contoh)",
+  "background": "konstruksi",
+  "props": [
+    {
+      "asset": "crane",
+      "x": 70,
+      "y": 412
+    },
+    {
+      "asset": "pillar",
+      "x": 800,
+      "y": 412
+    },
+    {
+      "asset": "cone",
+      "x": 250,
+      "y": 470
+    },
+    {
+      "asset": "mixer",
+      "x": 440,
+      "y": 482
+    },
+    {
+      "asset": "bricks",
+      "x": 620,
+      "y": 480
+    },
+    {
+      "asset": "cloud",
+      "x": 560,
+      "y": 46
+    }
+  ],
+  "extras": [
+    {
+      "id": "anto",
+      "name": "Pak Anto",
+      "x": 846,
+      "y": 428,
+      "scale": 1.18,
+      "expr": "neutral",
+      "tag": "#F2B134",
+      "fig": {
+        "skin": "#E3B58A",
+        "hair": {
+          "style": "short",
+          "color": "#2B2118"
+        },
+        "hat": "helm",
+        "top": "#4A7FBF",
+        "bottom": "#3B4A66",
+        "vest": true,
+        "item": "clipboard"
+      }
+    }
+  ],
+  "board": {
+    "type": "LineChart",
+    "title": "Kuat tekan beton vs rasio air-semen",
+    "note": "Kurva ilustrasi (hukum Abrams), bukan hasil uji.",
+    "f": {
+      "kind": "abrams",
+      "A": 100,
+      "B": 14
+    },
+    "x": {
+      "min": 0.3,
+      "max": 0.8,
+      "label": "rasio w/c",
+      "step": 0.1
+    },
+    "y": {
+      "min": 0,
+      "max": 50,
+      "label": "kuat tekan (MPa)",
+      "unit": "MPa",
+      "step": 10
+    },
+    "zones": [
+      {
+        "from": 0.3,
+        "to": 0.4,
+        "label": "kental",
+        "color": "#FCE7B8"
+      },
+      {
+        "from": 0.4,
+        "to": 0.55,
+        "label": "ideal",
+        "color": "#D5ECEF"
+      },
+      {
+        "from": 0.55,
+        "to": 0.8,
+        "label": "encer",
+        "color": "#FADBD2"
+      }
+    ],
+    "slider": {
+      "label": "w/c",
+      "min": 0.3,
+      "max": 0.8,
+      "start": 0.4
+    }
+  },
+  "lines": [
+    {
+      "who": "anto",
+      "expr": "confused",
+      "other": "happy",
+      "text": "Telu, mandor bilang jangan kebanyakan air waktu mengaduk beton. Bukannya air bikin adukan gampang dituang?"
+    },
+    {
+      "who": "telu",
+      "expr": "happy",
+      "other": "confused",
+      "text": "Betul, air membuat adukan lebih encer dan mudah dikerjakan. Tapi ada harganya. Lihat papan ini.",
+      "act": [
+        {
+          "op": "showBoard"
+        },
+        {
+          "op": "point"
+        }
+      ]
+    },
+    {
+      "who": "telu",
+      "expr": "happy",
+      "other": "think",
+      "text": "Perbandingan air terhadap semen disebut w/c. Makin besar w/c, makin lemah beton setelah mengeras."
+    },
+    {
+      "who": "anto",
+      "expr": "surprised",
+      "other": "neutral",
+      "text": "Jadi kalau airnya kebanyakan, jembatan bisa jadi rapuh?!",
+      "act": [
+        {
+          "op": "rest"
+        }
+      ]
+    },
+    {
+      "who": "telu",
+      "expr": "neutral",
+      "other": "confused",
+      "text": "Air yang berlebih menguap dan meninggalkan rongga kecil di dalam beton. Rongga itulah yang melemahkannya."
+    },
+    {
+      "who": "telu",
+      "expr": "happy",
+      "other": "surprised",
+      "text": "Coba perhatikan kurvanya turun saat w/c dinaikkan.",
+      "act": [
+        {
+          "op": "point"
+        },
+        {
+          "op": "setSlider",
+          "to": 0.7
+        }
+      ]
+    },
+    {
+      "who": "anto",
+      "expr": "happy",
+      "other": "happy",
+      "text": "Oke, mulai sekarang airnya aku takar. Ngaduknya jadi ada hitungannya!",
+      "act": [
+        {
+          "op": "rest"
+        },
+        {
+          "op": "hop"
+        }
+      ]
+    }
+  ],
+  "explore": "Geser w/c di papan tulis dari 0,30 sampai 0,80 dan lihat kuat tekannya, lalu lanjutkan.",
+  "quiz": {
+    "q": "Apa efek menambah air berlebihan pada campuran beton?",
+    "opts": [
+      "Kuat tekan menurun karena rongga bertambah",
+      "Beton jadi lebih kuat karena lebih basah",
+      "Tidak ada pengaruh pada kekuatan",
+      "Beton mengeras lebih cepat"
+    ],
+    "ans": 0,
+    "ok": "Air berlebih menguap dan meninggalkan rongga, sehingga beton menjadi lebih lemah dan kurang awet.",
+    "no": "Lihat lagi kurvanya: saat w/c naik, ke mana arah kuat tekannya?"
+  }
+}

@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  @apply bg-bg font-sans text-ink;
+}
+
+/* ---------- Teks di dalam SVG panggung ---------- */
+.stage text {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  fill: #2b2118;
+}
+.stage .t12 { font-size: 12px; font-weight: 600; }
+.stage .t14 { font-size: 14px; font-weight: 500; }
+.stage .t16 { font-size: 16px; font-weight: 600; }
+.stage .t18 { font-size: 18px; font-weight: 700; }
+.stage .mono { font-family: 'JetBrains Mono', monospace !important; }
+.stage .b { font-weight: 800; }
+.stage .muted { fill: #857a6c; }
+.stage .click { cursor: pointer; }
+
+/* ---------- Animasi tokoh ---------- */
+.bob { animation: none; }
+.talking .bob { animation: bob 0.5s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.mt { display: none; transform-box: fill-box; transform-origin: center; }
+.talking .mt { display: block; animation: talk 0.26s ease-in-out infinite alternate; }
+.talking .ms { display: none; }
+@keyframes talk { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+
+/* ---------- Animasi properti & latar ---------- */
+.drift { animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(-18px); } to { transform: translateX(22px); } }
+.hook { animation: hook 3.2s ease-in-out infinite alternate; }
+@keyframes hook { from { transform: translateY(0); } to { transform: translateY(46px); } }
+.trolley { animation: trolley 6s ease-in-out infinite alternate; }
+@keyframes trolley { from { transform: translateX(0); } to { transform: translateX(70px); } }
+.rise { animation: rise 2.2s ease-in infinite; }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translateY(-34px); opacity: 0; } }
+.kb { animation: kb 26s ease-in-out infinite alternate; transform-origin: 480px 270px; }
+@keyframes kb { from { transform: scale(1); } to { transform: scale(1.05); } }
+
+.paused .bob, .paused .mt, .paused .drift, .paused .hook, .paused .trolley, .paused .rise, .paused .kb {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb, .drift, .hook, .trolley { animation: none; }
+}
+
+@keyframes capIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }

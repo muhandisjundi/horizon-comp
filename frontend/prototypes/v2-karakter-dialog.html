@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh Video Interaktif dengan Karakter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F0E4;--paper:#FFFDF8;--ink:#2B2118;--muted:#857A6C;--line:#E4DACA;--yolk:#F2B134;--teal:#2A7F8E;--coral:#E0684B;--frame:#1F1913}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.file{font-size:12px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.file b{color:var(--ink);font-weight:600}
+.player{background:var(--frame);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -20px rgba(43,33,24,.5)}
+.screen{position:relative;aspect-ratio:16/9;background:#F3E7D0}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(255,253,248,.88);backdrop-filter:blur(2px);z-index:2;text-align:center;padding:20px}
+.start h1{margin:0;font-size:clamp(20px,3.6vw,36px);font-weight:800}
+.start p{margin:0;color:var(--muted);font-size:clamp(13px,1.7vw,16px);max-width:540px}
+.bigplay{border:0;background:var(--ink);color:#fff;font:700 16px 'Plus Jakarta Sans',sans-serif;padding:14px 26px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.below{background:var(--frame);color:#F7EFE2;min-height:112px;padding:14px 20px;display:flex;align-items:center}
+.capbox{display:flex;gap:14px;align-items:flex-start;width:100%}
+.who{flex:none;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;margin-top:3px;color:var(--ink);background:var(--yolk)}
+.who.bima{background:#8DB7E8}
+#cap{margin:0;font-size:clamp(15px,2vw,19px);line-height:1.5;font-weight:500}
+.panel{width:100%;display:none}.panel.on{display:block}
+.panel .q{font-weight:700;font-size:clamp(15px,1.9vw,18px);margin:0 0 10px}
+.panel .hint{color:#CDBFA9;font-size:14px;margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt,.go{border:1px solid #5A4D3E;background:#2C241C;color:#F7EFE2;font:600 14px 'Plus Jakarta Sans',sans-serif;padding:9px 14px;border-radius:10px;cursor:pointer}
+.opt:hover{border-color:var(--yolk)}.opt.ok{background:#245E3A;border-color:#3E9A60}.opt.no{background:#5E2A24;border-color:#A2473B}.opt:disabled{cursor:default}
+.go{background:var(--yolk);color:var(--ink);border-color:var(--yolk)}
+.fb{margin:10px 0 0;font-size:14px;line-height:1.5;color:#E9DCC6}.fb b{color:#fff}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.progress{display:flex;gap:3px;padding:0 20px;background:var(--frame)}
+.seg{flex:1;height:6px;background:#3A3027;border-radius:3px;overflow:hidden;cursor:pointer;position:relative}
+.seg i{position:absolute;inset:0;background:var(--yolk);transform-origin:left;transform:scaleX(0)}
+.controls{display:flex;align-items:center;gap:8px;padding:10px 14px 14px;background:var(--frame);color:#E9DCC6}
+.cbtn{width:38px;height:38px;border-radius:50%;border:0;background:#2C241C;color:#F7EFE2;cursor:pointer;display:grid;place-items:center}
+.cbtn.main{background:var(--yolk);color:var(--ink)}
+.ctitle{flex:1;font-size:13px;color:#CDBFA9;padding:0 6px}.ctitle b{color:#fff}
+.pill{border:1px solid #4A3E31;background:transparent;color:#F7EFE2;font:600 12px 'Plus Jakarta Sans',sans-serif;border-radius:999px;padding:6px 10px;cursor:pointer}
+.card{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2{margin:0 0 4px;font-size:15px}.card p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6}
+.gallery{display:flex;gap:10px;flex-wrap:wrap}
+.gitem{text-align:center;font-size:11px;color:var(--muted);font-weight:600}
+.gitem svg{width:78px;height:96px;display:block;background:#F3E7D0;border-radius:10px;margin-bottom:4px}
+pre#json{margin:0;background:#1F1913;color:#E9DCC6;border-radius:10px;padding:14px;font:12px/1.65 'JetBrains Mono',monospace;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto}
+.jl{display:block;border-radius:4px;padding:0 4px;margin:0 -4px}.jl.on{background:#4A3A1C;color:#FFE19A}
+.k{color:#8DD0DC}
+svg text{font-family:'Plus Jakarta Sans',system-ui,sans-serif;fill:var(--ink)}
+.t12{font-size:12px;font-weight:600}.t14{font-size:14px;font-weight:500}.t16{font-size:16px;font-weight:600}.t18{font-size:18px;font-weight:700}
+.mono{font-family:'JetBrains Mono',monospace!important}.b{font-weight:800}.muted{fill:var(--muted)}
+.bob{animation:none}.talking .bob{animation:bob .5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.mt{display:none;transform-box:fill-box;transform-origin:center}
+.talking .mt{display:block;animation:talk .26s ease-in-out infinite alternate}
+.talking .ms{display:none}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.paused .bob,.paused .mt{animation-play-state:paused}
+.click{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Crack the Egg · Prototipe v2<small>Versi karakter dan latar: scene digerakkan oleh JSON</small></div>
+    <div class="file">Materi: <b>TLM Deep Learning · Session 6</b> · slide 25</div>
+  </header>
+
+  <div class="player" id="player">
+    <div class="screen">
+      <svg id="stage" viewBox="0 0 960 540" aria-label="Video animasi dengan karakter">
+        <g id="bg"></g><g id="actors"></g><g id="fx"></g>
+      </svg>
+      <div class="start" id="start">
+        <h1>Kenapa skor attention dibagi √d_k?</h1>
+        <p>Telu dan Bima berdialog di kelas. Narasi tampil sebagai subtitle. Di akhir ada eksplorasi di papan tulis dan satu kuis.</p>
+        <button class="bigplay" id="startBtn"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16z" fill="currentColor"/></svg>Mulai menonton</button>
+      </div>
+    </div>
+    <div class="below">
+      <div class="capbox" id="capbox"><div class="who" id="who">Telu</div><p id="cap">&nbsp;</p></div>
+      <div class="panel" id="panel"></div>
+    </div>
+    <div class="progress" id="progress"></div>
+    <div class="controls">
+      <button class="cbtn main" id="playBtn" aria-label="Putar atau jeda"></button>
+      <button class="cbtn" id="replayBtn" aria-label="Ulang" title="Ulang"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1M2.5 2.5v3h3"/></svg></button>
+      <div class="ctitle" id="ctitle"></div>
+      <button class="pill" id="speedBtn">1×</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Pustaka karakter: satu "boneka", banyak ekspresi</h2>
+    <p>Setiap karakter dipecah jadi bagian (mata, mulut, lengan) yang bisa diganti lewat satu kata di JSON: <code>"expr": "happy"</code>. Inilah yang disiapkan sekali oleh developer. AI hanya memilih.</p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+
+  <div class="card">
+    <h2>JSON scene yang menggerakkan video di atas</h2>
+    <p>Di produk sebenarnya, JSON ini adalah keluaran Claude API untuk satu scene. Baris yang sedang diputar disorot. Ukurannya sekitar 2 KB, jauh lebih kecil daripada menulis ratusan baris kode animasi.</p>
+    <pre id="json"></pre>
+  </div>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
+function E(tag,a={},p,text){const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);if(text!=null)n.textContent=text;if(p)p.appendChild(n);return n;}
+function T(p,x,y,s,cls='t16',ex={}){return E('text',Object.assign({x,y,class:cls},ex),p,s);}
+const svg=$('#stage');
+function svgPoint(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse());}
+function tween(from,to,dur,fn,done){const t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;fn(from+(to-from)*e);if(k<1)requestAnimationFrame(step);else done&&done();})(t0);}
+const softmax=a=>{const m=Math.max(...a),e=a.map(x=>Math.exp(x-m)),s=e.reduce((p,c)=>p+c,0);return e.map(x=>x/s);};
+function slider(p,x1,x2,y,min,max,val,onChange,color='#2A7F8E'){
+  const g=E('g',{class:'click'},p);
+  E('line',{x1,y1:y,x2,y2:y,stroke:'#E4DACA','stroke-width':8,'stroke-linecap':'round'},g);
+  const fill=E('line',{x1,y1:y,x2:x1,y2:y,stroke:color,'stroke-width':8,'stroke-linecap':'round'},g);
+  const knob=E('circle',{cx:x1,cy:y,r:13,fill:'#fff',stroke:color,'stroke-width':4},g);
+  const hit=E('rect',{x:x1-16,y:y-22,width:x2-x1+32,height:44,fill:'transparent'},g);
+  let v=val;
+  function set(nv){v=Math.min(max,Math.max(min,nv));const x=x1+(v-min)/(max-min)*(x2-x1);knob.setAttribute('cx',x);fill.setAttribute('x2',x);onChange(v);}
+  let drag=false;const mv=e=>{set(min+(svgPoint(e).x-x1)/(x2-x1)*(max-min));};
+  hit.addEventListener('pointerdown',e=>{drag=true;hit.setPointerCapture(e.pointerId);mv(e);});
+  hit.addEventListener('pointermove',e=>{if(drag)mv(e);});hit.addEventListener('pointerup',()=>drag=false);
+  set(val);return {set,get:()=>v,knob};
+}
+
+/* ================= DATA: ini yang akan dihasilkan Claude API ================= */
+const SCENE={
+ background:'kelas',
+ characters:[{id:'telu',x:122,y:414,scale:1.38,expr:'happy'},{id:'bima',x:846,y:428,scale:1.18,expr:'neutral'}],
+ board:{type:'BarChart',compute:'softmax',input:[8,0,-2],labels:['k₁','k₂','k₃'],slider:{label:'pembagi',min:1,max:8,start:1},source:'slide 25'},
+ lines:[
+  {who:'bima',expr:'confused',other:'happy',text:'Telu, aku bingung. Kenapa skor attention harus dibagi akar d_k?'},
+  {who:'telu',expr:'happy',other:'confused',text:'Pertanyaan bagus! Misalkan d_k = 64, dan skor mentahnya 8, 0, dan −2. Perhatikan papan tulis.',act:[{op:'point'}]},
+  {who:'telu',expr:'happy',other:'think',text:'Kalau langsung di-softmax, hasilnya hampir one-hot: 0,9996 untuk satu kata, sisanya nyaris nol.'},
+  {who:'bima',expr:'surprised',other:'neutral',text:'Satu kata mengambil hampir semua perhatian?!',act:[{op:'rest'}]},
+  {who:'telu',expr:'neutral',other:'confused',text:'Betul. Dan di titik itu gradiennya hampir nol, jadi model sulit belajar.'},
+  {who:'telu',expr:'happy',other:'surprised',text:'Karena itu skornya dibagi √64 = 8. Lihat bagaimana distribusinya berubah!',act:[{op:'point'},{op:'setSlider',to:8}]},
+  {who:'bima',expr:'happy',other:'happy',text:'Sekarang bobotnya tersebar: 0,604, 0,222, dan 0,173. Masih bisa dilatih!',act:[{op:'rest'}]},
+  {who:'telu',expr:'happy',other:'happy',text:'Tepat! Sekarang giliranmu: geser pembagi di papan tulis dan lihat sendiri.',act:[{op:'hop'}]}
+ ],
+ quiz:{q:'Apa yang terjadi bila skor tidak dibagi √d_k saat d_k besar?',opts:['Softmax hampir one-hot, sehingga gradien ≈ 0','Model jadi lupa urutan kata','Bobot tidak lagi berjumlah 1','Perhitungan jadi lebih cepat'],ans:0,
+  ok:'Varians q·k kira-kira sebesar d_k, jadi skor mentahnya besar. Softmax dari skor besar hampir one-hot dan gradiennya nyaris hilang.',
+  no:'Coba geser pembagi di papan tulis kembali ke 1. Seperti apa distribusinya, dan apa akibatnya pada gradien?'}
+};
+
+/* ================= PUSTAKA KARAKTER (boneka SVG) ================= */
+const INK='#2B2118',CREAM='#FFF8EA',EGGP='M0,-60 C35,-60 50,-10 50,15 C50,45 28,62 0,62 C-28,62 -50,45 -50,15 C-50,-10 -35,-60 0,-60Z';
+const CFG={telu:{ex:17,ey:4,my:19,ch:29,cy:17},bima:{ex:13,ey:-32,my:-13,ch:24,cy:-21}};
+function drawFace(g,expr,c){
+  g.innerHTML='';const ex=c.ex,ey=c.ey,my=c.my;
+  const eye=x=>{
+    if(expr==='happy'){E('path',{d:`M${x-6},${ey+2} Q${x},${ey-8} ${x+6},${ey+2}`,fill:'none',stroke:INK,'stroke-width':3.2,'stroke-linecap':'round'},g);return;}
+    const big=expr==='surprised',dx=expr==='think'?3:0,dy=expr==='think'?-3:0;
+    E('ellipse',{cx:x+dx,cy:ey+dy,rx:big?6.5:5,ry:big?9:7,fill:INK},g);
+    E('circle',{cx:x+dx+1.8,cy:ey+dy-2.6,r:big?2.4:1.8,fill:'#fff'},g);
+  };
+  eye(-ex);eye(ex);
+  const brow=(x1,y1,x2,y2)=>E('path',{d:`M${x1},${y1} L${x2},${y2}`,stroke:INK,'stroke-width':2.8,'stroke-linecap':'round'},g);
+  if(expr==='confused'){brow(-ex-7,ey-14,-ex+6,ey-18);brow(ex-6,ey-14,ex+7,ey-11);}
+  if(expr==='think'){brow(ex-6,ey-17,ex+7,ey-19);}
+  if(expr==='surprised'){brow(-ex-6,ey-18,-ex+6,ey-20);brow(ex-6,ey-20,ex+6,ey-18);}
+  E('ellipse',{cx:-c.ch,cy:c.cy,rx:7,ry:4,fill:'#F7B3A0',opacity:.9},g);E('ellipse',{cx:c.ch,cy:c.cy,rx:7,ry:4,fill:'#F7B3A0',opacity:.9},g);
+  const ms=E('g',{class:'ms'},g),st={fill:'none',stroke:INK,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'};
+  if(expr==='happy')E('path',Object.assign({d:`M-9,${my-1} Q0,${my+11} 9,${my-1}`},st),ms);
+  else if(expr==='confused')E('path',Object.assign({d:`M-9,${my+2} q4.5,-5 9,0 t9,0`},st),ms);
+  else if(expr==='surprised')E('ellipse',{cx:0,cy:my+3,rx:5,ry:6.5,fill:INK},ms);
+  else if(expr==='think')E('path',Object.assign({d:`M-5,${my+2} L6,${my}`},st),ms);
+  else E('path',Object.assign({d:`M-6,${my} Q0,${my+4} 6,${my}`},st),ms);
+  E('ellipse',{class:'mt',cx:0,cy:my+3,rx:6,ry:5.5,fill:INK},g);
+}
+function makeChar(kind,parent){
+  const root=E('g',{},parent),bob=E('g',{class:'bob'},root),body=E('g',{},bob);
+  const c=CFG[kind];let armR,armL;
+  const arm=(side,fill)=>{const g=E('g',{transform:`translate(${side*(kind==='telu'?46:30)},${kind==='telu'?12:8}) rotate(${-side*12})`},body);
+    E('ellipse',{cx:0,cy:kind==='telu'?14:16,rx:kind==='telu'?8:8.5,ry:kind==='telu'?16:17,fill,stroke:INK,'stroke-width':3.5},g);return g;};
+  if(kind==='telu'){
+    armL=arm(-1,CREAM);armR=arm(1,CREAM);
+    E('ellipse',{cx:-16,cy:62,rx:11,ry:5,fill:'#F2B134',stroke:INK,'stroke-width':3},body);E('ellipse',{cx:16,cy:62,rx:11,ry:5,fill:'#F2B134',stroke:INK,'stroke-width':3},body);
+    E('path',{d:EGGP,fill:CREAM,stroke:INK,'stroke-width':4},body);
+  }else{
+    armL=arm(-1,'#4A7FBF');armR=arm(1,'#4A7FBF');
+    E('rect',{x:-19,y:42,width:15,height:20,rx:4,fill:'#3B4A66',stroke:INK,'stroke-width':3},body);E('rect',{x:4,y:42,width:15,height:20,rx:4,fill:'#3B4A66',stroke:INK,'stroke-width':3},body);
+    E('rect',{x:-30,y:-6,width:60,height:54,rx:16,fill:'#4A7FBF',stroke:INK,'stroke-width':3.5},body);
+    E('circle',{cx:0,cy:-34,r:34,fill:'#F1C79B',stroke:INK,'stroke-width':3.5},body);
+    E('path',{d:'M-35,-36 Q-38,-72 0,-72 Q38,-72 35,-36 Q24,-55 4,-53 Q-18,-51 -35,-36Z',fill:'#3B2A20',stroke:INK,'stroke-width':3,'stroke-linejoin':'round'},body);
+  }
+  const face=E('g',{},body);
+  const ctl={root,bob,kind,armAng:-12,expr:'neutral',
+    setExpr(e){ctl.expr=e;drawFace(face,e,c);},
+    talk(b){root.parentNode.classList.toggle('talking',b);},
+    setArm(a){ctl.armAng=a;armR.setAttribute('transform',`translate(${kind==='telu'?46:30},${kind==='telu'?12:8}) rotate(${a})`);}};
+  ctl.setExpr('neutral');return ctl;
+}
+
+/* ================= LATAR ================= */
+function buildBg(p,name){
+  p.innerHTML='';
+  E('rect',{x:0,y:0,width:960,height:410,fill:'#F3E7D0'},p);
+  E('rect',{x:0,y:330,width:960,height:80,fill:'#E9D8B8'},p);E('rect',{x:0,y:326,width:960,height:6,fill:'#D9C49C'},p);
+  E('rect',{x:0,y:410,width:960,height:130,fill:'#D8B98C'},p);E('rect',{x:0,y:410,width:960,height:8,fill:'#C49F6E'},p);
+  for(let i=1;i<7;i++)E('line',{x1:0,y1:410+i*20,x2:960,y2:410+i*20,stroke:'#C9A97A','stroke-width':1.5},p);
+  // jendela
+  E('rect',{x:34,y:64,width:124,height:150,rx:6,fill:'#C8E6EE',stroke:'#9C8458','stroke-width':6},p);
+  E('line',{x1:96,y1:64,x2:96,y2:214,stroke:'#9C8458','stroke-width':5},p);E('line',{x1:34,y1:139,x2:158,y2:139,stroke:'#9C8458','stroke-width':5},p);
+  E('ellipse',{cx:64,cy:100,rx:20,ry:9,fill:'#fff',opacity:.9},p);E('ellipse',{cx:126,cy:172,rx:16,ry:7,fill:'#fff',opacity:.8},p);
+  // jam
+  E('circle',{cx:840,cy:100,r:32,fill:'#fff',stroke:'#2B2118','stroke-width':4},p);
+  E('line',{x1:840,y1:100,x2:840,y2:78,stroke:INK,'stroke-width':3.5,'stroke-linecap':'round'},p);E('line',{x1:840,y1:100,x2:856,y2:108,stroke:INK,'stroke-width':3.5,'stroke-linecap':'round'},p);
+  // poster
+  E('rect',{x:780,y:160,width:120,height:84,rx:4,fill:'#FADBD2',stroke:'#C9A97A','stroke-width':3},p);
+  T(p,840,194,'Ayo','t18 b',{'text-anchor':'middle'});T(p,840,218,'belajar!','t18 b',{'text-anchor':'middle'});
+  // papan tulis
+  E('rect',{x:204,y:50,width:552,height:334,rx:10,fill:'#fff',stroke:'#8A6A3F','stroke-width':8},p);
+  E('rect',{x:224,y:384,width:512,height:8,rx:3,fill:'#8A6A3F'},p);
+  E('rect',{x:300,y:380,width:44,height:7,rx:2,fill:'#F2B134'},p);E('rect',{x:352,y:381,width:30,height:6,rx:2,fill:'#E0684B'},p);
+}
+
+/* ================= PAPAN TULIS (komponen BarChart) ================= */
+let board={};
+function buildBoard(p,spec){
+  const g=E('g',{},p);board.g=g;
+  board.glow=E('rect',{x:198,y:44,width:564,height:346,rx:14,fill:'none',stroke:'#F2B134','stroke-width':5,opacity:0,style:'transition:opacity .3s'},g);
+  T(g,480,86,'softmax( skor ÷ pembagi )','t18 mono b',{'text-anchor':'middle'});
+  T(g,236,122,`skor mentah (d_k = 64)`,'t14 muted');
+  T(g,236,150,`[ ${spec.input.map(v=>String(v).replace('-','−')).join(',  ')} ]`,'t18 mono b');
+  const dv=T(g,236,188,'','t16 mono'),sc=T(g,236,214,'','t14 mono muted');
+  const st=E('g',{},g),stR=E('rect',{x:540,y:104,width:190,height:34,rx:17},st),stT=T(st,635,127,'','t14 b',{'text-anchor':'middle'});
+  const gr=T(g,635,162,'gradien ≈ 0','t14 b',{'text-anchor':'middle',style:'fill:#C9443A;transition:opacity .3s'});
+  const xs=[470,560,650],base=300,H=112;
+  E('line',{x1:430,y1:base,x2:690,y2:base,stroke:INK,'stroke-width':2},g);
+  const bars=xs.map((x,j)=>{const b=E('rect',{x:x-28,y:base-H,width:56,height:H,rx:5,fill:'#2A7F8E',style:'transform-box:fill-box;transform-origin:50% 100%;transition:transform .12s linear'},g);
+    const v=T(g,x,base-8,'','t14 mono b',{'text-anchor':'middle'});T(g,x,base+24,spec.labels[j],'t16 b',{'text-anchor':'middle'});return {b,v};});
+  T(g,236,352,spec.slider.label,'t14 b');
+  const sv=T(g,700,357,'','t16 mono b',{'text-anchor':'end'});
+  function update(d){
+    const a=softmax(spec.input.map(x=>x/d)),one=Math.max(...a)>.95;
+    dv.textContent=`÷ ${d.toFixed(2)}${Math.abs(d-8)<.01?'  (= √64)':''}`;
+    sc.textContent=`→ [ ${spec.input.map(x=>(x/d).toFixed(2).replace('-','−')).join(', ')} ]`;
+    a.forEach((q,j)=>{bars[j].b.style.transform=`scaleY(${Math.max(q,.004)})`;bars[j].v.textContent=q>=.01&&q<=.99?q.toFixed(3):q.toFixed(4);bars[j].v.setAttribute('y',base-H*Math.max(q,.004)-8);});
+    stT.textContent=one?'hampir one-hot':'tersebar, bisa dilatih';stT.setAttribute('style',`fill:${one?'#C9443A':'#2A7F8E'}`);stR.setAttribute('fill',one?'#FADBD2':'#D5ECEF');
+    gr.style.opacity=one?1:0;sv.textContent=d.toFixed(2);
+  }
+  board.slider=slider(g,336,640,352,spec.slider.min,spec.slider.max,spec.slider.start,update);
+  board.update=update;
+}
+
+/* ================= PLAYER ================= */
+const actors=$('#actors'),fx=$('#fx');
+let chars={},phase='idle',idx=-1,elapsed=0,dur=1,playing=false,speed=1,cracks=0;
+const NAMES={telu:'Telu',bima:'Bima'};
+function build(){
+  buildBg($('#bg'),SCENE.background);buildBoard($('#bg'),SCENE.board);actors.innerHTML='';
+  SCENE.characters.forEach(c=>{
+    const wrap=E('g',{transform:`translate(${c.x},${c.y}) scale(${c.scale})`},actors);
+    const sh=E('ellipse',{cx:0,cy:66,rx:46,ry:7,fill:'rgba(43,33,24,.14)',style:'transition:fill .3s'},wrap);
+    const inner=E('g',{},wrap);const ch=makeChar(c.id,inner);ch.shadow=sh;ch.setExpr(c.expr);chars[c.id]=ch;
+  });
+}
+function resetState(instant=true){
+  board.slider.set(SCENE.board.slider.start);pointTo(false,true);
+  SCENE.characters.forEach(c=>chars[c.id].setExpr(c.expr));
+}
+function pointTo(on,instant){
+  const t=chars.telu,to=on?-120:-12;board.glow.setAttribute('opacity',on?1:0);
+  if(instant){t.setArm(to);return;}
+  const from=t.armAng;tween(from,to,380,v=>t.setArm(v));
+}
+function hop(){const r=chars.telu.root;r.animate([{transform:'translateY(0)'},{transform:'translateY(-34px)'},{transform:'translateY(0)'},{transform:'translateY(-14px)'},{transform:'translateY(0)'}],{duration:800,easing:'ease-out'});}
+function runOps(ops=[],instant){ops.forEach(o=>{
+  if(o.op==='point')pointTo(true,instant);
+  else if(o.op==='rest')pointTo(false,instant);
+  else if(o.op==='setSlider'){if(instant)board.slider.set(o.to);else tween(board.slider.get(),o.to,1800,v=>board.slider.set(v));}
+  else if(o.op==='hop'&&!instant)hop();
+});}
+function burst(){
+  const t=SCENE.characters[0];
+  for(let k=0;k<12;k++){
+    const o=E('g',{transform:`translate(${t.x},${t.y-60})`},fx),s=E('polygon',{points:'0,-9 3,-3 9,-3 4,1 6,8 0,4 -6,8 -4,1 -9,-3 -3,-3',fill:['#F2B134','#2A7F8E','#E0684B'][k%3]},o);
+    const a=-Math.PI*(.15+.7*k/11),d=70+(k*37)%60;
+    s.animate([{opacity:1,transform:'translate(0,0) scale(.4)'},{opacity:1,transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1)`,offset:.6},{opacity:0,transform:`translate(${Math.cos(a)*d*1.15}px,${Math.sin(a)*d+30}px) scale(.8)`}],{duration:1400,fill:'forwards',easing:'ease-out'});
+    setTimeout(()=>o.remove(),1500);
+  }
+}
+const cap=$('#cap'),who=$('#who'),capbox=$('#capbox'),panel=$('#panel'),playBtn=$('#playBtn');
+const PLAY='<svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 0L14 8L1 16z" fill="currentColor"/></svg>',PAUSE='<svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" width="4" height="16" fill="currentColor"/><rect x="9" width="4" height="16" fill="currentColor"/></svg>';
+function showCap(){capbox.style.display='flex';panel.classList.remove('on');}
+function setTalkers(w){Object.keys(chars).forEach(id=>{const on=playing&&w===id;chars[id].talk(on);chars[id].shadow.setAttribute('fill',w===id?'rgba(242,177,52,.55)':'rgba(43,33,24,.14)');});}
+function setPlaying(p){playing=p;playBtn.innerHTML=p?PAUSE:PLAY;$('#player').classList.toggle('paused',!p);if(phase==='lines')setTalkers(SCENE.lines[idx].who);else setTalkers(null);}
+function startLine(i){
+  idx=i;phase='lines';elapsed=0;showCap();
+  const l=SCENE.lines[i];dur=Math.max(2800,l.text.length*60);
+  who.textContent=NAMES[l.who];who.className='who '+l.who;cap.textContent=l.text;
+  cap.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
+  chars[l.who].setExpr(l.expr);const other=l.who==='telu'?'bima':'telu';if(l.other)chars[other].setExpr(l.other);
+  setTalkers(l.who);runOps(l.act,false);
+  document.querySelectorAll('.jl').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+  $('#ctitle').innerHTML=`<b>${i+1} / ${SCENE.lines.length}</b> · dialog`;
+}
+function seek(i){resetState();for(let k=0;k<i;k++){const l=SCENE.lines[k];chars[l.who].setExpr(l.expr);const o=l.who==='telu'?'bima':'telu';if(l.other)chars[o].setExpr(l.other);runOps(l.act,true);}startLine(i);}
+function explore(){
+  phase='interact';setTalkers(null);capbox.style.display='none';panel.classList.add('on');
+  chars.telu.setExpr('happy');chars.bima.setExpr('think');
+  panel.innerHTML=`<div class="row"><p class="hint">⏸ Geser "pembagi" di papan tulis dari 1 sampai 8, lalu lanjutkan.</p><button class="go">Lanjutkan ▶</button></div>`;
+  panel.querySelector('.go').onclick=quiz;$('#ctitle').innerHTML='<b>Eksplorasi</b>';
+  document.querySelectorAll('.jl').forEach(e=>e.classList.remove('on'));
+  tween(0,1,100,()=>{});
+}
+function quiz(){
+  const q=SCENE.quiz;
+  panel.innerHTML=`<p class="q">${q.q}</p><div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><p class="fb" hidden></p>`;
+  $('#ctitle').innerHTML='<b>Kuis</b>';
+  const fb=panel.querySelector('.fb');
+  panel.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k;
+    if(k===q.ans){b.classList.add('ok');panel.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+      chars.telu.setExpr('happy');chars.bima.setExpr('happy');burst();hop();
+      fb.hidden=false;fb.innerHTML=`<b>Benar! Kasus terpecahkan.</b> ${q.ok}`;
+      const go=document.createElement('button');go.className='go';go.textContent='Selesai ▶';go.style.marginTop='8px';go.onclick=finish;fb.appendChild(document.createElement('br'));fb.appendChild(go);
+    }else{b.classList.add('no');b.disabled=true;chars.bima.setExpr('confused');chars.telu.setExpr('think');fb.hidden=false;fb.innerHTML=`<b>Belum tepat.</b> ${q.no}`;}
+  });
+}
+function finish(){phase='done';panel.innerHTML=`<div class="row"><p class="q" style="margin:0">Contoh selesai. Bayangkan Telu dan Bima berganti latar dan peran untuk materi lain.</p><button class="go">↺ Putar ulang</button></div>`;panel.querySelector('.go').onclick=()=>{seek(0);setPlaying(true);};}
+// progress
+const prog=$('#progress');
+for(let i=0;i<SCENE.lines.length+2;i++){const d=document.createElement('div');d.className='seg';d.innerHTML='<i></i>';d.onclick=()=>{if(phase==='idle')return;if(i<SCENE.lines.length){seek(i);setPlaying(true);}else if(i===SCENE.lines.length)explore();else quiz();};prog.appendChild(d);}
+function renderProgress(){[...prog.children].forEach((d,i)=>{const n=SCENE.lines.length;let f=0;
+  if(phase==='lines'){f=i<idx?1:i===idx?Math.min(1,elapsed/dur):0;}else if(phase==='interact'||phase==='done'){f=i<n?1:(i===n?1:(phase==='done'?1:0));}
+  d.firstChild.style.transform=`scaleX(${f})`;});}
+let last=performance.now();
+function loop(t){const dt=t-last;last=t;if(playing&&phase==='lines'){elapsed+=dt*speed;if(elapsed>=dur){if(idx<SCENE.lines.length-1)startLine(idx+1);else explore();}}renderProgress();requestAnimationFrame(loop);}
+playBtn.onclick=()=>{if(phase==='idle'){begin();return;}setPlaying(!playing);};
+$('#replayBtn').onclick=()=>{if(phase==='idle')return;seek(0);setPlaying(true);};
+const sp=[1,1.5,2,.75];$('#speedBtn').onclick=e=>{speed=sp[(sp.indexOf(speed)+1)%sp.length];e.target.textContent=speed+'×';};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON')return;if(e.code==='Space'){e.preventDefault();playBtn.click();}});
+function begin(){$('#start').style.display='none';seek(0);setPlaying(true);}
+$('#startBtn').onclick=begin;
+
+/* galeri ekspresi + JSON */
+function gallery(){
+  const g=$('#gallery');
+  ['telu','bima'].forEach(kind=>['neutral','happy','confused','surprised','think'].forEach(ex=>{
+    const d=document.createElement('div');d.className='gitem';
+    const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',kind==='telu'?'-62 -72 124 150':'-50 -80 100 150');
+    const ch=makeChar(kind,s);ch.setExpr(ex);ch.setArm(kind==='telu'&&ex==='happy'?-120:-12);
+    d.appendChild(s);d.appendChild(document.createTextNode(`${kind==='telu'?'Telu':'Bima'} · ${ex}`));g.appendChild(d);
+  }));
+}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function jsonView(){
+  const S=SCENE;let o=`{\n  <span class="k">"background"</span>: "${S.background}",\n  <span class="k">"characters"</span>: ${esc(JSON.stringify(S.characters))},\n  <span class="k">"board"</span>: ${esc(JSON.stringify(S.board))},\n  <span class="k">"lines"</span>: [\n`;
+  S.lines.forEach((l,i)=>{o+=`<span class="jl" data-i="${i}">    ${esc(JSON.stringify(l))}${i<S.lines.length-1?',':''}</span>`;});
+  o+=`  ],\n  <span class="k">"quiz"</span>: ${esc(JSON.stringify(S.quiz))}\n}`;$('#json').innerHTML=o;
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build();gallery();jsonView();playBtn.innerHTML=PLAY;requestAnimationFrame(loop);if(location.hash==='#auto')begin();});
+</script>
+</body>
+</html>

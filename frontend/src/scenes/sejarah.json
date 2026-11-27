@@ -1,0 +1,171 @@
+{
+  "key": "sejarah",
+  "tab": "Sejarah",
+  "sub": "Menuju Proklamasi",
+  "source": "buku sejarah (contoh)",
+  "background": "sejarah",
+  "props": [
+    {
+      "asset": "building",
+      "x": 100,
+      "y": 412
+    },
+    {
+      "asset": "flag",
+      "x": 230,
+      "y": 420
+    },
+    {
+      "asset": "tree",
+      "x": 760,
+      "y": 424
+    },
+    {
+      "asset": "cloud",
+      "x": 560,
+      "y": 50
+    },
+    {
+      "asset": "cloud",
+      "x": 300,
+      "y": 30
+    }
+  ],
+  "extras": [
+    {
+      "id": "raka",
+      "name": "Raka",
+      "x": 846,
+      "y": 428,
+      "scale": 1.18,
+      "expr": "neutral",
+      "tag": "#8DB7E8",
+      "fig": {
+        "skin": "#D9A877",
+        "hair": {
+          "style": "short",
+          "color": "#2B2118"
+        },
+        "hat": "peci",
+        "top": "#F5F0E6",
+        "bottom": "#3B3B3B",
+        "item": "flag"
+      }
+    }
+  ],
+  "board": {
+    "type": "Timeline",
+    "title": "Jalan menuju kemerdekaan",
+    "note": "Klik peristiwa untuk membaca penjelasannya.",
+    "events": [
+      {
+        "year": "1908",
+        "label": "Budi Utomo",
+        "detail": "Berdiri pada 20 Mei 1908. Tanggal ini diperingati sebagai Hari Kebangkitan Nasional."
+      },
+      {
+        "year": "1928",
+        "label": "Sumpah Pemuda",
+        "detail": "Diikrarkan pada 28 Oktober 1928 dalam Kongres Pemuda II: satu tanah air, satu bangsa, satu bahasa persatuan."
+      },
+      {
+        "year": "1945",
+        "label": "Proklamasi",
+        "detail": "Dibacakan pada 17 Agustus 1945 di Jakarta oleh Soekarno dan Hatta atas nama bangsa Indonesia."
+      },
+      {
+        "year": "1945",
+        "label": "UUD 1945",
+        "detail": "Pada 18 Agustus 1945, PPKI mengesahkan UUD 1945 serta memilih presiden dan wakil presiden."
+      }
+    ]
+  },
+  "lines": [
+    {
+      "who": "raka",
+      "expr": "confused",
+      "other": "happy",
+      "text": "Telu, kenapa kita merayakan Proklamasi 17 Agustus 1945? Apa yang terjadi sebelum itu?"
+    },
+    {
+      "who": "telu",
+      "expr": "happy",
+      "other": "confused",
+      "text": "Pertanyaan bagus! Perjalanannya panjang, dan bisa kita lihat lewat linimasa ini.",
+      "act": [
+        {
+          "op": "showBoard"
+        },
+        {
+          "op": "point"
+        }
+      ]
+    },
+    {
+      "who": "telu",
+      "expr": "happy",
+      "other": "think",
+      "text": "Tahun 1908, berdiri Budi Utomo pada 20 Mei. Inilah awal Kebangkitan Nasional.",
+      "act": [
+        {
+          "op": "highlight",
+          "i": 0
+        }
+      ]
+    },
+    {
+      "who": "telu",
+      "expr": "happy",
+      "other": "think",
+      "text": "Tahun 1928, para pemuda mengikrarkan satu tanah air, satu bangsa, dan satu bahasa persatuan dalam Sumpah Pemuda.",
+      "act": [
+        {
+          "op": "highlight",
+          "i": 1
+        }
+      ]
+    },
+    {
+      "who": "raka",
+      "expr": "happy",
+      "other": "happy",
+      "text": "Jadi persatuan dulu, baru kemerdekaan?",
+      "act": [
+        {
+          "op": "rest"
+        }
+      ]
+    },
+    {
+      "who": "telu",
+      "expr": "happy",
+      "other": "surprised",
+      "text": "Kira-kira begitu. Pada 17 Agustus 1945 kemerdekaan diproklamasikan, dan sehari kemudian UUD 1945 disahkan.",
+      "act": [
+        {
+          "op": "point"
+        },
+        {
+          "op": "highlight",
+          "i": 2
+        },
+        {
+          "op": "hop"
+        }
+      ]
+    }
+  ],
+  "explore": "Klik tiap peristiwa di linimasa untuk membaca penjelasannya, lalu lanjutkan.",
+  "quiz": {
+    "q": "Peristiwa apa yang terjadi pada 28 Oktober 1928?",
+    "opts": [
+      "Sumpah Pemuda",
+      "Berdirinya Budi Utomo",
+      "Proklamasi Kemerdekaan",
+      "Pengesahan UUD 1945"
+    ],
+    "ans": 0,
+    "ok": "Sumpah Pemuda diikrarkan pada Kongres Pemuda II, 28 Oktober 1928.",
+    "no": "Coba klik titik 1928 di linimasa dan baca penjelasannya."
+  }
+}
