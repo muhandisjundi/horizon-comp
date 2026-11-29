@@ -2,6 +2,6 @@
 // JSON scene hanya memilih nama dan parameter.
 export { BACKGROUNDS } from './backgrounds'
 export { PROPS, PlacedProp } from './props'
-export { Telu, Figure, Face, ARM_REST, ARM_POINT } from './characters'
+export { Mascot, Figure, Face, ARM_REST, ARM_POINT } from './characters'
 export { Board, BOARD_COMPONENTS, boardInitialState } from './board/Board'
 export * from './catalog'

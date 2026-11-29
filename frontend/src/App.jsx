@@ -53,7 +53,7 @@ export default function App() {
     <div className="mx-auto max-w-[1040px] px-4 pb-10 pt-5">
       <header className="mb-3">
         <h1 className="m-0 text-lg font-extrabold">
-          Crack the Egg · Belajar bersama Telu
+          Crack the Egg · Belajar bersama Profesor Juna
           <small className="block text-xs font-medium text-muted">Satu mesin, banyak materi: latar, tokoh, dan papan tulis menyesuaikan isi</small>
         </h1>
       </header>

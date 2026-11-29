@@ -95,10 +95,10 @@
       "who": "dina",
       "expr": "surprised",
       "other": "happy",
-      "text": "Telu, tadi hujan deras padahal pagi cerah. Air hujan itu datang dari mana?"
+      "text": "Prof. Juna, tadi hujan deras padahal pagi cerah. Air hujan itu datang dari mana?"
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "happy",
       "other": "confused",
       "text": "Air hujan itu air yang berputar terus. Namanya siklus air. Lihat papan ini.",
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "happy",
       "other": "think",
       "text": "Matahari memanaskan laut dan sungai, lalu air menguap menjadi uap air.",
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "happy",
       "other": "think",
       "text": "Di langit yang lebih dingin, uap mengembun menjadi titik air yang membentuk awan.",
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "happy",
       "other": "surprised",
       "text": "Tepat! Air jatuh sebagai hujan, mengalir atau meresap, lalu kembali ke laut dan siklusnya berulang.",

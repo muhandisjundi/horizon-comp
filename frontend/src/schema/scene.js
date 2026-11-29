@@ -8,7 +8,7 @@ import { z } from 'zod'
 import { CURVE_KINDS } from '../lib/compute'
 import {
   BACKGROUND_NAMES, EXPRESSIONS, HAIR_STYLES, HATS, ITEMS,
-  PROP_NAMES, STAGE_H, STAGE_W, TELU_ID,
+  PROP_NAMES, STAGE_H, STAGE_W, MASCOT_ID,
 } from '../library/catalog'
 
 z.config(z.locales.id())
@@ -136,7 +136,7 @@ export const actionSchema = z.discriminatedUnion('op', [
 export const lineSchema = z.object({
   who: z.string().min(1),
   expr: expressionSchema,
-  /** Ekspresi lawan bicara (Telu ↔ tokoh tambahan pertama). */
+  /** Ekspresi lawan bicara (maskot ↔ tokoh tambahan pertama). */
   other: expressionSchema.optional(),
   text: shortText(240),
   act: z.array(actionSchema).max(6).optional(),
@@ -170,8 +170,8 @@ export const sceneSchema = z
   .superRefine((s, ctx) => {
     const issue = (path, message) => ctx.addIssue({ code: 'custom', path, message })
 
-    // Id tokoh unik dan tidak memakai id Telu.
-    const ids = new Set([TELU_ID])
+    // Id tokoh unik dan tidak memakai id maskot.
+    const ids = new Set([MASCOT_ID])
     s.extras.forEach((x, i) => {
       if (ids.has(x.id)) issue(['extras', i, 'id'], `id "${x.id}" sudah dipakai`)
       ids.add(x.id)

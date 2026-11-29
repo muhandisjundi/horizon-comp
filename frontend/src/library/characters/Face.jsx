@@ -1,11 +1,11 @@
-// Wajah bersama untuk Telu dan tokoh tambahan. Mulut punya dua versi:
+// Wajah bersama untuk maskot dan tokoh tambahan. Mulut punya dua versi:
 // .ms (diam, sesuai ekspresi) dan .mt (bicara, dianimasikan lewat CSS
 // saat leluhurnya berkelas .talking).
 export const INK = '#2B2118'
 
 /** Geometri wajah per jenis tubuh. */
 export const FACE_CFG = {
-  telu: { ex: 17, ey: 4, my: 19, ch: 29, cy: 17 },
+  mascot: { ex: 17, ey: 4, my: 19, ch: 29, cy: 17 },
   fig: { ex: 13, ey: -30, my: -12, ch: 24, cy: -20 },
 }
 

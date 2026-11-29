@@ -85,10 +85,10 @@
       "who": "raka",
       "expr": "confused",
       "other": "happy",
-      "text": "Telu, kenapa kita merayakan Proklamasi 17 Agustus 1945? Apa yang terjadi sebelum itu?"
+      "text": "Prof. Juna, kenapa kita merayakan Proklamasi 17 Agustus 1945? Apa yang terjadi sebelum itu?"
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "happy",
       "other": "confused",
       "text": "Pertanyaan bagus! Perjalanannya panjang, dan bisa kita lihat lewat linimasa ini.",
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "happy",
       "other": "think",
       "text": "Tahun 1908, berdiri Budi Utomo pada 20 Mei. Inilah awal Kebangkitan Nasional.",
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "happy",
       "other": "think",
       "text": "Tahun 1928, para pemuda mengikrarkan satu tanah air, satu bangsa, dan satu bahasa persatuan dalam Sumpah Pemuda.",
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "happy",
       "other": "surprised",
       "text": "Kira-kira begitu. Pada 17 Agustus 1945 kemerdekaan diproklamasikan, dan sehari kemudian UUD 1945 disahkan.",

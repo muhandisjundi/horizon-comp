@@ -1,11 +1,11 @@
 // Panggung SVG 960×540: latar → properti → tokoh → papan tulis → efek.
 // Murni presentasional; semua keadaan datang dari <Player/>.
 import { forwardRef } from 'react'
-import { BACKGROUNDS, Board, Figure, PlacedProp, STAGE_H, STAGE_W, Telu, TELU_ID } from '../library'
+import { BACKGROUNDS, Board, Figure, PlacedProp, STAGE_H, STAGE_W, Mascot, MASCOT_ID } from '../library'
 import { Burst } from './Burst'
 
-/** Posisi tetap Telu di kiri panggung. */
-const TELU_PLACE = { x: 122, y: 414, scale: 1.38 }
+/** Posisi tetap maskot di kiri panggung. */
+const MASCOT_PLACE = { x: 122, y: 414, scale: 1.38 }
 
 function Actor({ place, talking, spotlight, children, innerRef }) {
   return (
@@ -20,7 +20,7 @@ function Actor({ place, talking, spotlight, children, innerRef }) {
 
 export const Stage = forwardRef(function Stage(
   { scene, exprs, armAngle, speaker, talking, board, bursts, paused },
-  teluRef,
+  mascotRef,
 ) {
   const Bg = BACKGROUNDS[scene.background]
   return (
@@ -50,8 +50,8 @@ export const Stage = forwardRef(function Stage(
       </g>
 
       <g>
-        <Actor place={TELU_PLACE} talking={talking === TELU_ID} spotlight={speaker === TELU_ID} innerRef={teluRef}>
-          <Telu expr={exprs[TELU_ID]} armAngle={armAngle} />
+        <Actor place={MASCOT_PLACE} talking={talking === MASCOT_ID} spotlight={speaker === MASCOT_ID} innerRef={mascotRef}>
+          <Mascot expr={exprs[MASCOT_ID]} armAngle={armAngle} />
         </Actor>
         {scene.extras.map((x) => (
           <Actor key={x.id} place={x} talking={talking === x.id} spotlight={speaker === x.id}>
@@ -64,7 +64,7 @@ export const Stage = forwardRef(function Stage(
 
       <g>
         {bursts.map((id) => (
-          <Burst key={id} x={TELU_PLACE.x} y={360} />
+          <Burst key={id} x={MASCOT_PLACE.x} y={360} />
         ))}
       </g>
     </svg>

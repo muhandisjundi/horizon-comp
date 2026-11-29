@@ -3,13 +3,12 @@
 //
 // Remount komponen ini (prop `key`) untuk berganti scene; semua keadaan lokal.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ARM_POINT, ARM_REST, boardInitialState, TELU_ID } from '../library'
+import { ARM_POINT, ARM_REST, boardInitialState, MASCOT_ID, MASCOT_NAME, MASCOT_TAG } from '../library'
 import { ProgressBar } from './ProgressBar'
 import { Stage } from './Stage'
 import { useAnimatedNumber } from './useAnimatedNumber'
 
 const SPEEDS = [1, 1.5, 2, 0.75]
-const TELU_TAG = '#F2B134'
 
 /** Lama tampil satu baris dialog (ms) sebelum TTS tersedia. */
 const lineDuration = (text) => Math.max(2800, text.length * 58)
@@ -29,10 +28,10 @@ export function Player({ scene, autoPlay = false, onStart, onLineChange, next })
   const init = boardInitialState(scene.board)
 
   const initialExprs = useCallback(
-    () => Object.fromEntries([[TELU_ID, 'happy'], ...extras.map((x) => [x.id, x.expr])]),
+    () => Object.fromEntries([[MASCOT_ID, 'happy'], ...extras.map((x) => [x.id, x.expr])]),
     [extras],
   )
-  const otherOf = (id) => (id === TELU_ID ? extras[0].id : TELU_ID)
+  const otherOf = (id) => (id === MASCOT_ID ? extras[0].id : MASCOT_ID)
   const withLine = (e, l) => ({ ...e, [l.who]: l.expr, ...(l.other ? { [otherOf(l.who)]: l.other } : {}) })
 
   // ---------- Keadaan ----------
@@ -51,11 +50,11 @@ export function Player({ scene, autoPlay = false, onStart, onLineChange, next })
   const [wrong, setWrong] = useState([])
 
   const clock = useRef({ elapsed: 0, dur: 1 })
-  const teluRef = useRef(null)
+  const mascotRef = useRef(null)
 
   // ---------- Aksi ----------
   const hop = () =>
-    teluRef.current?.animate(
+    mascotRef.current?.animate(
       [{ transform: 'translateY(0)' }, { transform: 'translateY(-34px)' }, { transform: 'translateY(0)' }, { transform: 'translateY(-14px)' }, { transform: 'translateY(0)' }],
       { duration: 800, easing: 'ease-out' },
     )
@@ -127,7 +126,7 @@ export function Player({ scene, autoPlay = false, onStart, onLineChange, next })
       setPhase('done')
     } else {
       setWrong((w) => [...w, k])
-      setExprs(Object.fromEntries(Object.keys(exprs).map((id) => [id, id === TELU_ID ? 'think' : 'confused'])))
+      setExprs(Object.fromEntries(Object.keys(exprs).map((id) => [id, id === MASCOT_ID ? 'think' : 'confused'])))
     }
   }
 
@@ -193,8 +192,8 @@ export function Player({ scene, autoPlay = false, onStart, onLineChange, next })
 
   // ---------- Tampilan ----------
   const line = phase === 'lines' ? lines[idx] : null
-  const nameOf = (id) => (id === TELU_ID ? 'Telu' : extras.find((x) => x.id === id)?.name ?? id)
-  const tagOf = (id) => (id === TELU_ID ? TELU_TAG : extras.find((x) => x.id === id)?.tag ?? TELU_TAG)
+  const nameOf = (id) => (id === MASCOT_ID ? MASCOT_NAME : extras.find((x) => x.id === id)?.name ?? id)
+  const tagOf = (id) => (id === MASCOT_ID ? MASCOT_TAG : extras.find((x) => x.id === id)?.tag ?? MASCOT_TAG)
   const title = scene.tab ?? scene.board.title
   const status =
     phase === 'lines' ? `dialog ${idx + 1} / ${lines.length}` : phase === 'explore' ? 'eksplorasi' : phase === 'quiz' || phase === 'done' ? 'kuis' : scene.sub ?? ''
@@ -203,7 +202,7 @@ export function Player({ scene, autoPlay = false, onStart, onLineChange, next })
     <div className="overflow-hidden rounded-[18px] bg-frame shadow-[0_18px_40px_-20px_rgba(43,33,24,.5)]">
       <div className="relative aspect-video overflow-hidden bg-[#EAF6FA]">
         <Stage
-          ref={teluRef}
+          ref={mascotRef}
           scene={scene}
           exprs={exprs}
           armAngle={armAngle}
@@ -235,8 +234,8 @@ export function Player({ scene, autoPlay = false, onStart, onLineChange, next })
       <div className="flex min-h-[112px] items-center bg-frame px-5 py-3.5 text-cream" aria-live="polite">
         {(phase === 'idle' || phase === 'lines') && (
           <div className="flex w-full items-start gap-3.5">
-            <div className="mt-[3px] flex-none rounded-full px-2.5 py-1 text-xs font-extrabold text-ink" style={{ background: line ? tagOf(line.who) : TELU_TAG }}>
-              {line ? nameOf(line.who) : 'Telu'}
+            <div className="mt-[3px] flex-none rounded-full px-2.5 py-1 text-xs font-extrabold text-ink" style={{ background: line ? tagOf(line.who) : MASCOT_TAG }}>
+              {line ? nameOf(line.who) : MASCOT_NAME}
             </div>
             <p key={idx} className="m-0 animate-[capIn_.35s_ease-out] text-[clamp(15px,2vw,19px)] font-medium leading-normal">
               {line?.text ?? ' '}

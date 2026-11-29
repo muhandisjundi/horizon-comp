@@ -4,6 +4,7 @@ Dokumen serah terima proyek. Baca seluruhnya sebelum mulai. Bahasa komunikasi de
 
 ## 0. Aturan kerja dengan pemilik proyek
 - **Jangan pernah `git push`.** Pemilik proyek yang melakukan push sendiri. Commit hanya bila diminta.
+- **Pecah pekerjaan menjadi update kecil.** Jangan menyerahkan perubahan besar sekaligus. Setelah bekerja, sampaikan daftar update kecil (per kelompok: file mana saja, untuk apa, usulan pesan commit) agar pemilik proyek bisa commit dan push sedikit demi sedikit.
 - **Setiap kali mengedit, jelaskan file apa yang diubah dan untuk apa.**
 - Banyak sesi berupa **diskusi arah produk**, bukan hanya update kode. Saat pemilik proyek bertanya atau melempar ide, diskusikan dulu (pendapat, untung-rugi, pertanyaan balik), jangan langsung mengubah kode kecuali diminta.
 

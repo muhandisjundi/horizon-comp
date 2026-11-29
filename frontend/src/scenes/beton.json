@@ -113,10 +113,10 @@
       "who": "anto",
       "expr": "confused",
       "other": "happy",
-      "text": "Telu, mandor bilang jangan kebanyakan air waktu mengaduk beton. Bukannya air bikin adukan gampang dituang?"
+      "text": "Prof. Juna, mandor bilang jangan kebanyakan air waktu mengaduk beton. Bukannya air bikin adukan gampang dituang?"
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "happy",
       "other": "confused",
       "text": "Betul, air membuat adukan lebih encer dan mudah dikerjakan. Tapi ada harganya. Lihat papan ini.",
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "happy",
       "other": "think",
       "text": "Perbandingan air terhadap semen disebut w/c. Makin besar w/c, makin lemah beton setelah mengeras."
@@ -147,13 +147,13 @@
       ]
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "neutral",
       "other": "confused",
       "text": "Air yang berlebih menguap dan meninggalkan rongga kecil di dalam beton. Rongga itulah yang melemahkannya."
     },
     {
-      "who": "telu",
+      "who": "juna",
       "expr": "happy",
       "other": "surprised",
       "text": "Coba perhatikan kurvanya turun saat w/c dinaikkan.",

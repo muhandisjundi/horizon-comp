@@ -18,8 +18,11 @@ export const ITEMS = ['none', 'clipboard', 'flag', 'beaker']
 
 export const BOARD_TYPES = ['LineChart', 'Timeline', 'FlowChain']
 
-/** Id tetap untuk maskot pengajar. Tokoh tambahan tidak boleh memakai id ini. */
-export const TELU_ID = 'telu'
+/** Maskot pengajar tetap: Profesor Juna. Tokoh tambahan tidak boleh memakai id ini. */
+export const MASCOT_ID = 'juna'
+export const MASCOT_NAME = 'Profesor Juna'
+/** Warna label nama maskot di takarir. */
+export const MASCOT_TAG = '#F2B134'
 
 /** Ukuran panggung (viewBox SVG) dalam satuan pengguna. */
 export const STAGE_W = 960
