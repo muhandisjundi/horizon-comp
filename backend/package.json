@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "node --env-file-if-exists=.env dev-server.js",
-    "check": "node --env-file-if-exists=.env scripts/check-config.js"
+    "check": "node --env-file-if-exists=.env scripts/check-config.js",
+    "models": "node --env-file-if-exists=.env scripts/list-models.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

@@ -25,11 +25,11 @@ Rumusan masalah: materi belajar umumnya PDF padat teks yang sulit dipahami; guru
 Referensi gaya: Reel Skill (maskot tetap + panggung berganti), Ferron Labs (grafik interaktif + maskot), video beton jembatan dan Geotextiles (ilustrasi datar 2D, latar berganti). Target kualitas: 2D datar, bukan 3D.
 
 ## 3. Keputusan yang sudah diambil
-- **Maskot pengajar tetap: "Profesor Juna".** Menggantikan Telu (maskot telur di prototipe). **Bentuknya bukan telur lagi; desain belum ditentukan.** Kode saat ini masih memakai Telu (`TELU_ID = 'telu'`, komponen `Telu`) dan perlu diganti setelah desain Profesor Juna ada. Yang berubah per materi: latar, properti, tokoh tambahan, isi papan tulis.
+- **Maskot pengajar tetap: "Profesor Juna".** Menggantikan Telu (maskot telur di prototipe). **Bentuknya bukan telur lagi; desain belum ditentukan.** Di kode, id maskot sudah `juna` (`MASCOT_ID`, `MASCOT_NAME` di `catalog.js`); komponen `Mascot.jsx` masih memakai gambar telur sementara dan tinggal diganti isinya setelah desain Profesor Juna ada. Yang berubah per materi: latar, properti, tokoh tambahan, isi papan tulis.
 - **Tidak merender video.** Animasi SVG diputar di browser. Kamera sinematik ditiru dengan pan/zoom layer. Alasan: interaktivitas (slider, klik, kuis) adalah inti sub-tema; text-to-video AI mahal, lambat, tokoh tidak konsisten, dan tidak interaktif.
 - **AI memilih dan menyusun, tidak menulis kode animasi.** AI mengembalikan JSON yang divalidasi zod, lalu pemutar merender dari pustaka aset buatan developer. Objek yang tidak ada di pustaka boleh digambar AI sebagai SVG sederhana, **disaring (whitelist tag, tanpa skrip/ref eksternal)** lalu di-cache.
 - **Dua agent (workflow 2 tahap dengan peran tetap, bukan agent otonom):**
-  - **Agent 1 "Sutradara"**: membaca PDF langsung → **storyboard** terstruktur (JSON, divalidasi zod): ringkasan materi, tujuan belajar, daftar scene beserta konsep, latar, tokoh, metafora, transisi ke scene berikutnya, garis besar dialog, ide interaksi, kuis, halaman sumber. Wajib diberi **katalog pustaka aset** di prompt agar hanya memilih yang bisa dirender. Model direncanakan **Gemini** (nama model persis belum dipastikan).
+  - **Agent 1 "Sutradara"**: membaca PDF langsung → **storyboard** terstruktur (JSON, divalidasi zod): ringkasan materi, tujuan belajar, daftar scene beserta konsep, latar, tokoh, metafora, transisi ke scene berikutnya, garis besar dialog, ide interaksi, kuis, halaman sumber. Wajib diberi **katalog pustaka aset** di prompt agar hanya memilih yang bisa dirender. Model **Gemini `gemini-4-neon`** (cadangan: `claude-opus-5-5`). Daftar model yang tersedia untuk kunci yang dipakai: `npm run models` di `backend/`.
   - **Agent 2 "Animator"**: storyboard + nomor scene → **JSON scene** (skema `scene.js`). Dipanggil **per scene, paralel**; scene 1 dipanggil duluan dan langsung diputar. Model **Claude Opus** (`claude-opus-5-5`), memakai structured outputs + validasi zod, perbaikan sekali bila gagal, lalu tampilan cadangan.
   - Model tiap agent **diatur lewat konfigurasi/env**, dengan **cadangan** (mis. Agent 1 jatuh ke Claude bila Gemini gagal/kuota habis).
   - **Tanpa tinjauan storyboard oleh pengguna**: unggah → storyboard → animasi langsung. Storyboard boleh ditampilkan di panel "proses AI" untuk juri.
@@ -73,10 +73,11 @@ backend/       Node ≥22, ES module; dideploy sebagai project Vercel terpisah (
                    index.js (model utama → cadangan, validasi zod, perbaikan sekali)
   dev-server.js    server lokal yang menjalankan api/*.js seperti Vercel (npm run dev, port 3001)
   scripts/check-config.js  periksa .env tanpa memanggil API (npm run check)
+  scripts/list-models.js   uji kunci API & daftar model tanpa biaya (npm run models)
   .env.example     daftar variabel; .env tidak pernah di-commit
 ```
 Sudah selesai: pustaka v3 dipecah menjadi modul React, skema zod scene, renderer JSON, 3 demo lolos validasi; kerangka backend (endpoint, CORS, rate limit, lapisan LLM dua provider) teruji lokal dengan env palsu.
-Belum: skema storyboard, lapisan "lesson" (banyak scene + transisi), folder bersama untuk skema/katalog, prompt dan isi agent, uji panggilan API sungguhan (Gemini & Claude), unggah PDF dari frontend, TTS, deploy, README lomba, maskot Profesor Juna (id `telu` → `juna`).
+Belum: skema storyboard, lapisan "lesson" (banyak scene + transisi), folder bersama untuk skema/katalog, prompt dan isi agent, uji panggilan API sungguhan (Gemini & Claude), unggah PDF dari frontend, TTS, deploy, README lomba, desain visual maskot Profesor Juna.
 
 ### Skema scene (dasar `frontend/src/schema/scene.js`)
 ```
@@ -100,7 +101,7 @@ Angka di papan tulis **dihitung oleh kode** (`frontend/src/lib/compute.js`, mis.
 7. Tulis README sesuai syarat lomba, cantumkan sumber/lisensi aset (aset digambar sendiri dengan SVG).
 
 ## 7. Hal yang belum diputuskan
-- Nama model Gemini persis untuk Agent 1 (pastikan bisa membaca PDF dan mendukung output JSON terstruktur).
+- Apakah `gemini-4-neon` benar-benar bisa membaca PDF dan mengeluarkan JSON terstruktur (kunci sudah valid, panggilan generate belum diuji).
 - Desain visual Profesor Juna.
 - Plan ElevenLabs (free vs Starter) dan apakah suara bahasa Indonesia memadai.
 - Jadwal pengumpulan sebenarnya (25 Nov vs Desember).
