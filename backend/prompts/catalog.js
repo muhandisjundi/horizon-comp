@@ -28,8 +28,32 @@ export const BOARDS_DESC = {
     'events: 2–4 {year ≤8, label ≤16, detail ≤150}.',
   ],
   FlowChain: [
-    'proses/siklus TEPAT 4 tahap (mis. siklus air, tahap pembuatan); plus satu meter yang naik-turun mengikuti penggeser (mis. suhu → laju penguapan)',
-    'steps: TEPAT 4 {label ≤14, detail ≤110}; meter: ≤20 karakter; slider: {label SATU kata ≤8 huruf (mis. "suhu"), min, max, start, unit?}.',
+    'SIKLUS/proses melingkar TEPAT 4 tahap yang kembali ke awal (mis. siklus air). Meter + penggeser OPSIONAL, hanya bila ada besaran angka nyata yang memengaruhi proses (mis. suhu → laju penguapan)',
+    'steps: TEPAT 4 {label ≤14, detail ≤110}. meter (≤20 karakter) & slider {label SATU kata ≤8 huruf, min, max, start, unit?} OPSIONAL — JANGAN diisi bila tidak ada besaran angka yang bermakna.',
+  ],
+  Steps: [
+    'langkah/prosedur BERURUTAN 2–6 langkah yang tidak melingkar (mis. cara memasang, alur algoritma, tahapan kerja)',
+    'steps: 2–6 {label ≤44, detail ≤110}. Penonton mengeklik langkah untuk membaca detailnya.',
+  ],
+  ConceptMap: [
+    'satu konsep utama dengan 2–6 bagian/ciri/konsep terkait (mis. komponen sebuah sistem, jenis-jenis sesuatu, ciri-ciri)',
+    'center ≤22 (konsep utama); nodes: 2–6 {label ≤18, detail ≤110}.',
+  ],
+  Compare: [
+    'membandingkan DUA hal per aspek (mis. padat vs cair, Activity vs Fragment, sebelum vs sesudah, kelebihan vs kekurangan)',
+    'left ≤20 & right ≤20 (nama kedua hal); rows: 2–5 {aspect ≤16, left ≤48, right ≤48}.',
+  ],
+  BarChart: [
+    'membandingkan JUMLAH/angka dari data di materi (mis. persentase, populasi, nilai per kategori). Angka HARUS dari materi, jangan dikarang',
+    'unit? ≤10 (mis. "%", "juta"); bars: 2–6 {label ≤12, value ≥0, detail? ≤110}.',
+  ],
+  CodeBlock: [
+    'potongan kode program dari materi pemrograman (sintaks, contoh fungsi, konfigurasi); penonton mengeklik baris untuk penjelasannya',
+    'language ≤12 (mis. "Kotlin", "Python"); lines: 2–10 {code ≤46 karakter (indentasi spasi boleh), note? ≤110}. Tulis kode yang benar & ringkas; potong bila terlalu panjang.',
+  ],
+  PhoneMockup: [
+    'tampilan aplikasi ponsel / UI / navigasi antar layar (mis. bottom navigation, tab, alur layar aplikasi)',
+    'appTitle ≤16; items: 1–4 teks singkat ≤16 (isi layar); tabs: 2–4 {label ≤10 (nama tab/layar), detail ≤110}.',
   ],
 }
 

@@ -50,6 +50,32 @@ test('pembicara harus tokoh yang ada', () => {
   assert.match(parseScene(s).errors.join('\n'), /pembicara "telu" tidak dikenal/)
 })
 
+test('contoh setiap jenis papan valid (shared/fixtures/boards.json)', async () => {
+  const { readFileSync } = await import('node:fs')
+  const { BOARD_TYPES } = await import('../catalog.js')
+  const boards = JSON.parse(readFileSync(new URL('../fixtures/boards.json', import.meta.url), 'utf8'))
+  for (const type of BOARD_TYPES) {
+    assert.ok(boards[type], `contoh papan ${type} belum ada di fixtures/boards.json`)
+    const s = base()
+    s.board = boards[type]
+    s.lines[1].act = type === 'LineChart' ? [{ op: 'showBoard' }] : [{ op: 'showBoard' }, { op: 'highlight', i: 1 }]
+    const r = parseScene(s)
+    assert.equal(r.ok, true, `${type}: ${r.errors?.join('\n')}`)
+  }
+})
+
+test('FlowChain: meter tanpa slider ditolak; setSlider ke papan tanpa slider ditolak', async () => {
+  const { readFileSync } = await import('node:fs')
+  const boards = JSON.parse(readFileSync(new URL('../fixtures/boards.json', import.meta.url), 'utf8'))
+  const s = base()
+  s.board = { ...boards.FlowChain, meter: 'laju' }
+  assert.match(parseScene(s).errors.join('\n'), /meter hanya boleh diisi bersama slider/)
+  const t = base()
+  t.board = boards.Steps
+  t.lines[1].act = [{ op: 'setSlider', to: 3 }]
+  assert.match(parseScene(t).errors.join('\n'), /tidak punya penggeser/)
+})
+
 test('highlight di luar jumlah item ditolak', () => {
   const s = base()
   s.lines[1].act = [{ op: 'highlight', i: 3 }]

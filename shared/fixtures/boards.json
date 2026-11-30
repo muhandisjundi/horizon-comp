@@ -1,0 +1,105 @@
+{
+  "LineChart": {
+    "type": "LineChart",
+    "title": "Kuat tekan beton vs rasio air-semen",
+    "note": "Kurva ilustrasi (hukum Abrams).",
+    "f": { "kind": "abrams", "A": 100, "B": 14 },
+    "x": { "min": 0.3, "max": 0.8, "label": "rasio w/c", "step": 0.1 },
+    "y": { "min": 0, "max": 50, "label": "kuat tekan (MPa)", "step": 10, "unit": "MPa" },
+    "zones": [
+      { "from": 0.3, "to": 0.4, "label": "kental", "color": "#FCE7B8" },
+      { "from": 0.4, "to": 0.55, "label": "ideal", "color": "#D5ECEF" },
+      { "from": 0.55, "to": 0.8, "label": "encer", "color": "#FADBD2" }
+    ],
+    "slider": { "label": "w/c", "min": 0.3, "max": 0.8, "start": 0.4 }
+  },
+  "Timeline": {
+    "type": "Timeline",
+    "title": "Jalan menuju kemerdekaan",
+    "events": [
+      { "year": "1908", "label": "Budi Utomo", "detail": "Berdiri pada 20 Mei 1908, diperingati sebagai Hari Kebangkitan Nasional." },
+      { "year": "1928", "label": "Sumpah Pemuda", "detail": "Diikrarkan pada 28 Oktober 1928 dalam Kongres Pemuda II." },
+      { "year": "1945", "label": "Proklamasi", "detail": "Dibacakan pada 17 Agustus 1945 oleh Soekarno dan Hatta." }
+    ]
+  },
+  "FlowChain": {
+    "type": "FlowChain",
+    "title": "Siklus air (tanpa penggeser)",
+    "note": "Meter & penggeser opsional.",
+    "steps": [
+      { "label": "Penguapan", "detail": "Panas matahari membuat air laut, sungai, dan danau menguap menjadi uap air." },
+      { "label": "Pengembunan", "detail": "Di ketinggian yang dingin, uap air mengembun menjadi titik air dan membentuk awan." },
+      { "label": "Hujan", "detail": "Titik air yang membesar jatuh ke bumi sebagai hujan." },
+      { "label": "Aliran", "detail": "Air mengalir lewat sungai atau meresap ke tanah, lalu kembali ke laut." }
+    ]
+  },
+  "Steps": {
+    "type": "Steps",
+    "title": "Memasang Bottom Navigation",
+    "steps": [
+      { "label": "Tambahkan BottomNavigationView ke layout", "detail": "Letakkan komponen navigasi di bagian bawah layar utama aplikasi." },
+      { "label": "Buat menu berisi item tab", "detail": "Setiap item menu menjadi satu tab dengan ikon dan judul." },
+      { "label": "Hubungkan dengan NavController", "detail": "NavController mengatur perpindahan layar saat tab ditekan." },
+      { "label": "Atur launchSingleTop & popUpTo", "detail": "Mencegah layar yang sama menumpuk di back stack ketika tab ditekan berulang." }
+    ]
+  },
+  "ConceptMap": {
+    "type": "ConceptMap",
+    "title": "Komponen aplikasi Android",
+    "center": "Aplikasi Android",
+    "nodes": [
+      { "label": "Activity", "detail": "Satu layar yang berinteraksi dengan pengguna." },
+      { "label": "Fragment", "detail": "Bagian layar yang bisa dipakai ulang di dalam Activity." },
+      { "label": "Service", "detail": "Menjalankan tugas di latar belakang tanpa tampilan." },
+      { "label": "Broadcast", "detail": "Menerima pesan sistem, misalnya baterai lemah." },
+      { "label": "Content Provider", "detail": "Membagikan data aplikasi ke aplikasi lain secara aman." }
+    ]
+  },
+  "Compare": {
+    "type": "Compare",
+    "title": "Activity vs Fragment",
+    "left": "Activity",
+    "right": "Fragment",
+    "rows": [
+      { "aspect": "Peran", "left": "Satu layar penuh aplikasi", "right": "Bagian dari sebuah layar" },
+      { "aspect": "Siklus hidup", "left": "Berdiri sendiri", "right": "Mengikuti Activity induknya" },
+      { "aspect": "Pemakaian ulang", "left": "Sulit dipakai ulang", "right": "Mudah dipakai di banyak layar" }
+    ]
+  },
+  "BarChart": {
+    "type": "BarChart",
+    "title": "Pangsa pasar sistem operasi ponsel",
+    "note": "Contoh data ilustrasi.",
+    "unit": "%",
+    "bars": [
+      { "label": "Android", "value": 71, "detail": "Dipakai oleh banyak produsen ponsel." },
+      { "label": "iOS", "value": 28, "detail": "Hanya untuk perangkat Apple." },
+      { "label": "Lainnya", "value": 1 }
+    ]
+  },
+  "CodeBlock": {
+    "type": "CodeBlock",
+    "title": "Navigasi ke layar baru",
+    "language": "Kotlin",
+    "lines": [
+      { "code": "navController.navigate(route) {", "note": "Pindah ke layar tujuan sesuai rute." },
+      { "code": "  launchSingleTop = true", "note": "Jangan membuat salinan layar yang sama di atas back stack." },
+      { "code": "  popUpTo(startId) {", "note": "Bersihkan back stack sampai layar awal." },
+      { "code": "    saveState = true", "note": "Simpan posisi gulir dan isi layar sebelum ditutup." },
+      { "code": "  }" },
+      { "code": "  restoreState = true", "note": "Pulihkan keadaan layar saat tab dibuka lagi." },
+      { "code": "}" }
+    ]
+  },
+  "PhoneMockup": {
+    "type": "PhoneMockup",
+    "title": "Bottom Navigation",
+    "appTitle": "Aplikasi Belajar",
+    "items": ["Materi terbaru", "Lanjut belajar", "Rekomendasi"],
+    "tabs": [
+      { "label": "Beranda", "detail": "Layar utama berisi ringkasan materi terbaru." },
+      { "label": "Cari", "detail": "Mencari materi; posisi pencarian tetap tersimpan saat pindah tab." },
+      { "label": "Profil", "detail": "Data pengguna dan pengaturan aplikasi." }
+    ]
+  }
+}

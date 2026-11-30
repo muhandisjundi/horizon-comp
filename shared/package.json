@@ -9,7 +9,8 @@
     "./catalog": "./catalog.js",
     "./compute": "./compute.js",
     "./schema/scene": "./schema/scene.js",
-    "./schema/storyboard": "./schema/storyboard.js"
+    "./schema/storyboard": "./schema/storyboard.js",
+    "./fixtures/*": "./fixtures/*"
   },
   "dependencies": {
     "zod": "^4.6.7"

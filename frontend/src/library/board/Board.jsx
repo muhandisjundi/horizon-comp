@@ -1,16 +1,29 @@
 // Bingkai papan tulis + pemilih komponen berdasarkan `spec.type`.
+import { BOARD_TYPES } from '@horizon/shared/catalog'
 import { T } from '../Text'
+import { BarChart } from './BarChart'
+import { CodeBlock } from './CodeBlock'
+import { Compare } from './Compare'
+import { ConceptMap } from './ConceptMap'
 import { FlowChain } from './FlowChain'
 import { LineChart } from './LineChart'
+import { PhoneMockup } from './PhoneMockup'
+import { Steps } from './Steps'
 import { Timeline } from './Timeline'
 
-export const BOARD_COMPONENTS = { LineChart, Timeline, FlowChain }
+export const BOARD_COMPONENTS = { LineChart, Timeline, FlowChain, Steps, ConceptMap, Compare, BarChart, CodeBlock, PhoneMockup }
+
+const missing = BOARD_TYPES.filter((t) => !BOARD_COMPONENTS[t])
+if (missing.length) throw new Error(`Komponen papan belum ada untuk: ${missing.join(', ')}`)
+
+/** Papan yang langsung menampilkan item pertama (punya panel penjelasan). */
+const FIRST_SELECTED = new Set(['FlowChain', 'Steps', 'ConceptMap', 'CodeBlock', 'PhoneMockup'])
 
 /** Nilai awal penggeser & sorotan untuk sebuah spesifikasi papan. */
 export function boardInitialState(spec) {
   return {
     slider: spec.slider ? spec.slider.start : 0,
-    highlight: spec.type === 'FlowChain' ? 0 : null,
+    highlight: FIRST_SELECTED.has(spec.type) ? 0 : null,
   }
 }
 

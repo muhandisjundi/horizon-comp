@@ -117,11 +117,86 @@ export const flowChainSchema = z.object({
   ...boardBase,
   // Tata letak saat ini adalah lingkaran 4 kotak.
   steps: z.array(z.object({ label: shortText(14), detail: shortText(110) })).length(4),
-  meter: shortText(20),
-  slider: sliderSchema,
+  /** Meter + penggeser OPSIONAL: hanya bila ada besaran angka yang benar-benar memengaruhi proses. */
+  meter: shortText(20).optional(),
+  slider: sliderSchema.optional(),
 })
 
-export const boardSchema = z.discriminatedUnion('type', [lineChartSchema, timelineSchema, flowChainSchema])
+/** Item yang bisa diklik untuk menampilkan penjelasan. */
+const pickItem = (labelMax) => z.object({ label: shortText(labelMax), detail: shortText(110) })
+
+/** Daftar langkah berurutan (2–6), bukan harus 4. */
+export const stepsSchema = z.object({
+  type: z.literal('Steps'),
+  ...boardBase,
+  steps: z.array(pickItem(44)).min(2).max(6),
+})
+
+/** Peta konsep: satu konsep pusat dengan 2–6 konsep terkait. */
+export const conceptMapSchema = z.object({
+  type: z.literal('ConceptMap'),
+  ...boardBase,
+  center: shortText(22),
+  nodes: z.array(pickItem(18)).min(2).max(6),
+})
+
+/** Perbandingan dua hal per aspek (tabel 2 kolom). */
+export const compareSchema = z.object({
+  type: z.literal('Compare'),
+  ...boardBase,
+  left: shortText(20),
+  right: shortText(20),
+  rows: z
+    .array(z.object({ aspect: shortText(16), left: shortText(48), right: shortText(48) }))
+    .min(2)
+    .max(5),
+})
+
+/** Grafik batang dari DATA di materi (angka ditulis dari PDF, bukan dikarang). */
+export const barChartSchema = z.object({
+  type: z.literal('BarChart'),
+  ...boardBase,
+  unit: z.string().max(10).optional(),
+  bars: z
+    .array(z.object({ label: shortText(12), value: z.number().min(0), detail: z.string().max(110).optional() }))
+    .min(2)
+    .max(6),
+})
+
+/** Potongan kode program; setiap baris boleh punya catatan penjelasan. */
+export const codeBlockSchema = z.object({
+  type: z.literal('CodeBlock'),
+  ...boardBase,
+  language: shortText(12),
+  // Kode tidak di-trim agar indentasi terjaga; baris kosong boleh.
+  lines: z.array(z.object({ code: z.string().max(46), note: z.string().max(110).optional() })).min(2).max(10),
+})
+
+/** Mockup layar ponsel dengan navigasi tab bawah (aplikasi mobile, UI). */
+export const phoneMockupSchema = z.object({
+  type: z.literal('PhoneMockup'),
+  ...boardBase,
+  appTitle: shortText(16),
+  items: z.array(shortText(16)).min(1).max(4),
+  tabs: z.array(pickItem(10)).min(2).max(4),
+})
+
+export const boardSchema = z.discriminatedUnion('type', [
+  lineChartSchema, timelineSchema, flowChainSchema,
+  stepsSchema, conceptMapSchema, compareSchema, barChartSchema, codeBlockSchema, phoneMockupSchema,
+])
+
+/** Daftar item yang bisa disorot (op "highlight") per jenis papan. */
+export const BOARD_ITEMS = {
+  Timeline: (b) => b.events,
+  FlowChain: (b) => b.steps,
+  Steps: (b) => b.steps,
+  ConceptMap: (b) => b.nodes,
+  Compare: (b) => b.rows,
+  BarChart: (b) => b.bars,
+  CodeBlock: (b) => b.lines,
+  PhoneMockup: (b) => b.tabs,
+}
 
 // ---------- Dialog & aksi ----------
 export const actionSchema = z.discriminatedUnion('op', [
@@ -180,8 +255,10 @@ export const sceneSchema = z
 
     // Jumlah item yang bisa disorot di papan.
     const b = s.board
-    const highlightCount = b.type === 'Timeline' ? b.events.length : b.type === 'FlowChain' ? b.steps.length : 0
-    const slider = 'slider' in b ? b.slider : null
+    const highlightCount = BOARD_ITEMS[b.type]?.(b).length ?? 0
+    const slider = b.slider ?? null
+
+    if (b.type === 'FlowChain' && b.meter && !b.slider) issue(['board', 'meter'], 'meter hanya boleh diisi bersama slider')
 
     if (b.type === 'LineChart') {
       b.zones.forEach((z, i) => {

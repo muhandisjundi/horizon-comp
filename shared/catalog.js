@@ -12,7 +12,7 @@ export const HAIR_STYLES = ['short', 'long', 'none']
 export const HATS = ['none', 'helm', 'peci']
 export const ITEMS = ['none', 'clipboard', 'flag', 'beaker']
 
-export const BOARD_TYPES = ['LineChart', 'Timeline', 'FlowChain']
+export const BOARD_TYPES = ['LineChart', 'Timeline', 'FlowChain', 'Steps', 'ConceptMap', 'Compare', 'BarChart', 'CodeBlock', 'PhoneMockup']
 
 /**
  * Transisi antar scene yang bisa dijalankan pemutar.

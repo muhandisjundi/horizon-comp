@@ -1,7 +1,29 @@
 // Pratinjau pustaka aset — HANYA saat pengembangan (buka http://localhost:5173/?pustaka).
 // Dipakai untuk memeriksa latar & properti baru (mis. hasil Claude chat) sebelum di-commit.
+import { useState } from 'react'
 import { BACKGROUNDS as BG_INFO, PROPS as PROP_INFO } from '@horizon/shared/assets'
-import { BACKGROUNDS, Figure, Mascot, PROPS, STAGE_H, STAGE_W } from '../library'
+import BOARD_SAMPLES from '@horizon/shared/fixtures/boards.json'
+import { BACKGROUNDS, Board, boardInitialState, Figure, Mascot, PROPS, STAGE_H, STAGE_W } from '../library'
+
+/** Satu papan contoh yang bisa diklik/digeser seperti di pemutar. */
+function BoardPreview({ spec }) {
+  const init = boardInitialState(spec)
+  const [slider, setSlider] = useState(init.slider)
+  const [highlight, setHighlight] = useState(init.highlight)
+  return (
+    <svg viewBox="220 20 520 340" className="stage block w-full bg-[#EAF6FA]">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+          <path d="M0,0 L10,5 L0,10z" fill="#2B2118" />
+        </marker>
+        <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+          <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#2B2118" floodOpacity=".2" />
+        </filter>
+      </defs>
+      <Board spec={spec} visible glow={false} slider={slider} onSlider={setSlider} highlight={highlight} onHighlight={setHighlight} />
+    </svg>
+  )
+}
 
 const SAMPLE_FIG = { skin: '#E8BE94', hair: { style: 'short', color: '#2B2118' }, hat: 'none', top: '#4A7FBF', bottom: '#3B4A66', item: 'none' }
 
@@ -32,6 +54,16 @@ export function DevLibrary() {
           Terdaftar di shared/assets.js tapi filenya belum ada: {[...missingBg, ...missingProp].join(', ')}
         </p>
       )}
+
+      <h2 className="mb-2 mt-5 text-base font-bold">Papan tulis ({Object.keys(BOARD_SAMPLES).length} jenis)</h2>
+      <p className="mb-2 mt-0 text-[12px] text-muted">Contoh dari shared/fixtures/boards.json (dipakai juga oleh uji otomatis). Klik item / geser penggeser untuk mencoba.</p>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {Object.entries(BOARD_SAMPLES).map(([type, spec]) => (
+          <Card key={type} title={type} sub={spec.title}>
+            <BoardPreview spec={spec} />
+          </Card>
+        ))}
+      </div>
 
       <h2 className="mb-2 mt-5 text-base font-bold">Latar ({Object.keys(BACKGROUNDS).length})</h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

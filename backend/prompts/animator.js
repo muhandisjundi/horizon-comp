@@ -30,8 +30,8 @@ Setiap baris: {who, expr, other?, text, act?}
 - act: aksi saat baris dimulai (opsional), urut:
     {op:"showBoard"}         tampilkan papan (lakukan di baris ke-1 atau ke-2)
     {op:"point"} / {op:"rest"}  maskot menunjuk papan / menurunkan tangan
-    {op:"setSlider", to}     geser penggeser papan (hanya LineChart & FlowChain; nilai dalam rentang slider)
-    {op:"highlight", i}      sorot item ke-i (mulai 0; hanya Timeline & FlowChain)
+    {op:"setSlider", to}     geser penggeser papan (HANYA bila papan punya slider: LineChart, atau FlowChain yang diberi slider; nilai dalam rentang slider)
+    {op:"highlight", i}      sorot item ke-i (mulai 0; semua papan KECUALI LineChart — menyorot peristiwa/tahap/langkah/node/baris/batang/baris kode/tab yang sedang dibahas)
     {op:"hop"}               maskot melompat senang (pakai di momen "aha")
 Alur yang baik: tokoh tambahan membuka dengan pertanyaan/kebingungan nyata → maskot menjelaskan sambil menunjuk papan → contoh/metafora dari storyboard → tokoh tambahan menyimpulkan dengan kata-katanya sendiri. Ikuti "beats" storyboard secara berurutan. Isi harus SETIA pada materi; jangan menambah fakta yang tidak ada di storyboard.
 

@@ -68,6 +68,7 @@ shared/        paket @horizon/shared, dipakai frontend & backend (impor: '@horiz
   schema/storyboard.js  skema zod storyboard (kontrak Agent 1 → Agent 2) + parseStoryboard
   schema/*.test.js   uji node:test (npm test dari root)
   fixtures/storyboard-siklus-air.json  contoh storyboard 5 scene (untuk uji Agent 2)
+  fixtures/boards.json  satu contoh per jenis papan (dipakai uji otomatis & halaman ?pustaka)
 frontend/      React + Vite + Tailwind; satu halaman (App.jsx)
   prototypes/  HTML mandiri: v1 (grafik Transformer), v2 (karakter+dialog), v3 (tiga materi, paling penting)
   sample/      PPTX materi contoh (Deep Learning Session 6: Transformers) untuk uji pipeline
@@ -76,7 +77,7 @@ frontend/      React + Vite + Tailwind; satu halaman (App.jsx)
                tombol "(dev) muat hasil uji .json" hanya saat npm run dev), LessonInfo (berkas & daftar scene),
                QuizSection (kuis opsional: kuis scene + kuis penutup), SummarySection (rangkuman)
   src/lib/api.js   klien backend (dev: proxy Vite /api → localhost:3001; produksi: VITE_API_URL)
-  src/library/ pustaka aset: tokoh (Mascot, Figure), papan tulis (LineChart, Timeline, FlowChain),
+  src/library/ pustaka aset: tokoh (Mascot, Figure), papan tulis board/ (9 jenis, lihat skema scene),
                backgrounds/<nama>.jsx & props/<nama>.jsx — SATU FILE PER ASET, terdaftar otomatis
                (import.meta.glob); halaman pratinjau dev: http://localhost:5173/?pustaka
 docs/prompts/  prompt untuk membuat latar & properti dengan Claude chat (README.md = langkah-langkahnya)
@@ -127,7 +128,8 @@ Agent 1 hanya menulis garis besar (`beats`, `board.idea`); naskah lengkap dan de
 { background: 'konstruksi'|'sejarah'|'alam',
   props:[{asset, x, y, scale?}],
   extras:[{id, name, x, y, scale, expr, tag, fig:{skin, hair:{style:'short'|'long'|'none',color}, hat:'none'|'helm'|'peci', top, bottom, vest?, labcoat?, item:'none'|'clipboard'|'flag'|'beaker'}}],
-  board:{type:'LineChart'|'Timeline'|'FlowChain', title, note, ...spesifik komponen},
+  board:{type:'LineChart'|'Timeline'|'FlowChain'|'Steps'|'ConceptMap'|'Compare'|'BarChart'|'CodeBlock'|'PhoneMockup', title, note, ...spesifik komponen},
+        (FlowChain: meter & slider OPSIONAL; op highlight berlaku untuk semua papan kecuali LineChart; setSlider hanya papan yang punya slider)
   lines:[{who, expr:'neutral'|'happy'|'confused'|'surprised'|'think', other?, text, act?:[{op:'showBoard'|'point'|'rest'|'setSlider'|'highlight'|'hop', ...}]}],
   explore:'teks instruksi eksplorasi',
   quiz?:{q, opts:[], ans, ok, no} }   ← OPSIONAL; ditampilkan di bagian Kuis halaman, bukan di dalam pemutar
@@ -138,7 +140,7 @@ Angka di papan tulis **dihitung oleh kode** (`shared/compute.js`, mis. `f:{kind:
 1. ~~Kerangka backend, folder bersama, skema storyboard, Agent 1 & 2, lapisan lesson, halaman baru~~ (selesai).
 2. **Perbanyak pustaka (temuan uji PDF mobile dev 30 Nov):** materi di luar teknik/sejarah/alam mendapat latar & papan yang tidak cocok, dan FlowChain memaksa meter/penggeser tak bermakna.
    - ✅ Latar netral (kelas, ruang-kerja, laboratorium, kota) & 13 properti umum (teknologi, belajar, sains, kesehatan, ekonomi) — dibuat 30 Nov 2026. Aset berikutnya bisa ditambah lewat `docs/prompts/` atau diminta langsung di sesi Claude Code.
-   - Papan umum (dikerjakan di kode): Daftar Langkah (jumlah bebas), Peta Konsep, Perbandingan, Grafik Batang, Potongan Kode, Mockup Ponsel; meter/penggeser FlowChain dijadikan opsional; prompt: pilih latar netral bila topik tidak cocok.
+   - ✅ Papan umum (30 Nov 2026): Steps (daftar langkah 2–6), ConceptMap (peta konsep), Compare (perbandingan 2 kolom), BarChart (grafik batang dari data materi), CodeBlock (potongan kode), PhoneMockup (layar ponsel + tab); meter/penggeser FlowChain opsional; prompt kedua agent diperbarui.
    - Pilihan lanjutan bila perlu: AI menggambar properti SVG (disaring), AI membuat gambar latar (eksperimen).
 3. Pesan ramah saat kuota model habis; cache hasil per hash PDF di IndexedDB.
 4. Transisi keluar scene (sekarang hanya animasi masuk) dan kamera pan/zoom yang lebih halus.
