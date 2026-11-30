@@ -1,14 +1,10 @@
-// Daftar nama aset yang tersedia di pustaka. Dipakai bersama oleh skema zod
-// (untuk validasi JSON keluaran AI) dan oleh registri komponen (lihat index.js),
-// sehingga keduanya tidak bisa saling tidak sinkron tanpa ketahuan.
+// Daftar nama yang sah di pustaka. Dipakai bersama oleh skema zod (validasi JSON
+// keluaran AI), prompt agent, dan registri komponen frontend.
+// Nama latar & properti diambil dari shared/assets.js (tempat menambah aset baru).
+import { BACKGROUNDS, PROPS } from './assets.js'
 
-export const BACKGROUND_NAMES = ['konstruksi', 'sejarah', 'alam']
-
-export const PROP_NAMES = [
-  'crane', 'mixer', 'cone', 'bricks', 'pillar',
-  'flag', 'building', 'tree',
-  'mountain', 'cloud', 'sun', 'sea',
-]
+export const BACKGROUND_NAMES = BACKGROUNDS.map((b) => b.name)
+export const PROP_NAMES = PROPS.map((p) => p.name)
 
 export const EXPRESSIONS = ['neutral', 'happy', 'confused', 'surprised', 'think']
 

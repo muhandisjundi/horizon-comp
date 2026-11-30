@@ -1,30 +1,15 @@
-// Deskripsi pustaka aset untuk prompt AI. Dipakai bersama oleh Agent 1 (Sutradara,
+// Deskripsi pustaka untuk prompt AI. Dipakai bersama oleh Agent 1 (Sutradara,
 // perlu tahu GUNA tiap aset) dan Agent 2 (Animator, perlu tahu UKURAN & posisi).
-// Nama aset diambil dari shared/catalog.js; bila aset baru ditambahkan di sana tanpa
-// deskripsi di sini, modul ini melempar error saat dimuat (agar tidak terlupa).
-import { BACKGROUND_NAMES, BOARD_TYPES, PROP_NAMES, TRANSITIONS } from '@horizon/shared/catalog'
+// Latar & properti dibaca dari shared/assets.js (tempat menambah aset gambar baru).
+// Papan tulis & transisi dideskripsikan di sini; bila jenis baru ditambahkan di
+// shared/catalog.js tanpa deskripsi, modul ini melempar error saat dimuat.
+import { BACKGROUNDS, PROPS } from '@horizon/shared/assets'
+import { BOARD_TYPES, TRANSITIONS } from '@horizon/shared/catalog'
 
-export const BACKGROUNDS_DESC = {
-  konstruksi: 'langit biru, siluet gedung, tanah cokelat proyek — teknik, bangunan, pekerjaan lapangan',
-  sejarah: 'langit senja krem, pepohonan kering, lantai paving — sejarah, budaya, peristiwa masa lalu',
-  alam: 'langit cerah, padang rumput hijau — sains alam, lingkungan, geografi, biologi',
-}
+export const BACKGROUNDS_DESC = Object.fromEntries(BACKGROUNDS.map((b) => [b.name, `${b.look} — cocok untuk: ${b.topics}`]))
 
 // [guna, ukuran & penempatan]; titik (x,y) properti = DASAR benda.
-export const PROPS_DESC = {
-  crane: ['derek proyek', 'tinggi ±350, lengan ke kanan ±180; tepi kiri (x 60–110), y 412'],
-  mixer: ['truk molen beton', '±90×100; di tanah, y 470–485'],
-  cone: ['kerucut lalu lintas', 'kecil; di tanah, y 460–480'],
-  bricks: ['tumpukan bata', '±90×30; di tanah, y 470–485'],
-  pillar: ['tiang + balok jembatan', '±200×186; y 412, kanan belakang tokoh (x 760–820)'],
-  flag: ['tiang bendera merah-putih', 'tinggi ±120; di tanah, y 412–430'],
-  building: ['gedung bergaya kolonial', '±250×166; y 412, di tepi (x 90–130 atau 830–870)'],
-  tree: ['pohon', '±70×120; di tanah, y 420–480'],
-  mountain: ['gunung bersalju', '±380×220; y 424, di tepi (x 780–840 atau 120–180)'],
-  cloud: ['awan bergerak', 'di langit, y 30–90'],
-  sun: ['matahari', 'di langit, y 50–90, biasanya x 850–900'],
-  sea: ['laut selebar panggung', 'selalu x 480, y 424 (cocok untuk latar "alam")'],
-}
+export const PROPS_DESC = Object.fromEntries(PROPS.map((p) => [p.name, [p.use, `${p.size}; ${p.place}`]]))
 
 // [kapan dipakai, struktur field untuk Animator]
 export const BOARDS_DESC = {
@@ -56,10 +41,8 @@ export const TRANSITIONS_DESC = {
   walk: 'maskot berjalan keluar lalu masuk di latar baru (perjalanan/langkah berikutnya)',
 }
 
-// Pastikan setiap aset di katalog punya deskripsi.
+// Pastikan setiap jenis papan & transisi di katalog punya deskripsi.
 for (const [names, desc, label] of [
-  [BACKGROUND_NAMES, BACKGROUNDS_DESC, 'latar'],
-  [PROP_NAMES, PROPS_DESC, 'properti'],
   [BOARD_TYPES, BOARDS_DESC, 'papan'],
   [TRANSITIONS, TRANSITIONS_DESC, 'transisi'],
 ]) {

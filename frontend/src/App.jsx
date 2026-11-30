@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { parseScene } from '@horizon/shared/schema/scene'
 import { parseStoryboard } from '@horizon/shared/schema/storyboard'
+import { DevLibrary } from './components/DevLibrary'
 import { HeroPreview } from './components/HeroPreview'
 import { LessonInfo } from './components/LessonInfo'
 import { QuizSection } from './components/QuizSection'
@@ -12,6 +13,12 @@ import { requestScene, requestStoryboard } from './lib/api'
 import { LessonPlayer } from './player/LessonPlayer'
 
 export default function App() {
+  // Halaman pratinjau pustaka aset, hanya saat pengembangan: /?pustaka
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('pustaka')) return <DevLibrary />
+  return <Home />
+}
+
+function Home() {
   const [file, setFile] = useState(null) // {name, size}
   const [status, setStatus] = useState(null) // teks saat sedang membaca PDF
   const [error, setError] = useState(null)

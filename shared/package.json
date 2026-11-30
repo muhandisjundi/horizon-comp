@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Kode bersama frontend & backend: katalog aset, fungsi hitung papan tulis, skema zod",
   "exports": {
+    "./assets": "./assets.js",
     "./catalog": "./catalog.js",
     "./compute": "./compute.js",
     "./schema/scene": "./schema/scene.js",

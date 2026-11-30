@@ -61,7 +61,8 @@ Repo adalah **npm workspaces** (`package.json` di root): jalankan `npm install` 
 CLAUDE.md
 package.json   workspaces: shared, frontend, backend (satu package-lock.json di root)
 shared/        paket @horizon/shared, dipakai frontend & backend (impor: '@horizon/shared/...')
-  catalog.js         nama aset, ekspresi, jenis papan, TRANSITIONS, LEVELS, SCENE_LIMITS, MASCOT_ID
+  assets.js          DAFTAR LATAR & PROPERTI (nama + deskripsi) — satu-satunya tempat menambah aset gambar
+  catalog.js         nama sah (dari assets.js), ekspresi, jenis papan, TRANSITIONS, LEVELS, SCENE_LIMITS, MASCOT_ID
   compute.js         fungsi hitung papan tulis (kurva, softmax)
   schema/scene.js    skema zod scene + parseScene (cek referensi silang)
   schema/storyboard.js  skema zod storyboard (kontrak Agent 1 → Agent 2) + parseStoryboard
@@ -75,7 +76,11 @@ frontend/      React + Vite + Tailwind; satu halaman (App.jsx)
                tombol "(dev) muat hasil uji .json" hanya saat npm run dev), LessonInfo (berkas & daftar scene),
                QuizSection (kuis opsional: kuis scene + kuis penutup), SummarySection (rangkuman)
   src/lib/api.js   klien backend (dev: proxy Vite /api → localhost:3001; produksi: VITE_API_URL)
-  src/library/ pustaka aset: latar, properti, tokoh (Mascot, Figure), papan tulis (LineChart, Timeline, FlowChain)
+  src/library/ pustaka aset: tokoh (Mascot, Figure), papan tulis (LineChart, Timeline, FlowChain),
+               backgrounds/<nama>.jsx & props/<nama>.jsx — SATU FILE PER ASET, terdaftar otomatis
+               (import.meta.glob); halaman pratinjau dev: http://localhost:5173/?pustaka
+docs/prompts/  prompt untuk membuat latar & properti dengan Claude chat (README.md = langkah-langkahnya)
+scripts/check-assets.mjs  pemeriksa aset: daftar ↔ file cocok, file aman (tanpa skrip/tautan/event); npm run check:assets
   src/player/  Player (satu scene: dialog → eksplorasi, tanpa kuis), LessonPlayer (semua scene + transisi masuk)
 backend/       Node ≥22, ES module; dideploy sebagai project Vercel terpisah (root backend/)
   api/         satu file = satu endpoint (export GET/POST/OPTIONS, format Web Request/Response)
@@ -131,12 +136,15 @@ Angka di papan tulis **dihitung oleh kode** (`shared/compute.js`, mis. `f:{kind:
 
 ## 6. Langkah berikutnya
 1. ~~Kerangka backend, folder bersama, skema storyboard, Agent 1 & 2, lapisan lesson, halaman baru~~ (selesai).
-2. Uji dengan PDF materi asli (lebih panjang, ada gambar/diagram) lewat halaman web; perbaiki prompt dari hasilnya.
+2. **Perbanyak pustaka (temuan uji PDF mobile dev 30 Nov):** materi di luar teknik/sejarah/alam mendapat latar & papan yang tidak cocok, dan FlowChain memaksa meter/penggeser tak bermakna.
+   - Latar netral & properti umum: dibuat pemilik proyek dengan Claude chat memakai `docs/prompts/` (format satu file per aset sudah siap).
+   - Papan umum (dikerjakan di kode): Daftar Langkah (jumlah bebas), Peta Konsep, Perbandingan, Grafik Batang, Potongan Kode, Mockup Ponsel; meter/penggeser FlowChain dijadikan opsional; prompt: pilih latar netral bila topik tidak cocok.
+   - Pilihan lanjutan bila perlu: AI menggambar properti SVG (disaring), AI membuat gambar latar (eksperimen).
 3. Pesan ramah saat kuota model habis; cache hasil per hash PDF di IndexedDB.
 4. Transisi keluar scene (sekarang hanya animasi masuk) dan kamera pan/zoom yang lebih halus.
 5. Cache hasil; deploy ke Vercel (frontend dan backend sebagai dua project dari repo ini; cek dukungan workspaces).
 6. Desain dan ganti maskot menjadi Profesor Juna.
-7. Perbanyak pustaka (latar, properti, komponen: grafik batang, tabel, diagram), lalu integrasi TTS.
+7. Integrasi TTS.
 8. Tulis README sesuai syarat lomba, cantumkan sumber/lisensi aset (aset digambar sendiri dengan SVG).
 
 ## 7. Hal yang belum diputuskan
