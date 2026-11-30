@@ -1,7 +1,7 @@
 // Konfigurasi backend dari environment variable. Satu-satunya tempat yang
 // membaca process.env, agar mudah dicek apa saja yang dibutuhkan.
 
-export const PROVIDERS = ['claude', 'gemini']
+export const PROVIDERS = ['claude', 'gemini', 'openrouter']
 
 /** Mengurai "provider:nama-model" → {provider, model}. Kosong → null. */
 export function parseModelRef(value, envName) {
@@ -32,6 +32,7 @@ export function getConfig() {
     keys: {
       claude: process.env.ANTHROPIC_API_KEY || null,
       gemini: process.env.GEMINI_API_KEY || null,
+      openrouter: process.env.OPENROUTER_API_KEY || null,
     },
     allowedOrigins: (process.env.ALLOWED_ORIGINS || 'http://localhost:5173')
       .split(',')

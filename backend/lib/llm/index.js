@@ -4,8 +4,20 @@
 // 3. bila tidak valid, meminta perbaikan SEKALI dengan menyertakan daftar kesalahan.
 import * as claude from './claude.js'
 import * as gemini from './gemini.js'
+import * as openrouter from './openrouter.js'
 
-const PROVIDERS = { claude, gemini }
+const PROVIDERS = { claude, gemini, openrouter }
+
+/**
+ * Meringkas error provider menjadi satu baris: kode status + pesan utama.
+ * Error mentah Gemini/Claude bisa berupa JSON panjang berisi puluhan baris.
+ */
+function shortReason(e) {
+  const raw = String(e?.message ?? e)
+  const status = e?.status ?? raw.match(/"code":\s*(\d{3})/)?.[1]
+  const msg = raw.match(/"message":\s*"([^"\\]*)/)?.[1] ?? raw
+  return `${status ? `[${status}] ` : ''}${msg.split('\n')[0].trim().slice(0, 160)}`
+}
 
 function formatIssues(error) {
   return error.issues.map((i) => `- ${i.path.length ? i.path.join('.') : '(akar)'}: ${i.message}`).join('\n')
@@ -49,8 +61,9 @@ export async function runAgentModel(chain, keys, args) {
       const out = await runWithRepair(ref, keys, args)
       return { ...out, failures }
     } catch (e) {
-      failures.push(`${ref.provider}:${ref.model} → ${e.message}`)
-      console.error(`[llm] ${ref.provider}:${ref.model} gagal:`, e.message, e.issues ?? '')
+      const reason = shortReason(e)
+      failures.push(`${ref.provider}:${ref.model} → ${reason}`)
+      console.error(`[llm] ${ref.provider}:${ref.model} gagal: ${reason}`, e.issues ?? '')
     }
   }
   const err = new Error('Semua model untuk agent ini gagal')

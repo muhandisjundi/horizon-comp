@@ -31,7 +31,8 @@ Referensi gaya: Reel Skill (maskot tetap + panggung berganti), Ferron Labs (graf
 - **Dua agent (workflow 2 tahap dengan peran tetap, bukan agent otonom):**
   - **Agent 1 "Sutradara"**: membaca PDF langsung → **storyboard** terstruktur (JSON, divalidasi zod): ringkasan materi, tujuan belajar, daftar scene beserta konsep, latar, tokoh, metafora, transisi ke scene berikutnya, garis besar dialog, ide interaksi, kuis, halaman sumber. Wajib diberi **katalog pustaka aset** di prompt agar hanya memilih yang bisa dirender. Model **Gemini `gemini-4-neon`** (cadangan: `claude-opus-5-5`). Daftar model yang tersedia untuk kunci yang dipakai: `npm run models` di `backend/`.
   - **Agent 2 "Animator"**: storyboard + nomor scene → **JSON scene** (skema `scene.js`). Dipanggil **per scene, paralel**; scene 1 dipanggil duluan dan langsung diputar. Model **Claude Opus** (`claude-opus-5-5`), memakai structured outputs + validasi zod, perbaikan sekali bila gagal, lalu tampilan cadangan.
-  - Model tiap agent **diatur lewat konfigurasi/env**, dengan **cadangan** (mis. Agent 1 jatuh ke Claude bila Gemini gagal/kuota habis).
+  - Model tiap agent **diatur lewat konfigurasi/env**, dengan **cadangan** (mis. Agent 1 jatuh ke Claude bila Gemini gagal/kuota habis). Provider yang didukung: `claude`, `gemini`, `openrouter`.
+  - **Status akses API (30 Nov 2026):** saldo API Anthropic $0 (perlu "Add funds"); `gemini-4-neon` tidak punya kuota gratis (`limit: 0`, perlu billing Google); model Gemini Flash gratis sering 503/timeout. **OpenRouter tier gratis jalan**: uji Agent 2 (storyboard siklus air, 5 scene) → `baidu/ernie-5.5-flash-preview:free` 5/5 lolos tanpa perbaikan, 75 dtk, dialog natural; `nvidia/nemotron-3.5-super-vl:free` 5/5 tapi semua perlu perbaikan, 266 dtk; `google/gemma-4-31b-it:free` tidak mendukung JSON terstruktur. Kuota gratis OpenRouter kecil (±50 permintaan/hari tanpa beli kredit), jadi untuk demo juri tetap perlu model berbayar atau materi demo yang dibuat lebih dulu.
   - **Tanpa tinjauan storyboard oleh pengguna**: unggah → storyboard → animasi langsung. Storyboard boleh ditampilkan di panel "proses AI" untuk juri.
   - **Jumlah scene: 5–9 per materi, ditentukan Agent 1 sesuai kerumitan, maksimal 13** (skema storyboard: min 3, maks 13).
 - **Workflow disimpan sebagai kode di repo** (bukan n8n/Make): juri harus bisa melihat kodenya dan tidak boleh ada layanan pihak ketiga yang bisa mati saat penilaian. Endpoint serverless: `/api/storyboard`, `/api/scene`, `/api/tts`. Urutan panggilan diatur frontend sehingga tiap fungsi berumur pendek (aman dari batas waktu serverless); Agent 1 memakai streaming.
@@ -79,11 +80,13 @@ backend/       Node ≥22, ES module; dideploy sebagai project Vercel terpisah (
     scene.js       Agent 2: terima {storyboard, index} — pemanggilan agent belum
   lib/config.js    satu-satunya pembaca env; model per agent berformat provider:model + cadangan
   lib/http.js      CORS (hanya ALLOWED_ORIGINS), rate limit di memori per instans, error aman
-  lib/llm/         claude.js & gemini.js (antarmuka sama: PDF opsional + skema zod → JSON),
+  lib/llm/         claude.js, gemini.js, openrouter.js (antarmuka sama: PDF opsional + skema zod → JSON),
                    index.js (model utama → cadangan, validasi zod, perbaikan sekali)
   dev-server.js    server lokal yang menjalankan api/*.js seperti Vercel (npm run dev, port 3001)
   scripts/check-config.js  periksa .env tanpa memanggil API (npm run check)
-  scripts/list-models.js   uji kunci API & daftar model tanpa biaya (npm run models)
+  scripts/list-models.js   uji kunci API & daftar model tanpa biaya (npm run models [-- openrouter])
+  scripts/try-animator.js  uji Agent 2 dengan storyboard contoh (npm run try:animator -- --model provider:model); hasil di backend/.out/
+  agents/animator.js + prompts/animator.js  Agent 2 (sudah jalan; tersambung ke /api/scene)
   .env.example     daftar variabel; .env tidak pernah di-commit
 ```
 Sudah selesai: pustaka v3 dipecah menjadi modul React, skema zod scene, renderer JSON, 3 demo lolos validasi; kerangka backend (endpoint, CORS, rate limit, lapisan LLM dua provider) teruji lokal; kunci Claude & Gemini valid; folder `shared/` + workspaces; skema storyboard + 7 uji lulus.
@@ -123,7 +126,8 @@ Angka di papan tulis **dihitung oleh kode** (`shared/compute.js`, mis. `f:{kind:
 8. Tulis README sesuai syarat lomba, cantumkan sumber/lisensi aset (aset digambar sendiri dengan SVG).
 
 ## 7. Hal yang belum diputuskan
-- Apakah `gemini-4-neon` benar-benar bisa membaca PDF dan mengeluarkan JSON terstruktur (kunci sudah valid, panggilan generate belum diuji).
+- **Penyedia model untuk produk**: isi saldo Claude, aktifkan billing Gemini, atau model OpenRouter (gratis/berbayar). Bila memakai model dari penyedia lain (mis. Baidu lewat OpenRouter), README harus menyebut ke mana isi PDF dikirim.
+- Apakah `gemini-4-neon` bisa membaca PDF dan mengeluarkan JSON terstruktur (belum bisa diuji: tidak ada kuota gratis).
 - Desain visual Profesor Juna.
 - Plan ElevenLabs (free vs Starter) dan apakah suara bahasa Indonesia memadai.
 - Jadwal pengumpulan sebenarnya (25 Nov vs Desember).

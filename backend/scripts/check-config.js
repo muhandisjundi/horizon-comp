@@ -7,7 +7,7 @@ try {
   const show = (chain) => chain.map((r) => `${r.provider}:${r.model}`).join('  →  cadangan: ')
   console.log('Sutradara :', show(cfg.agents.sutradara))
   console.log('Animator  :', show(cfg.agents.animator))
-  console.log('Kunci     : claude', cfg.keys.claude ? 'ada' : 'BELUM', '| gemini', cfg.keys.gemini ? 'ada' : 'BELUM')
+  console.log('Kunci     :', Object.entries(cfg.keys).map(([k, v]) => `${k} ${v ? 'ada' : 'BELUM'}`).join(' | '))
   console.log('Origin    :', cfg.allowedOrigins.join(', '))
 
   const problems = []
