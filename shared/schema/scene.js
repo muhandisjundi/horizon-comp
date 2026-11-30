@@ -231,7 +231,8 @@ export const sceneSchema = z
     // Metadata tampilan (opsional; diisi aplikasi, bukan wajib dari AI).
     key: z.string().optional(),
     tab: z.string().max(24).optional(),
-    sub: z.string().max(40).optional(),
+    // Judul scene diambil dari storyboard (title ≤60), jadi batasnya harus sama.
+    sub: z.string().max(60).optional(),
     source: z.string().max(80).optional(),
 
     background: z.enum(BACKGROUND_NAMES),

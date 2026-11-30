@@ -76,6 +76,13 @@ test('FlowChain: meter tanpa slider ditolak; setSlider ke papan tanpa slider dit
   assert.match(parseScene(t).errors.join('\n'), /tidak punya penggeser/)
 })
 
+test('judul scene sepanjang batas storyboard (60) diterima', () => {
+  // Regresi 30 Nov 2026: judul 41–45 karakter dari storyboard ditolak skema scene (dulu maks 40).
+  const s = base()
+  s.sub = 'Unit Testing ViewModel dengan Fake Repository dan Hilt Module'.slice(0, 60)
+  assert.equal(parseScene(s).ok, true)
+})
+
 test('highlight di luar jumlah item ditolak', () => {
   const s = base()
   s.lines[1].act = [{ op: 'highlight', i: 3 }]

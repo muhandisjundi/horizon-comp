@@ -43,8 +43,10 @@ export async function generateJson({ apiKey, model, system, userText, pdfBase64,
     config: {
       systemInstruction: [system].flat().join('\n\n'),
       responseMimeType: 'application/json',
-      // Batas waktu agar permintaan yang macet (mis. model sedang penuh) tidak menggantung selamanya.
-      httpOptions: { timeout: 180_000 },
+      // Batas waktu agar permintaan yang macet (mis. model sedang penuh) tidak menggantung.
+      // SDK bawaannya mengulang hingga 5× (5 × batas waktu ≈ 15 menit!) — dimatikan, karena
+      // lib/llm/index.js sudah punya perbaikan sekali + pindah ke model cadangan.
+      httpOptions: { timeout: 200_000, retryOptions: { attempts: 1 } },
       responseJsonSchema: lightenSchema(z.toJSONSchema(schema, { io: 'input', unrepresentable: 'any' })),
     },
   })

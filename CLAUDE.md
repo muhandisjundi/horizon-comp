@@ -111,6 +111,7 @@ Backend harus dijalankan dari terminal biasa (butuh akses internet ke penyedia A
 ### Pelajaran dari uji API sungguhan
 - Gemini menolak skema besar ("too many states for serving") bila berisi batasan seperti `maxLength`/`pattern`/`minItems`. `lib/llm/gemini.js` (`lightenSchema`) membuang batasan itu dari skema kiriman; zod tetap memeriksa hasil lengkap + satu kali perbaikan.
 - Model gratis bisa tiba-tiba 429 (mis. ERNIE). Karena itu setiap agent diberi cadangan dari penyedia lain: Animator → `gemini:gemini-3.5-flash`.
+- SDK Gemini (`@google/genai`) secara bawaan mengulang permintaan gagal hingga 5× — dengan batas waktu 3 menit, satu panggilan Agent 1 pernah memakan 15 menit. `lib/llm/gemini.js` kini memakai `retryOptions: { attempts: 1 }` + batas 200 dtk; kegagalan ditangani perbaikan sekali + model cadangan. Waktu wajar Agent 1 di model gratis: ±60–150 dtk.
 
 ### Skema storyboard (`shared/schema/storyboard.js`)
 ```
