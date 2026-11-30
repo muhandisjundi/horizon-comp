@@ -59,7 +59,7 @@ export default function Alam() {
 }
 ```
 
-Latar yang SUDAH ADA (jangan dibuat ulang): konstruksi, sejarah, alam.
+Latar yang SUDAH ADA (jangan dibuat ulang): konstruksi, sejarah, alam, kelas, ruang-kerja, laboratorium, kota.
 
 ## Format jawaban (WAJIB, tepat dua blok kode)
 Nama latar: huruf kecil, boleh tanda hubung, maks 30 karakter (mis. `kelas`, `ruang-kerja`).

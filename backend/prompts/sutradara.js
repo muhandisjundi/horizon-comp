@@ -29,7 +29,7 @@ ${catalogForPlanning()}
 
 # Setiap scene
 - title, concept (konsep yang dijelaskan), sourcePages (nomor halaman PDF sumber, mulai 1).
-- background dan props (2–6 properti yang cocok dengan latar & konsep).
+- background dan props (2–6 properti yang cocok dengan latar & konsep). Pilih latar yang "topics"-nya paling sesuai dengan materi; bila tidak ada yang sesuai, pakai latar NETRAL (kelas, atau ruang-kerja/laboratorium/kota sesuai bidangnya) — JANGAN memaksakan latar yang tidak berhubungan (mis. konstruksi untuk materi pemrograman). Properti harus berhubungan dengan konsep scene.
 - cast: id tokoh tambahan yang tampil (1–2).
 - metaphor (opsional): analogi sederhana dari kehidupan sehari-hari yang membantu memahami konsep.
 - board: {type, idea}. Pilih jenis papan yang PALING cocok dengan konsep (lihat katalog). "idea" menjelaskan apa yang divisualkan, termasuk data/angka/tahap/peristiwa dari PDF yang harus muncul di papan.

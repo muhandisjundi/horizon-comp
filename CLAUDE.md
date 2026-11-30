@@ -137,7 +137,7 @@ Angka di papan tulis **dihitung oleh kode** (`shared/compute.js`, mis. `f:{kind:
 ## 6. Langkah berikutnya
 1. ~~Kerangka backend, folder bersama, skema storyboard, Agent 1 & 2, lapisan lesson, halaman baru~~ (selesai).
 2. **Perbanyak pustaka (temuan uji PDF mobile dev 30 Nov):** materi di luar teknik/sejarah/alam mendapat latar & papan yang tidak cocok, dan FlowChain memaksa meter/penggeser tak bermakna.
-   - Latar netral & properti umum: dibuat pemilik proyek dengan Claude chat memakai `docs/prompts/` (format satu file per aset sudah siap).
+   - ✅ Latar netral (kelas, ruang-kerja, laboratorium, kota) & 13 properti umum (teknologi, belajar, sains, kesehatan, ekonomi) — dibuat 30 Nov 2026. Aset berikutnya bisa ditambah lewat `docs/prompts/` atau diminta langsung di sesi Claude Code.
    - Papan umum (dikerjakan di kode): Daftar Langkah (jumlah bebas), Peta Konsep, Perbandingan, Grafik Batang, Potongan Kode, Mockup Ponsel; meter/penggeser FlowChain dijadikan opsional; prompt: pilih latar netral bila topik tidak cocok.
    - Pilihan lanjutan bila perlu: AI menggambar properti SVG (disaring), AI membuat gambar latar (eksperimen).
 3. Pesan ramah saat kuota model habis; cache hasil per hash PDF di IndexedDB.

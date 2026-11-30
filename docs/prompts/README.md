@@ -28,7 +28,7 @@ Hasilnya langsung bisa ditaruh di folder proyek tanpa mengubah kode lain.
 
 Agent AI otomatis mengenali aset baru begitu ada di `shared/assets.js`. Tidak perlu mengubah prompt agent.
 
-## Usulan aset gelombang pertama
+## Aset gelombang pertama (SUDAH DIBUAT 30 Nov 2026)
 
 Tujuannya agar materi di luar teknik, sejarah, dan alam (misalnya teknologi, ekonomi, atau kesehatan) punya panggung yang cocok.
 

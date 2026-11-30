@@ -39,7 +39,7 @@ export default function Tree() {
 }
 ```
 
-Properti yang SUDAH ADA (jangan dibuat ulang): crane, mixer, cone, bricks, pillar, flag, building, tree, mountain, cloud, sun, sea.
+Properti yang SUDAH ADA (jangan dibuat ulang): crane, mixer, cone, bricks, pillar, flag, building, tree, mountain, cloud, sun, sea, laptop, smartphone, server-rack, monitor, router-wifi, buku-tumpuk, meja, globe, mikroskop, tabung-reaksi, jantung, koin-tumpuk, grafik-naik.
 
 ## Format jawaban (WAJIB, tepat dua blok kode)
 Nama properti: huruf kecil, boleh tanda hubung, maks 30 karakter (mis. `laptop`, `server-rack`).
