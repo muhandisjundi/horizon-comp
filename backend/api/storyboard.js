@@ -1,9 +1,7 @@
 // POST /api/storyboard — Agent 1 "Sutradara": PDF → storyboard.
 // Menerima multipart/form-data dengan field "pdf". PDF hanya diproses di memori,
-// tidak disimpan di server.
-//
-// STATUS: kerangka. Penerimaan & pemeriksaan PDF sudah jalan; pemanggilan agent
-// menunggu skema storyboard (langkah berikutnya).
+// tidak disimpan di server. Balasan: { storyboard, model, repaired }.
+import { runSutradara } from '../agents/sutradara.js'
 import { HttpError, json, withApi } from '../lib/http.js'
 
 // Batas body fungsi Vercel ±4,5 MB; sisakan ruang untuk overhead multipart.
@@ -22,13 +20,15 @@ async function readPdf(request) {
   return { name: file.name, bytes }
 }
 
-const api = withApi(async (request) => {
+const api = withApi(async (request, cfg) => {
   const pdf = await readPdf(request)
-  // TODO: jalankan agent Sutradara dengan runAgentModel(cfg.agents.sutradara, ...)
-  return json(
-    { error: 'Agent Sutradara belum diimplementasikan.', received: { name: pdf.name, bytes: pdf.bytes.length } },
-    501,
-  )
+  try {
+    const out = await runSutradara({ pdfBase64: Buffer.from(pdf.bytes).toString('base64'), cfg, fileName: pdf.name })
+    return json({ storyboard: out.storyboard, model: out.model, repaired: out.repaired })
+  } catch (e) {
+    console.error('[sutradara]', e.message, e.failures ?? e.issues ?? '')
+    throw new HttpError(502, 'Gagal membaca materi. Coba lagi atau gunakan PDF lain.')
+  }
 })
 
 export const POST = api.handle

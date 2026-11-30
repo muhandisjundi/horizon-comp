@@ -21,6 +21,8 @@ export async function generateJson({ apiKey, model, system, userText, pdfBase64,
     config: {
       systemInstruction: [system].flat().join('\n\n'),
       responseMimeType: 'application/json',
+      // Batas waktu agar permintaan yang macet (mis. model sedang penuh) tidak menggantung selamanya.
+      httpOptions: { timeout: 180_000 },
       responseJsonSchema: z.toJSONSchema(schema, { io: 'input', unrepresentable: 'any' }),
     },
   })
