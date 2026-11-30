@@ -42,6 +42,7 @@ Referensi gaya: Reel Skill (maskot tetap + panggung berganti), Ferron Labs (graf
   - Rencana: audio materi demo di-pre-generate; unggahan pengguna pakai ElevenLabs bila kuota ada, otomatis jatuh ke Web Speech bila habis/gagal; cache audio per kalimat.
   - **Dukungan TTS bahasa Indonesia belum diverifikasi.**
 - Stack frontend: **React + Vite + Tailwind CSS**, SVG untuk visual, zod untuk validasi.
+- **Tampilan frontend akan dirombak SETELAH backend selesai.** Halaman sekarang (tab 3 materi contoh, galeri pustaka aset, panel JSON, "Coba JSON sendiri") hanya alat bantu developer dan **tidak akan tampil** di produk akhir. Sampai backend selesai, halaman ini tetap dipakai untuk menguji hasil agent.
 - Privasi: jangan simpan PDF di server; README harus menyebut bahwa isi PDF dikirim ke penyedia AI (**Google dan Anthropic**); tanpa login; progres dan cache hasil di IndexedDB/localStorage.
 
 ## 4. Alur pipeline (target)

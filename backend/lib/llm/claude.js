@@ -13,7 +13,7 @@ function getClient(apiKey) {
  * @param {object} p
  * @param {string} p.apiKey
  * @param {string} p.model        mis. 'claude-opus-5-5'
- * @param {string} p.system       system prompt (stabil → bisa di-cache)
+ * @param {string|string[]} p.system  system prompt, boleh beberapa bagian (stabil → di-cache)
  * @param {string} p.userText     instruksi/isi per permintaan
  * @param {string} [p.pdfBase64]  PDF opsional (base64 tanpa baris baru)
  * @param {import('zod').ZodType} p.schema
@@ -36,8 +36,13 @@ export async function generateJson({ apiKey, model, system, userText, pdfBase64,
     // Bila model menolak karena klasifikasi keamanan, API mengulang otomatis di model cadangan.
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
-    // System prompt + katalog sama untuk semua scene → di-cache, lebih murah & cepat.
-    system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
+    // System prompt (bisa beberapa bagian) sama untuk semua scene → di-cache,
+    // lebih murah & cepat. Titik cache di bagian terakhir.
+    system: [system].flat().map((text, i, all) => ({
+      type: 'text',
+      text,
+      ...(i === all.length - 1 ? { cache_control: { type: 'ephemeral' } } : {}),
+    })),
     messages: [{ role: 'user', content }],
   })
   const msg = await stream.finalMessage()

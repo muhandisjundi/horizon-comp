@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env dev-server.js",
     "check": "node --env-file-if-exists=.env scripts/check-config.js",
-    "models": "node --env-file-if-exists=.env scripts/list-models.js"
+    "models": "node --env-file-if-exists=.env scripts/list-models.js",
+    "try:animator": "node --env-file-if-exists=.env scripts/try-animator.js"
   },
   "dependencies": {
     "@horizon/shared": "*",

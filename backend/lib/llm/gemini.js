@@ -19,7 +19,7 @@ export async function generateJson({ apiKey, model, system, userText, pdfBase64,
     model,
     contents: [{ role: 'user', parts }],
     config: {
-      systemInstruction: system,
+      systemInstruction: [system].flat().join('\n\n'),
       responseMimeType: 'application/json',
       responseJsonSchema: z.toJSONSchema(schema, { io: 'input', unrepresentable: 'any' }),
     },
