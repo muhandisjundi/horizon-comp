@@ -3,7 +3,7 @@
 import { useMemo } from 'react'
 import { makeCurve } from '@horizon/shared/compute'
 import { INK } from '../characters'
-import { T } from '../Text'
+import { fitLabel, T } from '../Text'
 import { Slider } from './Slider'
 
 const X0 = 290, X1 = 690, Y0 = 262, Y1 = 124
@@ -59,7 +59,7 @@ export function LineChart({ spec, slider, onSlider }) {
       <T x={480} y={100} cls="t16 mono b" textAnchor="middle">
         {`${spec.slider.label} ${w.toFixed(2)}  →  ${v.toFixed(1)}${unit}  (${zone?.label ?? ''})`}
       </T>
-      <T x={262} y={310} cls="t14 b">{spec.slider.label}</T>
+      <T x={262} y={310} cls="t14 b">{fitLabel(spec.slider.label)}</T>
       <T x={700} y={314} cls="t16 mono b" textAnchor="end">{w.toFixed(2)}</T>
       <Slider x1={336} x2={640} y={310} min={spec.slider.min} max={spec.slider.max} value={w} onChange={onSlider} label={spec.slider.label} />
     </g>

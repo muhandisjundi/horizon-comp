@@ -40,7 +40,7 @@ ${catalogForPlanning()}
 - transitionToNext: wajib di setiap scene kecuali scene terakhir.
 
 # Kuis penutup (finalQuiz)
-1–5 soal yang merangkum seluruh materi, sesuai tujuan belajar.
+1–5 soal yang merangkum seluruh materi, sesuai tujuan belajar. JANGAN mengulang soal yang sudah ada di kuis scene; tanyakan hubungan antar-konsep atau penerapannya.
 
 # Keluaran
 Hanya objek JSON storyboard sesuai skema.`

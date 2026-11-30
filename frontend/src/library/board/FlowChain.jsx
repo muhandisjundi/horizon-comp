@@ -1,6 +1,6 @@
 // Rantai proses melingkar 4 tahap (mis. siklus air) + meter yang dikendalikan penggeser.
 import { INK } from '../characters'
-import { T, WrappedText } from '../Text'
+import { fitLabel, T, WrappedText } from '../Text'
 import { Slider } from './Slider'
 
 const POS = [[340, 118], [620, 118], [620, 178], [340, 178]]
@@ -51,7 +51,7 @@ export function FlowChain({ spec, slider, onSlider, highlight, onHighlight }) {
       <rect x="420" y="271" width="200" height="14" rx="7" fill="#EFE6D3" />
       <rect x="420" y="271" width={Math.max(10, 200 * r)} height="14" rx="7" fill="#E0684B" />
       <T x={632} y={284} cls="t14 mono b">{level}</T>
-      <T x={262} y={314} cls="t14 b">{spec.slider.label}</T>
+      <T x={262} y={314} cls="t14 b">{fitLabel(spec.slider.label)}</T>
       <T x={700} y={316} cls="t16 mono b" textAnchor="end">{`${Math.round(slider)}${unit ? ' ' + unit : ''}`}</T>
       <Slider x1={336} x2={640} y={310} min={min} max={max} value={slider} onChange={onSlider} color="#E0684B" label={spec.slider.label} />
     </g>

@@ -36,7 +36,7 @@ export const BOARDS_DESC = {
        {kind:"exp", A, k}    → y = A·e^(k·x)
      x, y: {min, max, label ≤30, step?, unit?}; (max−min)/step ≤ 12. Nilai kurva pada rentang x harus masuk rentang y.
      zones: 1–4 pita {from, to, label ≤14, color pastel hex} di dalam rentang x.
-     slider: {label ≤20, min, max, start, unit?} di dalam rentang x.`,
+     slider: {label SATU kata ≤8 huruf (mis. "suhu", "w/c"), min, max, start, unit?} di dalam rentang x.`,
   ],
   Timeline: [
     'urutan peristiwa berwaktu (sejarah, kronologi, tahapan bertanggal); 2–4 peristiwa yang bisa diklik',
@@ -44,7 +44,7 @@ export const BOARDS_DESC = {
   ],
   FlowChain: [
     'proses/siklus TEPAT 4 tahap (mis. siklus air, tahap pembuatan); plus satu meter yang naik-turun mengikuti penggeser (mis. suhu → laju penguapan)',
-    'steps: TEPAT 4 {label ≤14, detail ≤110}; meter: ≤20 karakter; slider: {label, min, max, start, unit?}.',
+    'steps: TEPAT 4 {label ≤14, detail ≤110}; meter: ≤20 karakter; slider: {label SATU kata ≤8 huruf (mis. "suhu"), min, max, start, unit?}.',
   ],
 }
 

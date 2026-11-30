@@ -43,7 +43,7 @@ Referensi gaya: Reel Skill (maskot tetap + panggung berganti), Ferron Labs (graf
   - Rencana: audio materi demo di-pre-generate; unggahan pengguna pakai ElevenLabs bila kuota ada, otomatis jatuh ke Web Speech bila habis/gagal; cache audio per kalimat.
   - **Dukungan TTS bahasa Indonesia belum diverifikasi.**
 - Stack frontend: **React + Vite + Tailwind CSS**, SVG untuk visual, zod untuk validasi.
-- **Tampilan frontend akan dirombak SETELAH backend selesai.** Halaman sekarang (tab 3 materi contoh, galeri pustaka aset, panel JSON, "Coba JSON sendiri") hanya alat bantu developer dan **tidak akan tampil** di produk akhir. Sampai backend selesai, halaman ini tetap dipakai untuk menguji hasil agent.
+- **Tampilan frontend (dirombak 30 Nov 2026):** satu halaman — (1) pratinjau panggung dengan latar dari pustaka + tombol unggah PDF di tengah, (2) pemutar materi di tempat yang sama dengan keterangan berkas di bawahnya, (3) bagian Kuis yang **opsional** (kuis tidak lagi di dalam pemutar), (4) bagian Rangkuman. Tema warna tetap. Tab materi contoh, galeri aset, panel JSON, dan "Coba JSON sendiri" sudah dihapus.
 - Privasi: jangan simpan PDF di server; README harus menyebut bahwa isi PDF dikirim ke penyedia AI (**Google dan Anthropic**); tanpa login; progres dan cache hasil di IndexedDB/localStorage.
 
 ## 4. Alur pipeline (target)
@@ -67,17 +67,23 @@ shared/        paket @horizon/shared, dipakai frontend & backend (impor: '@horiz
   schema/storyboard.js  skema zod storyboard (kontrak Agent 1 → Agent 2) + parseStoryboard
   schema/*.test.js   uji node:test (npm test dari root)
   fixtures/storyboard-siklus-air.json  contoh storyboard 5 scene (untuk uji Agent 2)
-frontend/      React + Vite + Tailwind (sudah jalan)
+frontend/      React + Vite + Tailwind; satu halaman (App.jsx)
   prototypes/  HTML mandiri: v1 (grafik Transformer), v2 (karakter+dialog), v3 (tiga materi, paling penting)
   sample/      PPTX materi contoh (Deep Learning Session 6: Transformers) untuk uji pipeline
+  src/App.jsx  alur halaman: unggah PDF → /api/storyboard → /api/scene (scene 1 dulu, lalu paralel)
+  src/components/  HeroPreview (pratinjau panggung + latar berganti), UploadCard (unggah/seret PDF;
+               tombol "(dev) muat hasil uji .json" hanya saat npm run dev), LessonInfo (berkas & daftar scene),
+               QuizSection (kuis opsional: kuis scene + kuis penutup), SummarySection (rangkuman)
+  src/lib/api.js   klien backend (dev: proxy Vite /api → localhost:3001; produksi: VITE_API_URL)
   src/library/ pustaka aset: latar, properti, tokoh (Mascot, Figure), papan tulis (LineChart, Timeline, FlowChain)
-  src/player/  renderer yang membaca JSON scene
-  src/scenes/  3 materi demo (beton, sejarah, sains) dalam JSON
+  src/player/  Player (satu scene: dialog → eksplorasi, tanpa kuis), LessonPlayer (semua scene + transisi masuk)
 backend/       Node ≥22, ES module; dideploy sebagai project Vercel terpisah (root backend/)
   api/         satu file = satu endpoint (export GET/POST/OPTIONS, format Web Request/Response)
     health.js      cek konfigurasi (tanpa menampilkan isi kunci)
-    storyboard.js  Agent 1: terima & periksa PDF (maks 4 MB) — pemanggilan agent belum
-    scene.js       Agent 2: terima {storyboard, index} — pemanggilan agent belum
+    storyboard.js  Agent 1: terima & periksa PDF (maks 4 MB) → storyboard
+    scene.js       Agent 2: {storyboard, index} → scene
+  agents/ + prompts/  sutradara.js & animator.js; prompts/catalog.js = deskripsi aset bersama kedua agent
+  scripts/try-sutradara.js  uji rantai PDF → storyboard → semua scene (npm run try:sutradara -- file.pdf)
   lib/config.js    satu-satunya pembaca env; model per agent berformat provider:model + cadangan
   lib/http.js      CORS (hanya ALLOWED_ORIGINS), rate limit di memori per instans, error aman
   lib/llm/         claude.js, gemini.js, openrouter.js (antarmuka sama: PDF opsional + skema zod → JSON),
@@ -89,8 +95,16 @@ backend/       Node ≥22, ES module; dideploy sebagai project Vercel terpisah (
   agents/animator.js + prompts/animator.js  Agent 2 (sudah jalan; tersambung ke /api/scene)
   .env.example     daftar variabel; .env tidak pernah di-commit
 ```
-Sudah selesai: pustaka v3 dipecah menjadi modul React, skema zod scene, renderer JSON, 3 demo lolos validasi; kerangka backend (endpoint, CORS, rate limit, lapisan LLM dua provider) teruji lokal; kunci Claude & Gemini valid; folder `shared/` + workspaces; skema storyboard + 7 uji lulus.
-Belum: lapisan "lesson" di pemutar (banyak scene + transisi), prompt dan isi agent, uji panggilan generate sungguhan (Gemini & Claude), unggah PDF dari frontend, TTS, deploy, README lomba, desain visual maskot Profesor Juna.
+Sudah selesai (30 Nov 2026): **alur lengkap jalan dari halaman web** — unggah PDF 3 halaman → Agent 1 (gemini-3.6-flash, ±95 dtk) → 3 scene (Agent 2, ±25–32 dtk/scene) → diputar berurutan dengan transisi, plus kuis opsional dan rangkuman. Skema scene & storyboard + 11 uji lulus.
+Belum: uji dengan PDF materi asli yang lebih panjang, TTS, cache hasil (IndexedDB), pesan ramah saat kuota habis, deploy, README lomba, desain visual maskot Profesor Juna.
+
+### Menjalankan secara lokal
+`npm install` sekali dari root → terminal 1: `npm run dev:backend` (port 3001) → terminal 2: `npm run dev:frontend` (port 5173) → buka http://localhost:5173.
+Backend harus dijalankan dari terminal biasa (butuh akses internet ke penyedia AI). Di Windows, menghentikan `npm` tidak selalu mematikan `node` anaknya; bila port 3001 "already in use", hentikan proses `dev-server.js` yang lama.
+
+### Pelajaran dari uji API sungguhan
+- Gemini menolak skema besar ("too many states for serving") bila berisi batasan seperti `maxLength`/`pattern`/`minItems`. `lib/llm/gemini.js` (`lightenSchema`) membuang batasan itu dari skema kiriman; zod tetap memeriksa hasil lengkap + satu kali perbaikan.
+- Model gratis bisa tiba-tiba 429 (mis. ERNIE). Karena itu setiap agent diberi cadangan dari penyedia lain: Animator → `gemini:gemini-3.5-flash`.
 
 ### Skema storyboard (`shared/schema/storyboard.js`)
 ```
@@ -111,15 +125,15 @@ Agent 1 hanya menulis garis besar (`beats`, `board.idea`); naskah lengkap dan de
   board:{type:'LineChart'|'Timeline'|'FlowChain', title, note, ...spesifik komponen},
   lines:[{who, expr:'neutral'|'happy'|'confused'|'surprised'|'think', other?, text, act?:[{op:'showBoard'|'point'|'rest'|'setSlider'|'highlight'|'hop', ...}]}],
   explore:'teks instruksi eksplorasi',
-  quiz:{q, opts:[], ans, ok, no} }
+  quiz?:{q, opts:[], ans, ok, no} }   ← OPSIONAL; ditampilkan di bagian Kuis halaman, bukan di dalam pemutar
 ```
 Angka di papan tulis **dihitung oleh kode** (`shared/compute.js`, mis. `f:{kind:'abrams'}`), bukan ditulis AI. Di v1, cara ini menemukan angka yang tidak cocok di slide sumber (slide 30, baris "am": materi menulis [0.175, 0.319, 0.506], hitung ulang [0.163, 0.297, 0.541]).
 
 ## 6. Langkah berikutnya
-1. ~~Kerangka backend, folder bersama, skema storyboard~~ (selesai).
-2. Tulis prompt dan isi **Agent 2 (Animator)** lebih dulu, uji dengan `shared/fixtures/storyboard-siklus-air.json`.
-3. Tulis prompt dan isi **Agent 1 (Sutradara)**; uji `gemini-4-neon` dengan `frontend/sample/` dan 1–2 PDF lain.
-4. **Lapisan lesson** di pemutar: memutar banyak scene berurutan dengan transisi.
+1. ~~Kerangka backend, folder bersama, skema storyboard, Agent 1 & 2, lapisan lesson, halaman baru~~ (selesai).
+2. Uji dengan PDF materi asli (lebih panjang, ada gambar/diagram) lewat halaman web; perbaiki prompt dari hasilnya.
+3. Pesan ramah saat kuota model habis; cache hasil per hash PDF di IndexedDB.
+4. Transisi keluar scene (sekarang hanya animasi masuk) dan kamera pan/zoom yang lebih halus.
 5. Cache hasil; deploy ke Vercel (frontend dan backend sebagai dua project dari repo ini; cek dukungan workspaces).
 6. Desain dan ganti maskot menjadi Profesor Juna.
 7. Perbanyak pustaka (latar, properti, komponen: grafik batang, tabel, diagram), lalu integrasi TTS.

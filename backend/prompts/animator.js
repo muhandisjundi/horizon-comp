@@ -37,8 +37,8 @@ Alur yang baik: tokoh tambahan membuka dengan pertanyaan/kebingungan nyata → m
 
 # Eksplorasi & kuis
 - explore: satu kalimat ajakan untuk mencoba papan (geser/klik), lalu "lanjutkan".
-- quiz: {q, opts (3–4 pilihan, singkat), ans (indeks jawaban benar, mulai 0), ok (umpan balik bila benar, menjelaskan alasannya), no (petunjuk bila salah, tanpa membocorkan jawaban)}.
-  Bila storyboard scene ini punya quiz, pakai itu (acak posisi jawaban benar). Bila tidak ada, buat satu pertanyaan cek pemahaman yang ringan dari konsep scene.
+- quiz (OPSIONAL): isi HANYA bila rencana scene ini di storyboard punya quiz; bila tidak ada, jangan sertakan field quiz.
+  Bentuk: {q, opts (3–4 pilihan, singkat), ans (indeks jawaban benar, mulai 0), ok (umpan balik bila benar, menjelaskan alasannya), no (petunjuk bila salah, tanpa membocorkan jawaban)}. Pakai pertanyaan dari storyboard dan acak posisi jawaban benar.
 
 # Keluaran
 Hanya objek JSON scene sesuai skema. Field "background" sama dengan rencana storyboard. Jangan isi field key/tab/sub/source.`

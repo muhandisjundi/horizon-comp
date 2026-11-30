@@ -165,7 +165,8 @@ export const sceneSchema = z
     board: boardSchema,
     lines: z.array(lineSchema).min(1).max(20),
     explore: shortText(200),
-    quiz: quizSchema,
+    /** Kuis opsional; ditampilkan di bagian Kuis halaman, bukan di dalam pemutar. */
+    quiz: quizSchema.optional(),
   })
   .superRefine((s, ctx) => {
     const issue = (path, message) => ctx.addIssue({ code: 'custom', path, message })
@@ -204,7 +205,7 @@ export const sceneSchema = z
       })
     })
 
-    if (s.quiz.ans >= s.quiz.opts.length) issue(['quiz', 'ans'], `ans harus < ${s.quiz.opts.length} (jumlah opsi)`)
+    if (s.quiz && s.quiz.ans >= s.quiz.opts.length) issue(['quiz', 'ans'], `ans harus < ${s.quiz.opts.length} (jumlah opsi)`)
   })
 
 /**
