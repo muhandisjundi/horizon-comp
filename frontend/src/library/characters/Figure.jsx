@@ -1,5 +1,5 @@
 // Pembuat tokoh tambahan: satu komponen, penampilan diatur lewat parameter `fig`
-// (lihat figureSchema di src/schema/scene.js).
+// (lihat figureSchema di shared/schema/scene.js).
 import { Face, INK } from './Face'
 
 function Arm({ side, sleeve, skin }) {

@@ -1,0 +1,17 @@
+{
+  "name": "horizon",
+  "private": true,
+  "description": "Crack the Egg — monorepo: frontend (React), backend (agent AI), shared (skema & katalog)",
+  "workspaces": [
+    "shared",
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:backend": "npm run dev -w backend",
+    "build": "npm run build -w frontend",
+    "lint": "npm run lint -w frontend",
+    "test": "node --test \"shared/**/*.test.js\""
+  }
+}

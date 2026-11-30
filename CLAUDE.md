@@ -53,13 +53,22 @@ Referensi gaya: Reel Skill (maskot tetap + panggung berganti), Ferron Labs (graf
 6. Cache hasil berdasarkan hash PDF. Materi demo untuk juri disimpan sebagai JSON statis di repo (hemat kuota API).
 
 ## 5. Struktur repo dan status
+Repo adalah **npm workspaces** (`package.json` di root): jalankan `npm install` **sekali dari root**
+(tidak lagi per folder). Skrip root: `npm run dev:frontend`, `npm run dev:backend`, `npm run build`, `npm test`.
 ```
 CLAUDE.md
+package.json   workspaces: shared, frontend, backend (satu package-lock.json di root)
+shared/        paket @horizon/shared, dipakai frontend & backend (impor: '@horizon/shared/...')
+  catalog.js         nama aset, ekspresi, jenis papan, TRANSITIONS, LEVELS, SCENE_LIMITS, MASCOT_ID
+  compute.js         fungsi hitung papan tulis (kurva, softmax)
+  schema/scene.js    skema zod scene + parseScene (cek referensi silang)
+  schema/storyboard.js  skema zod storyboard (kontrak Agent 1 → Agent 2) + parseStoryboard
+  schema/*.test.js   uji node:test (npm test dari root)
+  fixtures/storyboard-siklus-air.json  contoh storyboard 5 scene (untuk uji Agent 2)
 frontend/      React + Vite + Tailwind (sudah jalan)
   prototypes/  HTML mandiri: v1 (grafik Transformer), v2 (karakter+dialog), v3 (tiga materi, paling penting)
   sample/      PPTX materi contoh (Deep Learning Session 6: Transformers) untuk uji pipeline
-  src/library/ pustaka aset: latar, properti, tokoh (Telu, Figure), papan tulis (LineChart, Timeline, FlowChain)
-  src/schema/scene.js  skema zod scene + parseScene (cek referensi silang)
+  src/library/ pustaka aset: latar, properti, tokoh (Mascot, Figure), papan tulis (LineChart, Timeline, FlowChain)
   src/player/  renderer yang membaca JSON scene
   src/scenes/  3 materi demo (beton, sejarah, sains) dalam JSON
 backend/       Node ≥22, ES module; dideploy sebagai project Vercel terpisah (root backend/)
@@ -76,10 +85,21 @@ backend/       Node ≥22, ES module; dideploy sebagai project Vercel terpisah (
   scripts/list-models.js   uji kunci API & daftar model tanpa biaya (npm run models)
   .env.example     daftar variabel; .env tidak pernah di-commit
 ```
-Sudah selesai: pustaka v3 dipecah menjadi modul React, skema zod scene, renderer JSON, 3 demo lolos validasi; kerangka backend (endpoint, CORS, rate limit, lapisan LLM dua provider) teruji lokal dengan env palsu.
-Belum: skema storyboard, lapisan "lesson" (banyak scene + transisi), folder bersama untuk skema/katalog, prompt dan isi agent, uji panggilan API sungguhan (Gemini & Claude), unggah PDF dari frontend, TTS, deploy, README lomba, desain visual maskot Profesor Juna.
+Sudah selesai: pustaka v3 dipecah menjadi modul React, skema zod scene, renderer JSON, 3 demo lolos validasi; kerangka backend (endpoint, CORS, rate limit, lapisan LLM dua provider) teruji lokal; kunci Claude & Gemini valid; folder `shared/` + workspaces; skema storyboard + 7 uji lulus.
+Belum: lapisan "lesson" di pemutar (banyak scene + transisi), prompt dan isi agent, uji panggilan generate sungguhan (Gemini & Claude), unggah PDF dari frontend, TTS, deploy, README lomba, desain visual maskot Profesor Juna.
 
-### Skema scene (dasar `frontend/src/schema/scene.js`)
+### Skema storyboard (`shared/schema/storyboard.js`)
+```
+{ lesson: {title, subject, level:'SD'|'SMP'|'SMA'|'kuliah'|'umum', summary, objectives[1–5], keyConcepts[1–10]},
+  cast: [{id, name, role, fig, tag}] (1–2; penampilan ditetapkan SEKALI agar sama di semua scene),
+  scenes: [{title, concept, sourcePages[], background, props[], cast[id], metaphor?,
+            board:{type, idea}, beats[3–8], interaction, quiz?:{question, answer, distractors[]},
+            transitionToNext?:'cut'|'fade'|'pan'|'zoom'|'walk' (wajib kecuali scene terakhir)}] (3–13),
+  finalQuiz: [{question, answer, distractors[]}] (1–5) }
+```
+Agent 1 hanya menulis garis besar (`beats`, `board.idea`); naskah lengkap dan detail papan ditulis Agent 2. Kuis per scene opsional (dipilih Agent 1), ditambah kuis penutup.
+
+### Skema scene (`shared/schema/scene.js`)
 ```
 { background: 'konstruksi'|'sejarah'|'alam',
   props:[{asset, x, y, scale?}],
@@ -89,16 +109,17 @@ Belum: skema storyboard, lapisan "lesson" (banyak scene + transisi), folder bers
   explore:'teks instruksi eksplorasi',
   quiz:{q, opts:[], ans, ok, no} }
 ```
-Angka di papan tulis **dihitung oleh kode** (`frontend/src/lib/compute.js`, mis. `f:{kind:'abrams'}`), bukan ditulis AI. Di v1, cara ini menemukan angka yang tidak cocok di slide sumber (slide 30, baris "am": materi menulis [0.175, 0.319, 0.506], hitung ulang [0.163, 0.297, 0.541]).
+Angka di papan tulis **dihitung oleh kode** (`shared/compute.js`, mis. `f:{kind:'abrams'}`), bukan ditulis AI. Di v1, cara ini menemukan angka yang tidak cocok di slide sumber (slide 30, baris "am": materi menulis [0.175, 0.319, 0.506], hitung ulang [0.163, 0.297, 0.541]).
 
 ## 6. Langkah berikutnya
-1. Siapkan `backend/` (Node, struktur agent) dan **pindahkan skema + katalog ke folder bersama** agar dipakai frontend dan backend.
-2. Rancang **skema storyboard** (kontrak Agent 1 → Agent 2) dan **lapisan lesson** (banyak scene + transisi) di skema dan pemutar.
-3. Tulis prompt Sutradara dan Animator; uji dengan `frontend/sample/` dan 1–2 PDF lain.
-4. Endpoint serverless + rate limit + cache; deploy ke Vercel sejak awal.
-5. Desain dan ganti maskot menjadi Profesor Juna.
-6. Perbanyak pustaka (latar, properti, komponen: grafik batang, tabel, diagram), lalu integrasi TTS.
-7. Tulis README sesuai syarat lomba, cantumkan sumber/lisensi aset (aset digambar sendiri dengan SVG).
+1. ~~Kerangka backend, folder bersama, skema storyboard~~ (selesai).
+2. Tulis prompt dan isi **Agent 2 (Animator)** lebih dulu, uji dengan `shared/fixtures/storyboard-siklus-air.json`.
+3. Tulis prompt dan isi **Agent 1 (Sutradara)**; uji `gemini-4-neon` dengan `frontend/sample/` dan 1–2 PDF lain.
+4. **Lapisan lesson** di pemutar: memutar banyak scene berurutan dengan transisi.
+5. Cache hasil; deploy ke Vercel (frontend dan backend sebagai dua project dari repo ini; cek dukungan workspaces).
+6. Desain dan ganti maskot menjadi Profesor Juna.
+7. Perbanyak pustaka (latar, properti, komponen: grafik batang, tabel, diagram), lalu integrasi TTS.
+8. Tulis README sesuai syarat lomba, cantumkan sumber/lisensi aset (aset digambar sendiri dengan SVG).
 
 ## 7. Hal yang belum diputuskan
 - Apakah `gemini-4-neon` benar-benar bisa membaca PDF dan mengeluarkan JSON terstruktur (kunci sudah valid, panggilan generate belum diuji).
@@ -106,4 +127,3 @@ Angka di papan tulis **dihitung oleh kode** (`frontend/src/lib/compute.js`, mis.
 - Plan ElevenLabs (free vs Starter) dan apakah suara bahasa Indonesia memadai.
 - Jadwal pengumpulan sebenarnya (25 Nov vs Desember).
 - **Batas ukuran PDF**: body fungsi Vercel ±4,5 MB, jadi saat ini PDF dibatasi 4 MB. Bila materi sering lebih besar, perlu cara unggah lain (mis. unggah langsung ke penyimpanan, lalu backend membacanya).
-- Apakah output JSON Gemini menerima skema hasil `z.toJSONSchema` (mis. `$ref`) — belum diuji dengan API sungguhan.

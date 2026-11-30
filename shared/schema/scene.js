@@ -5,11 +5,11 @@
 // referensi silang (id pembicara, indeks sorotan, rentang penggeser, jawaban kuis)
 // agar kesalahan AI tertangkap sebelum diputar, bukan saat diputar.
 import { z } from 'zod'
-import { CURVE_KINDS } from '../lib/compute'
+import { CURVE_KINDS } from '../compute.js'
 import {
   BACKGROUND_NAMES, EXPRESSIONS, HAIR_STYLES, HATS, ITEMS,
   PROP_NAMES, STAGE_H, STAGE_W, MASCOT_ID,
-} from '../library/catalog'
+} from '../catalog.js'
 
 z.config(z.locales.id())
 
@@ -64,14 +64,14 @@ const sliderSchema = z
   .refine((s) => s.min < s.max, { error: 'slider.min harus lebih kecil dari slider.max' })
   .refine((s) => s.start >= s.min && s.start <= s.max, { error: 'slider.start harus di antara min dan max', path: ['start'] })
 
-/** Kurva dihitung oleh kode (lib/compute.js); AI hanya memilih jenis & parameter. */
+/** Kurva dihitung oleh kode (shared/compute.js); AI hanya memilih jenis & parameter. */
 const curveSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('abrams'), A: z.number().positive(), B: z.number().gt(1) }),
   z.object({ kind: z.literal('linear'), m: z.number(), c: z.number() }),
   z.object({ kind: z.literal('exp'), A: z.number(), k: z.number() }),
 ])
 if (curveSchema.options.length !== CURVE_KINDS.length) {
-  throw new Error('curveSchema tidak sinkron dengan CURVES di lib/compute.js')
+  throw new Error('curveSchema tidak sinkron dengan CURVES di shared/compute.js')
 }
 
 const axisSchema = z

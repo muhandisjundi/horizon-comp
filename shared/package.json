@@ -1,0 +1,16 @@
+{
+  "name": "@horizon/shared",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Kode bersama frontend & backend: katalog aset, fungsi hitung papan tulis, skema zod",
+  "exports": {
+    "./catalog": "./catalog.js",
+    "./compute": "./compute.js",
+    "./schema/scene": "./schema/scene.js",
+    "./schema/storyboard": "./schema/storyboard.js"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

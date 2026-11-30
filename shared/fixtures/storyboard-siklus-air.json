@@ -1,0 +1,131 @@
+{
+  "lesson": {
+    "title": "Siklus Air",
+    "subject": "IPA",
+    "level": "SD",
+    "summary": "Air di bumi terus berpindah dalam sebuah siklus: menguap karena panas matahari, mengembun menjadi awan, turun sebagai hujan, lalu mengalir kembali ke laut. Siklus ini menjaga ketersediaan air bersih bagi makhluk hidup.",
+    "objectives": [
+      "Menyebutkan empat tahap siklus air secara berurutan",
+      "Menjelaskan pengaruh suhu terhadap laju penguapan",
+      "Menjelaskan mengapa siklus air penting bagi kehidupan"
+    ],
+    "keyConcepts": ["penguapan", "pengembunan", "presipitasi", "aliran permukaan", "suhu"]
+  },
+  "cast": [
+    {
+      "id": "dina",
+      "name": "Dina",
+      "role": "siswi yang penasaran dan suka bereksperimen",
+      "fig": {
+        "skin": "#E8BE94",
+        "hair": { "style": "long", "color": "#2B2118" },
+        "hat": "none",
+        "top": "#7BC4A8",
+        "bottom": "#3B4A66",
+        "labcoat": true,
+        "item": "beaker"
+      },
+      "tag": "#8DB7E8"
+    }
+  ],
+  "scenes": [
+    {
+      "title": "Hujan datang dari mana?",
+      "concept": "Air hujan bukan air baru; air yang sama terus berputar dalam siklus air.",
+      "sourcePages": [1],
+      "background": "alam",
+      "props": ["mountain", "sea", "cloud", "tree"],
+      "cast": ["dina"],
+      "metaphor": "Air seperti pelari estafet yang terus berpindah tempat tanpa pernah hilang.",
+      "board": { "type": "FlowChain", "idea": "Gambaran umum empat tahap: penguapan, pengembunan, hujan, aliran." },
+      "beats": [
+        "Dina heran hujan deras turun padahal pagi cerah",
+        "Profesor Juna mengenalkan istilah siklus air",
+        "Papan menunjukkan empat tahap secara singkat"
+      ],
+      "interaction": "Klik tiap tahap di papan untuk membaca penjelasan singkatnya.",
+      "transitionToNext": "pan"
+    },
+    {
+      "title": "Penguapan",
+      "concept": "Panas matahari mengubah air laut, sungai, dan danau menjadi uap air; makin panas, makin cepat menguap.",
+      "sourcePages": [2],
+      "background": "alam",
+      "props": ["sun", "sea"],
+      "cast": ["dina"],
+      "board": { "type": "FlowChain", "idea": "Sorot tahap penguapan; penggeser suhu 10–40 °C mengubah laju penguapan." },
+      "beats": [
+        "Profesor Juna menunjuk matahari yang memanaskan laut",
+        "Dina menebak apa yang terjadi bila suhu naik",
+        "Penggeser suhu dinaikkan dan laju penguapan bertambah"
+      ],
+      "interaction": "Geser suhu dan amati laju penguapan berubah.",
+      "quiz": {
+        "question": "Apa yang terjadi pada laju penguapan bila suhu naik?",
+        "answer": "Makin cepat",
+        "distractors": ["Makin lambat", "Tidak berubah", "Berhenti"]
+      },
+      "transitionToNext": "zoom"
+    },
+    {
+      "title": "Pengembunan",
+      "concept": "Di ketinggian yang dingin, uap air mendingin dan mengembun menjadi titik air yang membentuk awan.",
+      "sourcePages": [3],
+      "background": "alam",
+      "props": ["mountain", "cloud"],
+      "cast": ["dina"],
+      "metaphor": "Seperti embun di gelas berisi es.",
+      "board": { "type": "FlowChain", "idea": "Sorot tahap pengembunan; jelaskan hubungan suhu dingin dan awan." },
+      "beats": [
+        "Dina bertanya kenapa awan bisa melayang",
+        "Profesor Juna memakai analogi gelas es yang berembun",
+        "Papan menyorot tahap pengembunan"
+      ],
+      "interaction": "Klik tahap pengembunan dan bandingkan dengan tahap penguapan.",
+      "transitionToNext": "fade"
+    },
+    {
+      "title": "Hujan dan aliran",
+      "concept": "Titik air di awan membesar lalu jatuh sebagai hujan, kemudian mengalir di permukaan atau meresap ke tanah kembali ke laut.",
+      "sourcePages": [4],
+      "background": "alam",
+      "props": ["cloud", "mountain", "tree", "sea"],
+      "cast": ["dina"],
+      "board": { "type": "FlowChain", "idea": "Sorot tahap hujan lalu aliran; tunjukkan bahwa siklus kembali ke awal." },
+      "beats": [
+        "Profesor Juna menjelaskan titik air yang makin berat lalu jatuh",
+        "Dina menyadari air hujan mengalir ke sungai lalu ke laut",
+        "Papan menunjukkan siklus kembali ke penguapan"
+      ],
+      "interaction": "Klik tahap hujan dan aliran secara berurutan.",
+      "transitionToNext": "walk"
+    },
+    {
+      "title": "Mengapa siklus air penting?",
+      "concept": "Siklus air terus menyediakan air bersih untuk minum, pertanian, dan makhluk hidup lain.",
+      "sourcePages": [5],
+      "background": "alam",
+      "props": ["tree", "sun", "sea"],
+      "cast": ["dina"],
+      "board": { "type": "FlowChain", "idea": "Rangkuman empat tahap dan manfaat siklus air bagi kehidupan." },
+      "beats": [
+        "Dina bertanya apa jadinya bila siklus air berhenti",
+        "Profesor Juna merangkum empat tahap",
+        "Keduanya menyebut manfaat air bersih sehari-hari"
+      ],
+      "interaction": "Ulangi menekan setiap tahap untuk merangkum siklus."
+    }
+  ],
+  "finalQuiz": [
+    {
+      "question": "Urutan siklus air yang benar adalah…",
+      "answer": "Penguapan, pengembunan, hujan, aliran",
+      "distractors": ["Hujan, penguapan, aliran, pengembunan", "Pengembunan, hujan, penguapan, aliran"]
+    },
+    {
+      "question": "Awan terbentuk karena…",
+      "answer": "Uap air mengembun di udara yang dingin",
+      "distractors": ["Asap dari pabrik", "Air laut terbang langsung ke langit"]
+    }
+  ]
+}

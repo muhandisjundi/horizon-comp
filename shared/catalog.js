@@ -18,6 +18,19 @@ export const ITEMS = ['none', 'clipboard', 'flag', 'beaker']
 
 export const BOARD_TYPES = ['LineChart', 'Timeline', 'FlowChain']
 
+/**
+ * Transisi antar scene yang bisa dijalankan pemutar.
+ * cut = potong langsung, fade = memudar, pan = kamera bergeser ke latar baru,
+ * zoom = kamera mendekat lalu berganti, walk = maskot berjalan keluar lalu masuk di latar baru.
+ */
+export const TRANSITIONS = ['cut', 'fade', 'pan', 'zoom', 'walk']
+
+/** Jenjang pendidikan sasaran materi. */
+export const LEVELS = ['SD', 'SMP', 'SMA', 'kuliah', 'umum']
+
+/** Batas jumlah scene per materi (Agent 1 diarahkan ke 5–9 sesuai kerumitan). */
+export const SCENE_LIMITS = { min: 3, max: 13, targetMin: 5, targetMax: 9 }
+
 /** Maskot pengajar tetap: Profesor Juna. Tokoh tambahan tidak boleh memakai id ini. */
 export const MASCOT_ID = 'juna'
 export const MASCOT_NAME = 'Profesor Juna'

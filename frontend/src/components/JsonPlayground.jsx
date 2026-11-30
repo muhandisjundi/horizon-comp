@@ -1,7 +1,7 @@
 // Tempel JSON scene sendiri → validasi zod → putar. Berguna untuk menguji
 // keluaran prompt "Scene" sebelum serverless /api/scene siap.
 import { useState } from 'react'
-import { parseScene } from '../schema/scene'
+import { parseScene } from '@horizon/shared/schema/scene'
 
 export function JsonPlayground({ template, onPlay }) {
   const [text, setText] = useState('')

@@ -1,7 +1,7 @@
-// Grafik garis interaktif. Kurva dihitung dari `f` (lihat lib/compute.js);
+// Grafik garis interaktif. Kurva dihitung dari `f` (lihat shared/compute.js);
 // penggeser menggerakkan titik di sepanjang kurva.
 import { useMemo } from 'react'
-import { makeCurve } from '../../lib/compute'
+import { makeCurve } from '@horizon/shared/compute'
 import { INK } from '../characters'
 import { T } from '../Text'
 import { Slider } from './Slider'

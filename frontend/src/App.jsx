@@ -4,7 +4,7 @@ import { LibraryGallery } from './components/LibraryGallery'
 import { SceneJson } from './components/SceneJson'
 import { Player } from './player/Player'
 import { DEMO_SCENES } from './scenes'
-import { parseScene } from './schema/scene'
+import { parseScene } from '@horizon/shared/schema/scene'
 
 // Materi demo juga melewati validasi yang sama dengan keluaran AI.
 const DEMOS = DEMO_SCENES.map((raw, i) => ({ id: raw.key ?? `demo-${i}`, raw, result: parseScene(raw) }))
