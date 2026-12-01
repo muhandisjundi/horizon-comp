@@ -8,7 +8,7 @@ import { parseStoryboard } from '../shared/schema/storyboard.js'
 
 const DIR = join(import.meta.dirname, '..', 'frontend', 'src', 'demos')
 const problems = []
-const files = readdirSync(DIR).filter((f) => f.endsWith('.json'))
+const files = readdirSync(DIR).filter((f) => f.endsWith('.json') && !f.endsWith('.audio.json'))
 
 for (const f of files) {
   const d = JSON.parse(readFileSync(join(DIR, f), 'utf8'))

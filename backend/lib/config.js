@@ -33,11 +33,22 @@ export function getConfig() {
       claude: process.env.ANTHROPIC_API_KEY || null,
       gemini: process.env.GEMINI_API_KEY || null,
       openrouter: process.env.OPENROUTER_API_KEY || null,
+      elevenlabs: process.env.ELEVENLABS_API_KEY || null,
     },
     allowedOrigins: (process.env.ALLOWED_ORIGINS || 'http://localhost:5173')
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean),
     rateLimitPerHour: Number(process.env.RATE_LIMIT_PER_HOUR || 20),
+    // Suara ElevenLabs (opsional). Id suara boleh dikosongkan: dipilih otomatis dari akun.
+    tts: {
+      model: process.env.ELEVENLABS_MODEL || 'eleven_flash_v2_5',
+      voices: {
+        mascot: process.env.ELEVENLABS_VOICE_MASCOT || null,
+        male: process.env.ELEVENLABS_VOICE_MALE || null,
+        female: process.env.ELEVENLABS_VOICE_FEMALE || null,
+      },
+      ratePerHour: Number(process.env.TTS_RATE_LIMIT_PER_HOUR || 400),
+    },
   }
 }

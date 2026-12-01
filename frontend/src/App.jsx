@@ -25,6 +25,7 @@ function Home() {
   const [storyboard, setStoryboard] = useState(null)
   const [scenes, setScenes] = useState([]) // null = menyiapkan, {error} = gagal, objek = siap
   const [index, setIndex] = useState(0)
+  const [prerecorded, setPrerecorded] = useState(null) // audio demo yang sudah dibuat (null = unggahan asli)
   const run = useRef(0) // nomor proses aktif; hasil dari proses lama diabaikan
 
   const setSceneAt = (id, i, value) => {
@@ -43,6 +44,7 @@ function Home() {
   const start = async (pdf) => {
     const id = ++run.current
     setFile({ name: pdf.name, size: pdf.size })
+    setPrerecorded(null)
     setError(null)
     setStoryboard(null)
     setStatus('Profesor Juna sedang membaca materimu…')
@@ -67,6 +69,7 @@ function Home() {
   }
 
   const reset = () => {
+    setPrerecorded(null)
     run.current++
     setFile(null)
     setStoryboard(null)
@@ -80,14 +83,15 @@ function Home() {
   const loadDemo = async (demo) => {
     try {
       const data = (await demo.load()).default
-      loadLesson(data, data.file?.name ?? demo.title)
+      const audio = await demo.loadAudio?.().catch(() => null)
+      loadLesson(data, data.file?.name ?? demo.title, audio)
     } catch {
       setError('Materi demo gagal dimuat.')
     }
   }
 
   /** Memuat materi yang sudah jadi ({storyboard, scenes}) — dipakai demo & alat uji dev. */
-  const loadLesson = (data, name) => {
+  const loadLesson = (data, name, audio = null) => {
     const sb = parseStoryboard(data.storyboard)
     if (!sb.ok) return setError('Storyboard materi tidak valid.')
     run.current++
@@ -98,6 +102,7 @@ function Home() {
       const r = data.scenes?.[i] ? parseScene(data.scenes[i]) : null
       return r?.ok ? r.scene : { error: 'scene ini tidak tersedia di materi' }
     }))
+    setPrerecorded(audio)
     setIndex(0)
   }
 
@@ -134,6 +139,7 @@ function Home() {
         ) : (
           <>
             <LessonPlayer
+              prerecorded={prerecorded}
               storyboard={storyboard}
               scenes={scenes}
               index={index}

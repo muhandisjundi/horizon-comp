@@ -40,9 +40,10 @@ function rateLimited(ip, limit) {
 /**
  * Membungkus handler endpoint: CORS, preflight, rate limit, dan penanganan error.
  * @param {(request: Request, cfg: object) => Promise<Response>} handler
- * @param {{rateLimit?: boolean}} [opts]
+ * @param {{rateLimit?: boolean, bucket?: string, limit?: (cfg: object) => number}} [opts]
+ *   bucket/limit: kuota terpisah per jenis endpoint (mis. suara jauh lebih sering dipanggil).
  */
-export function withApi(handler, { rateLimit = true } = {}) {
+export function withApi(handler, { rateLimit = true, bucket = 'umum', limit } = {}) {
   const handle = async (request) => {
     let cfg
     try {
@@ -58,7 +59,7 @@ export function withApi(handler, { rateLimit = true } = {}) {
     }
     if (rateLimit) {
       const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'lokal'
-      if (rateLimited(ip, cfg.rateLimitPerHour)) {
+      if (rateLimited(`${bucket}:${ip}`, limit ? limit(cfg) : cfg.rateLimitPerHour)) {
         return json({ error: 'Terlalu banyak permintaan. Coba lagi nanti.' }, 429, cors)
       }
     }

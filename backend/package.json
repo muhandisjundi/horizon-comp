@@ -12,7 +12,8 @@
     "check": "node --env-file-if-exists=.env scripts/check-config.js",
     "models": "node --env-file-if-exists=.env scripts/list-models.js",
     "try:animator": "node --env-file-if-exists=.env scripts/try-animator.js",
-    "try:sutradara": "node --env-file-if-exists=.env scripts/try-sutradara.js"
+    "try:sutradara": "node --env-file-if-exists=.env scripts/try-sutradara.js",
+    "demo-audio": "node --env-file-if-exists=.env scripts/make-demo-audio.js"
   },
   "dependencies": {
     "@horizon/shared": "*",

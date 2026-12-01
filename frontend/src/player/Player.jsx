@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ARM_POINT, ARM_REST, boardInitialState, MASCOT_ID, MASCOT_NAME, MASCOT_TAG } from '../library'
 import { ProgressBar } from './ProgressBar'
-import { speak, stopSpeech } from './speech'
+import { audioKey, playAudioUrl, prefetchCloud, speak, speakCloud, stopSpeech } from './speech'
 import { Stage } from './Stage'
 import { useAnimatedNumber } from './useAnimatedNumber'
 
@@ -85,10 +85,29 @@ export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onCompl
       return
     }
     speaking.current = true
-    speak(l.text, { ...v, rate: speed }, () => {
+    const done = () => {
       speaking.current = false
       advanceRef.current()
-    })
+    }
+    // Suara browser (cadangan); tanpa suara browser → biarkan jam biasa yang melanjutkan.
+    const browser = () => {
+      if (v.voice) speak(l.text, { ...v, rate: speed }, done)
+      else speaking.current = false
+    }
+    // Materi demo: audio sudah dibuat sebelumnya → putar berkasnya, tanpa API.
+    const pre = voice.prerecorded?.[audioKey(v.role, l.text)]
+    if (pre) {
+      playAudioUrl(pre, speed, done, browser)
+      return
+    }
+    if (voice.cloud) {
+      speakCloud(l.text, v.role, speed, done, () => {
+        voice.onCloudFail?.() // kuota habis/gangguan → sisa materi pakai suara browser
+        browser()
+      })
+      const next = lines[i + 1]
+      if (next && voice.map[next.who]) prefetchCloud(next.text, voice.map[next.who].role)
+    } else browser()
   }
 
   // ---------- Aksi ----------
@@ -344,7 +363,7 @@ export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onCompl
         <div className="min-w-0 flex-1 truncate px-1.5 text-[13px] text-sand">
           <b className="text-white">{label}</b> · {status}
         </div>
-        {voice?.supported && voice.voices.length > 1 && voice.enabled && (
+        {voice && (voice.voices.length > 1 || voice.cloudAvailable) && voice.enabled && (
           <select
             value={voice.preferred ?? ''}
             onChange={(e) => voice.onPreferred(e.target.value || null)}
@@ -352,7 +371,8 @@ export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onCompl
             title="Suara Profesor Juna"
             className="hidden max-w-[150px] flex-none rounded-full border border-[#4A3E31] bg-frame px-2 py-1.5 text-xs text-cream sm:block"
           >
-            <option value="">Suara: otomatis</option>
+            <option value="">{voice.cloudAvailable ? "ElevenLabs (natural)" : "Suara: otomatis"}</option>
+            {voice.cloudAvailable && voice.voices.length > 0 && <option value="__browser">Suara browser: otomatis</option>}
             {voice.voices.map((v) => (
               <option key={v.name} value={v.name}>
                 {v.name.replace(/^Microsoft |^Google /, '').replace(/ Online \(Natural\).*| - Indonesian.*/, '')}
@@ -360,18 +380,18 @@ export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onCompl
             ))}
           </select>
         )}
-        {voice?.supported && (
+        {voice && (voice.supported || voice.cloudAvailable) && (
           <button
             type="button"
             onClick={voice.onToggle}
-            disabled={!voice.voices.length}
+            disabled={!voice.available}
             aria-label={voice.enabled ? 'Matikan suara' : 'Nyalakan suara'}
-            title={!voice.voices.length ? 'Browser ini belum punya suara bahasa Indonesia' : voice.enabled ? 'Matikan suara' : 'Nyalakan suara'}
+            title={!voice.available ? 'Browser ini belum punya suara bahasa Indonesia' : voice.enabled ? 'Matikan suara' : 'Nyalakan suara'}
             className="grid h-[34px] w-[34px] flex-none place-items-center rounded-full border border-[#4A3E31] text-cream disabled:opacity-40"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor" />
-              {voice.enabled && voice.voices.length ? <path d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.5 6.5 0 0 1 0 9" /> : <path d="M11 6l4 4M15 6l-4 4" />}
+              {voice.enabled && voice.available ? <path d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.5 6.5 0 0 1 0 9" /> : <path d="M11 6l4 4M15 6l-4 4" />}
             </svg>
           </button>
         )}

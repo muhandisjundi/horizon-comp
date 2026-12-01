@@ -36,22 +36,75 @@ function filterId(list) {
  * @param {Array} extras                    tokoh tambahan (untuk menebak suara perempuan dari rambut panjang)
  * @param {string} mascotId
  */
-export function makeVoiceMap(voices, preferred, extras, mascotId) {
-  if (!voices.length) return null
+export function makeVoiceMap(voices, preferred, extras, mascotId, cloud = false) {
+  if (!voices.length && !cloud) return null
   const male = voices.find((v) => MALE.test(v.name))
   const female = voices.find((v) => FEMALE.test(v.name) && !MALE.test(v.name))
   const mascotVoice = voices.find((v) => v.name === preferred) ?? male ?? voices[0]
-  const map = { [mascotId]: { voice: mascotVoice, pitch: 0.95 } }
+  // role = peran suara ElevenLabs (mascot/male/female); voice/pitch = suara browser (cadangan).
+  const map = { [mascotId]: { role: 'mascot', voice: mascotVoice, pitch: 0.95 } }
   extras.forEach((x, i) => {
     const wantsFemale = x.fig?.hair?.style === 'long'
     const pick = (wantsFemale ? female : male) ?? voices.find((v) => v !== mascotVoice) ?? mascotVoice
     // Bila suaranya sama dengan maskot, bedakan lewat nada.
-    map[x.id] = { voice: pick, pitch: pick === mascotVoice ? 1.25 + i * 0.1 : 1.05 }
+    map[x.id] = { role: wantsFemale ? 'female' : 'male', voice: pick, pitch: pick === mascotVoice ? 1.25 + i * 0.1 : 1.05 }
   })
   return map
 }
 
 let token = 0
+let audio = null
+
+// ---------- Suara ElevenLabs lewat backend (/api/tts) ----------
+const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
+const ttsUrl = (text, role) => `${API_BASE}/api/tts?role=${role}&text=${encodeURIComponent(text)}`
+
+/** Apakah server punya suara ElevenLabs (tanpa memakai kredit). */
+export async function checkCloudVoice() {
+  try {
+    const r = await fetch(`${API_BASE}/api/health`)
+    return !!(await r.json()).keys?.elevenlabs
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Memutar suara ElevenLabs untuk satu baris. `onEnd` saat selesai; `onFail` bila audio
+ * tidak bisa dimuat/diputar (mis. kuota habis) — pemanggil lalu memakai suara browser.
+ */
+export function speakCloud(text, role, rate, onEnd, onFail) {
+  playAudioUrl(ttsUrl(text, role), rate, onEnd, onFail)
+}
+
+/** Kunci peta audio demo — HARUS sama dengan backend/scripts/make-demo-audio.js. */
+export const audioKey = (role, text) => `${role}|${text}`
+
+/** Memutar berkas audio (audio demo yang sudah dibuat atau /api/tts). */
+export function playAudioUrl(url, rate, onEnd, onFail) {
+  const my = ++token
+  stopAudio()
+  if (SPEECH_SUPPORTED) synth.cancel()
+  const a = new Audio(url)
+  audio = a
+  a.playbackRate = Math.min(2, Math.max(0.5, rate))
+  a.onended = () => my === token && onEnd?.()
+  a.onerror = () => my === token && onFail?.()
+  a.play().catch(() => my === token && onFail?.())
+}
+
+/** Unduh audio baris berikutnya lebih dulu (tersimpan di cache browser) agar tidak ada jeda. */
+export function prefetchCloud(text, role) {
+  fetch(ttsUrl(text, role)).catch(() => {})
+}
+
+function stopAudio() {
+  if (audio) {
+    audio.onended = audio.onerror = null
+    audio.pause()
+    audio = null
+  }
+}
 
 /**
  * Membacakan teks. `onEnd` dipanggil sekali saat selesai (atau gagal), dan TIDAK dipanggil
@@ -60,6 +113,7 @@ let token = 0
 export function speak(text, { voice, pitch = 1, rate = 1 }, onEnd) {
   if (!SPEECH_SUPPORTED) return
   const my = ++token
+  stopAudio()
   synth.cancel()
   const u = new SpeechSynthesisUtterance(text)
   u.voice = voice
@@ -75,9 +129,9 @@ export function speak(text, { voice, pitch = 1, rate = 1 }, onEnd) {
 }
 
 export function stopSpeech() {
-  if (!SPEECH_SUPPORTED) return
   token++
-  synth.cancel()
+  stopAudio()
+  if (SPEECH_SUPPORTED) synth.cancel()
 }
 
 /** Pengaturan suara yang diingat browser (aman bila localStorage tidak tersedia). */

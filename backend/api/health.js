@@ -10,7 +10,7 @@ const api = withApi(
         sutradara: cfg.agents.sutradara.map((r) => `${r.provider}:${r.model}`),
         animator: cfg.agents.animator.map((r) => `${r.provider}:${r.model}`),
       },
-      keys: { claude: Boolean(cfg.keys.claude), gemini: Boolean(cfg.keys.gemini) },
+      keys: Object.fromEntries(Object.entries(cfg.keys).map(([k, v]) => [k, Boolean(v)])),
     }),
   { rateLimit: false },
 )

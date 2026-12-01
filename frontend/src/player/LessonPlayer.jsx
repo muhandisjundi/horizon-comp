@@ -1,9 +1,9 @@
 // Pemutar MATERI: memutar semua scene berurutan dengan transisi dari storyboard.
 // Scene bisa masih dibuat (null), gagal ({error}), atau siap (objek scene).
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { MASCOT_ID } from '../library'
 import { Player } from './Player'
-import { loadVoiceSettings, makeVoiceMap, saveVoiceSettings, SPEECH_SUPPORTED, useIndonesianVoices } from './speech'
+import { checkCloudVoice, loadVoiceSettings, makeVoiceMap, saveVoiceSettings, SPEECH_SUPPORTED, useIndonesianVoices } from './speech'
 
 function Waiting({ title, children }) {
   return (
@@ -25,8 +25,9 @@ function Waiting({ title, children }) {
  * @param {Function} p.onIndex        pindah scene
  * @param {Function} p.onRetry        coba buat ulang scene yang gagal
  * @param {Function} p.onFinished     dipanggil setelah scene terakhir selesai
+ * @param {object|null} [p.prerecorded] audio materi demo yang sudah dibuat
  */
-export function LessonPlayer({ storyboard, scenes, index, onIndex, onRetry, onFinished }) {
+export function LessonPlayer({ storyboard, scenes, index, onIndex, onRetry, onFinished, prerecorded = null }) {
   const [speed, setSpeed] = useState(1)
   const [autoPlay, setAutoPlay] = useState(false)
   const [enter, setEnter] = useState(null)
@@ -40,13 +41,25 @@ export function LessonPlayer({ storyboard, scenes, index, onIndex, onRetry, onFi
       saveVoiceSettings(next)
       return next
     })
+  // ElevenLabs (lewat backend) dipakai bila tersedia & pengguna tidak memilih suara browser.
+  const [cloudOk, setCloudOk] = useState(false)
+  useEffect(() => {
+    checkCloudVoice().then(setCloudOk)
+  }, [])
+  const cloud = cloudOk && !voiceSettings.preferred
   const voiceMap = useMemo(
-    () => makeVoiceMap(voices, voiceSettings.preferred, storyboard.cast, MASCOT_ID),
-    [voices, voiceSettings.preferred, storyboard.cast],
+    () => makeVoiceMap(voices, voiceSettings.preferred, storyboard.cast, MASCOT_ID, cloudOk || !!prerecorded),
+    [voices, voiceSettings.preferred, storyboard.cast, cloudOk, prerecorded],
   )
   const voice = {
     supported: SPEECH_SUPPORTED,
     voices,
+    cloud,
+    cloudAvailable: cloudOk,
+    available: voices.length > 0 || cloudOk || !!prerecorded,
+    // Audio demo yang sudah dibuat (peta "peran|teks" → URL); null untuk unggahan asli.
+    prerecorded,
+    onCloudFail: () => setCloudOk(false),
     enabled: voiceSettings.enabled && !!voiceMap,
     map: voiceMap,
     preferred: voiceSettings.preferred,
