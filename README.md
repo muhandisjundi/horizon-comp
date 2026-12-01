@@ -1,6 +1,6 @@
-# Profesor Juna
+# Study With Juna
 
-Profesor Juna mengubah materi pelajaran dalam bentuk PDF menjadi video belajar animasi 2D yang interaktif dan bisa ditonton langsung di browser.
+Study With Juna mengubah materi pelajaran dalam bentuk PDF menjadi video belajar animasi 2D yang interaktif dan bisa ditonton langsung di browser.
 
 Karya ini dibuat untuk lomba Web Development Horizon 2026 dengan fokus SDG 4 (Pendidikan Berkualitas), pada sub-tema platform pembelajaran digital interaktif lewat visualisasi dan simulasi.
 

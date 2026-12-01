@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/storyboard.js": { "maxDuration": 300 },
+    "api/scene.js": { "maxDuration": 300 },
+    "api/tts.js": { "maxDuration": 60 },
+    "api/health.js": { "maxDuration": 10 }
+  }
+}
