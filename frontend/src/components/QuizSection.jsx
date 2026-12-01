@@ -85,10 +85,11 @@ export function QuizSection({ storyboard, scenes }) {
   const firstTry = Object.values(results).filter(Boolean).length
 
   return (
-    <section id="kuis" className="mt-4 rounded-[14px] border border-line bg-paper px-[18px] py-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="m-0 text-lg font-extrabold">
-          Kuis <span className="text-sm font-semibold text-muted">(opsional)</span>
+    <section id="kuis" className="mt-4 rounded-[18px] border-2 border-ink bg-paper px-5 py-6 shadow-[5px_5px_0_#2B2118] sm:px-8 sm:py-8">
+      <span className="inline-block rounded-full border-2 border-ink bg-ink px-3 py-1 text-xs font-bold text-cream">✍️ Uji pemahaman · opsional</span>
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="m-0 text-[clamp(28px,4.2vw,44px)] font-extrabold leading-tight">
+          <span className="bg-[linear-gradient(transparent_62%,#F2B134_62%,#F2B134_92%,transparent_92%)] px-1">Kuis</span>
         </h2>
         {done > 0 && (
           <p className="m-0 text-[13px] text-muted">
@@ -96,7 +97,7 @@ export function QuizSection({ storyboard, scenes }) {
           </p>
         )}
       </div>
-      <p className="mb-3 mt-1 text-[13px] text-muted">Uji pemahamanmu setelah menonton. Boleh dilewati.</p>
+      <p className="mb-4 mt-2 text-[15px] text-muted">Uji pemahamanmu setelah menonton. Boleh dilewati.</p>
       <ol className="m-0 grid list-none gap-3 p-0">
         {items.map((it, i) => (
           <Question key={`${it.from}|${it.q}`} n={i + 1} item={it} onResult={(ok) => setResults((r) => ({ ...r, [`${it.from}|${it.q}`]: ok }))} />
