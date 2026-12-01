@@ -76,17 +76,27 @@ function Home() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  /** Hanya saat pengembangan: muat hasil uji backend (.out/*.json) tanpa memanggil API. */
-  const loadDevLesson = (data, name) => {
+  /** Materi demo: hasil AI yang sudah jadi, diputar tanpa memanggil backend/AI. */
+  const loadDemo = async (demo) => {
+    try {
+      const data = (await demo.load()).default
+      loadLesson(data, data.file?.name ?? demo.title)
+    } catch {
+      setError('Materi demo gagal dimuat.')
+    }
+  }
+
+  /** Memuat materi yang sudah jadi ({storyboard, scenes}) — dipakai demo & alat uji dev. */
+  const loadLesson = (data, name) => {
     const sb = parseStoryboard(data.storyboard)
-    if (!sb.ok) return setError('Storyboard di berkas uji tidak valid.')
+    if (!sb.ok) return setError('Storyboard materi tidak valid.')
     run.current++
     setFile({ name, size: 0 })
     setError(null)
     setStoryboard(sb.storyboard)
     setScenes(sb.storyboard.scenes.map((_, i) => {
       const r = data.scenes?.[i] ? parseScene(data.scenes[i]) : null
-      return r?.ok ? r.scene : { error: 'tidak ada di berkas uji' }
+      return r?.ok ? r.scene : { error: 'scene ini tidak tersedia di materi' }
     }))
     setIndex(0)
   }
@@ -111,7 +121,14 @@ function Home() {
           <section className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-[#EAF6FA] shadow-[0_18px_40px_-20px_rgba(43,33,24,.5)] sm:aspect-video">
             <HeroPreview />
             <div className="absolute inset-0 flex items-center justify-center bg-ink/10">
-              <UploadCard busy={!!status} status={status} error={error} onFile={start} onDevLesson={import.meta.env.DEV ? loadDevLesson : undefined} />
+              <UploadCard
+                busy={!!status}
+                status={status}
+                error={error}
+                onFile={start}
+                onDemo={loadDemo}
+                onDevLesson={import.meta.env.DEV ? loadLesson : undefined}
+              />
             </div>
           </section>
         ) : (

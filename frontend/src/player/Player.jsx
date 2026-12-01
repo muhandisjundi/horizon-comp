@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ARM_POINT, ARM_REST, boardInitialState, MASCOT_ID, MASCOT_NAME, MASCOT_TAG } from '../library'
 import { ProgressBar } from './ProgressBar'
+import { speak, stopSpeech } from './speech'
 import { Stage } from './Stage'
 import { useAnimatedNumber } from './useAnimatedNumber'
 
@@ -43,8 +44,9 @@ const PauseIcon = () => (
  * @param {string} p.label         mis. "Scene 2 / 7 · Penguapan"
  * @param {string} p.nextLabel     teks tombol lanjut
  * @param {Function} [p.onPrev]    ke scene sebelumnya (opsional)
+ * @param {object} [p.voice]        suara dialog: {enabled, map, supported, voices, preferred, onToggle, onPreferred}
  */
-export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onComplete, label, nextLabel, onPrev }) {
+export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onComplete, label, nextLabel, onPrev, voice }) {
   const { lines, extras } = scene
   const init = boardInitialState(scene.board)
 
@@ -70,6 +72,24 @@ export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onCompl
   const clock = useRef({ elapsed: 0, dur: 1 })
   const mascotRef = useRef(null)
   const stageBoxRef = useRef(null)
+  // true = sedang menunggu suara baris ini selesai (pindah baris dipicu oleh suara, bukan jam).
+  const speaking = useRef(false)
+  const advanceRef = useRef(() => {})
+
+  /** Bacakan baris i bila suara aktif; selesai → lanjut ke baris berikutnya. */
+  const speakLine = (i) => {
+    const l = lines[i]
+    const v = voice?.enabled ? voice.map?.[l.who] : null
+    if (!v) {
+      speaking.current = false
+      return
+    }
+    speaking.current = true
+    speak(l.text, { ...v, rate: speed }, () => {
+      speaking.current = false
+      advanceRef.current()
+    })
+  }
 
   // ---------- Aksi ----------
   const hop = () =>
@@ -109,6 +129,7 @@ export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onCompl
     setPhase('lines')
     setExprs((prev) => withLine(baseExprs ?? prev, l))
     applyOps(l.act, false)
+    speakLine(i)
   }
 
   /** Lompat ke baris i: ulang semua aksi sebelumnya secara instan. */
@@ -122,6 +143,8 @@ export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onCompl
   }
 
   const explore = () => {
+    stopSpeech()
+    speaking.current = false
     setPhase('explore')
     setBoardVisible(true)
   }
@@ -143,14 +166,23 @@ export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onCompl
   // ---------- Jam pemutar ----------
   const tick = useRef(() => {})
   useEffect(() => {
+    const advance = () => {
+      if (idx < lines.length - 1) startLine(idx + 1)
+      else explore()
+    }
+    advanceRef.current = advance
     tick.current = (dt) => {
       if (!playing || phase !== 'lines') return
       clock.current.elapsed += dt * speed
-      if (clock.current.elapsed >= clock.current.dur) {
-        clock.current.elapsed = -Infinity // cegah pemicu ganda sebelum render berikutnya
-        if (idx < lines.length - 1) startLine(idx + 1)
-        else explore()
-      }
+      if (speaking.current) {
+        // Pindah baris menunggu suara selesai. Pengaman: bila browser tidak pernah
+        // mengabarkan suara selesai, lanjutkan setelah jauh melewati perkiraan waktu.
+        if (clock.current.elapsed < clock.current.dur * 2.5 + 3000) return
+        stopSpeech()
+        speaking.current = false
+      } else if (clock.current.elapsed < clock.current.dur) return
+      clock.current.elapsed = -Infinity // cegah pemicu ganda sebelum render berikutnya
+      advance()
     }
   })
   useEffect(() => {
@@ -178,7 +210,32 @@ export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onCompl
     if (autoPlay) beginRef.current()
   }, [autoPlay, enter])
 
-  const togglePlay = () => (started ? setPlaying((p) => !p) : begin())
+  const togglePlay = () => {
+    if (!started) return begin()
+    if (playing) {
+      // Jeda: hentikan suara; saat lanjut, baris yang sama dibacakan ulang dari awal.
+      stopSpeech()
+      speaking.current = false
+      setPlaying(false)
+    } else {
+      setPlaying(true)
+      if (phase === 'lines') {
+        clock.current.elapsed = 0
+        speakLine(idx)
+      }
+    }
+  }
+
+  // Suara dimatikan di tengah baris → hentikan; jam biasa melanjutkan.
+  useEffect(() => {
+    if (!voice?.enabled) {
+      stopSpeech()
+      speaking.current = false
+    }
+  }, [voice?.enabled])
+
+  // Berhenti bicara saat scene diganti / pemutar ditutup.
+  useEffect(() => () => stopSpeech(), [])
 
   // Spasi = putar/jeda.
   const toggleRef = useRef(togglePlay)
@@ -287,6 +344,37 @@ export function Player({ scene, autoPlay = false, enter, speed, onSpeed, onCompl
         <div className="min-w-0 flex-1 truncate px-1.5 text-[13px] text-sand">
           <b className="text-white">{label}</b> · {status}
         </div>
+        {voice?.supported && voice.voices.length > 1 && voice.enabled && (
+          <select
+            value={voice.preferred ?? ''}
+            onChange={(e) => voice.onPreferred(e.target.value || null)}
+            aria-label="Pilih suara Profesor Juna"
+            title="Suara Profesor Juna"
+            className="hidden max-w-[150px] flex-none rounded-full border border-[#4A3E31] bg-frame px-2 py-1.5 text-xs text-cream sm:block"
+          >
+            <option value="">Suara: otomatis</option>
+            {voice.voices.map((v) => (
+              <option key={v.name} value={v.name}>
+                {v.name.replace(/^Microsoft |^Google /, '').replace(/ Online \(Natural\).*| - Indonesian.*/, '')}
+              </option>
+            ))}
+          </select>
+        )}
+        {voice?.supported && (
+          <button
+            type="button"
+            onClick={voice.onToggle}
+            disabled={!voice.voices.length}
+            aria-label={voice.enabled ? 'Matikan suara' : 'Nyalakan suara'}
+            title={!voice.voices.length ? 'Browser ini belum punya suara bahasa Indonesia' : voice.enabled ? 'Matikan suara' : 'Nyalakan suara'}
+            className="grid h-[34px] w-[34px] flex-none place-items-center rounded-full border border-[#4A3E31] text-cream disabled:opacity-40"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor" />
+              {voice.enabled && voice.voices.length ? <path d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.5 6.5 0 0 1 0 9" /> : <path d="M11 6l4 4M15 6l-4 4" />}
+            </svg>
+          </button>
+        )}
         <button
           type="button"
           onClick={() => onSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])}

@@ -38,7 +38,7 @@ Referensi gaya: Reel Skill (maskot tetap + panggung berganti), Ferron Labs (graf
 - **Workflow disimpan sebagai kode di repo** (bukan n8n/Make): juri harus bisa melihat kodenya dan tidak boleh ada layanan pihak ketiga yang bisa mati saat penilaian. Endpoint serverless: `/api/storyboard`, `/api/scene`, `/api/tts`. Urutan panggilan diatur frontend sehingga tiap fungsi berumur pendek (aman dari batas waktu serverless); Agent 1 memakai streaming.
 - **Backend: JavaScript** (Node), agar skema zod dan katalog aset dipakai bersama frontend dan backend.
 - **API key hanya di sisi server** (environment variable di Vercel: `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`), beri rate limit.
-- **Suara: ElevenLabs direncanakan**, dengan fallback Web Speech API.
+- **Suara: Web Speech API sudah dipasang (1 Des 2026)** — `frontend/src/player/speech.js`: suara bahasa Indonesia bawaan browser (Edge: Ardi/Gadis, Chrome: Google), pemutar menunggu suara selesai sebelum pindah baris, tombol on/off + pilihan suara (diingat di localStorage), tanpa suara Indonesia → pemutar tetap jalan tanpa suara. ElevenLabs tetap opsi peningkatan nanti:
   - Free plan: sekitar 10 ribu kredit/bulan (~10 menit TTS), tanpa lisensi komersial dan wajib atribusi; Starter ~$6/bulan memberi lisensi komersial dan 30 ribu kredit.
   - Rencana: audio materi demo di-pre-generate; unggahan pengguna pakai ElevenLabs bila kuota ada, otomatis jatuh ke Web Speech bila habis/gagal; cache audio per kalimat.
   - **Dukungan TTS bahasa Indonesia belum diverifikasi.**

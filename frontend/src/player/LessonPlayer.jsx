@@ -1,7 +1,9 @@
 // Pemutar MATERI: memutar semua scene berurutan dengan transisi dari storyboard.
 // Scene bisa masih dibuat (null), gagal ({error}), atau siap (objek scene).
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { MASCOT_ID } from '../library'
 import { Player } from './Player'
+import { loadVoiceSettings, makeVoiceMap, saveVoiceSettings, SPEECH_SUPPORTED, useIndonesianVoices } from './speech'
 
 function Waiting({ title, children }) {
   return (
@@ -28,6 +30,29 @@ export function LessonPlayer({ storyboard, scenes, index, onIndex, onRetry, onFi
   const [speed, setSpeed] = useState(1)
   const [autoPlay, setAutoPlay] = useState(false)
   const [enter, setEnter] = useState(null)
+
+  // Suara dialog (Web Speech). Tokoh tetap sepanjang materi → peta suara dari storyboard.cast.
+  const voices = useIndonesianVoices()
+  const [voiceSettings, setVoiceSettings] = useState(loadVoiceSettings)
+  const updateVoice = (patch) =>
+    setVoiceSettings((s) => {
+      const next = { ...s, ...patch }
+      saveVoiceSettings(next)
+      return next
+    })
+  const voiceMap = useMemo(
+    () => makeVoiceMap(voices, voiceSettings.preferred, storyboard.cast, MASCOT_ID),
+    [voices, voiceSettings.preferred, storyboard.cast],
+  )
+  const voice = {
+    supported: SPEECH_SUPPORTED,
+    voices,
+    enabled: voiceSettings.enabled && !!voiceMap,
+    map: voiceMap,
+    preferred: voiceSettings.preferred,
+    onToggle: () => updateVoice({ enabled: !voiceSettings.enabled }),
+    onPreferred: (name) => updateVoice({ preferred: name }),
+  }
 
   const n = storyboard.scenes.length
   const plan = storyboard.scenes[index]
@@ -84,6 +109,7 @@ export function LessonPlayer({ storyboard, scenes, index, onIndex, onRetry, onFi
       label={`${label} · ${plan.title}`}
       nextLabel={isLast ? 'Selesai ✓' : 'Scene berikutnya ▶'}
       onComplete={goNext}
+      voice={voice}
       onPrev={
         index > 0
           ? () => {

@@ -1,8 +1,36 @@
 // Kartu unggah PDF di tengah pratinjau: seret-lepas atau pilih berkas.
 import { useEffect, useRef, useState } from 'react'
+import { DEMOS } from '../demos'
 import { MAX_PDF_BYTES } from '../lib/api'
 
-export function UploadCard({ busy, status, error, onFile, onDevLesson }) {
+/** Tautan kecil yang membuka daftar materi demo (diputar tanpa memanggil AI). */
+function DemoPicker({ onDemo }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="mt-2">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="text-[13px] font-semibold text-teal underline underline-offset-2">
+        atau coba materi demo {open ? '▴' : '▾'}
+      </button>
+      {open && (
+        <div className="mt-2 flex flex-wrap justify-center gap-2">
+          {DEMOS.map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              onClick={() => onDemo(d)}
+              className="rounded-xl border border-line bg-white px-3 py-2 text-left text-[13px] font-bold leading-tight hover:border-ink"
+            >
+              {d.title}
+              <span className="block text-[11px] font-medium text-muted">{d.subtitle}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function UploadCard({ busy, status, error, onFile, onDevLesson, onDemo }) {
   const inputRef = useRef(null)
   const [drag, setDrag] = useState(false)
   const [localError, setLocalError] = useState(null)
@@ -49,6 +77,7 @@ export function UploadCard({ busy, status, error, onFile, onDevLesson }) {
             + Unggah PDF
           </button>
           <p className="mb-0 mt-2 text-xs text-muted">atau seret berkas ke sini · maks. 4 MB</p>
+          {onDemo && <DemoPicker onDemo={onDemo} />}
           <input ref={inputRef} type="file" accept="application/pdf,.pdf" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
           {shownError && (
             <p role="alert" className="mb-0 mt-3 rounded-lg bg-[#FCEDEA] px-3 py-2 text-[13px] text-[#8A3324]">

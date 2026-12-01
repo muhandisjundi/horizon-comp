@@ -1,0 +1,869 @@
+{
+ "file": {
+  "name": "Demo — Navigasi Antar Layar Android.pdf"
+ },
+ "storyboard": {
+  "lesson": {
+   "title": "Navigasi Antar Layar pada Aplikasi Android",
+   "subject": "Pemrograman Mobile",
+   "level": "kuliah",
+   "summary": "Materi ini membahas konsep navigasi antar layar pada aplikasi Android menggunakan komponen utama seperti Activity, Fragment, dan Navigation Component. Pembelajaran mencakup penerapan Bottom Navigation untuk menu utama serta teknik mengatur back stack menggunakan Kotlin agar riwayat navigasi dan state layar tetap rapi.",
+   "objectives": [
+    "Menjelaskan komponen utama aplikasi Android seperti Activity dan Fragment",
+    "Menerapkan Bottom Navigation untuk navigasi antar tab",
+    "Mengatur back stack dan state menggunakan kode Kotlin"
+   ],
+   "keyConcepts": [
+    "Activity",
+    "Fragment",
+    "Navigation Component",
+    "Bottom Navigation",
+    "Back Stack"
+   ]
+  },
+  "cast": [
+   {
+    "id": "tono",
+    "name": "Tono",
+    "role": "Mahasiswa Pemrograman",
+    "fig": {
+     "skin": "#f5d0b1",
+     "hair": {
+      "style": "short",
+      "color": "#332211"
+     },
+     "hat": "none",
+     "top": "#4488cc",
+     "bottom": "#223344",
+     "item": "none"
+    },
+    "tag": "#aaccff"
+   }
+  ],
+  "scenes": [
+   {
+    "title": "Komponen Aplikasi Android",
+    "concept": "Mengenal Activity, Fragment, Service, Broadcast Receiver, dan Navigation Component.",
+    "sourcePages": [
+     1
+    ],
+    "background": "ruang-kerja",
+    "props": [
+     "laptop",
+     "smartphone"
+    ],
+    "cast": [
+     "tono"
+    ],
+    "metaphor": "Sebuah gedung dengan ruangan-ruangan berbeda yang dihubungkan oleh koridor navigasi.",
+    "board": {
+     "type": "ConceptMap",
+     "idea": "Peta konsep komponen Android: Activity (satu layar penuh), Fragment (bagian layar dapat dipakai ulang), Service, Broadcast Receiver, dan Navigation Controller."
+    },
+    "beats": [
+     "Tono bertanya bagaimana cara aplikasi Android berpindah antar halaman.",
+     "Profesor Juna menjelaskan bahwa aplikasi Android terdiri dari beberapa komponen seperti Activity dan Fragment.",
+     "Navigation Component membantu perpindahan layar dengan bantuan NavController dan back stack."
+    ],
+    "interaction": "Klik pada tiap komponen di papan untuk melihat penjelasan detail fungsinya.",
+    "quiz": {
+     "question": "Komponen Android manakah yang merepresentasikan bagian layar yang dapat dipakai ulang?",
+     "answer": "Fragment",
+     "distractors": [
+      "Activity",
+      "Service",
+      "Broadcast Receiver"
+     ]
+    },
+    "transitionToNext": "fade"
+   },
+   {
+    "title": "Bottom Navigation",
+    "concept": "Membuat dan menghubungkan Bottom Navigation dengan 3 sampai 5 tab.",
+    "sourcePages": [
+     2
+    ],
+    "background": "ruang-kerja",
+    "props": [
+     "smartphone",
+     "monitor"
+    ],
+    "cast": [
+     "tono"
+    ],
+    "metaphor": "Panel tombol menu di bagian bawah dasbor mobil untuk akses cepat.",
+    "board": {
+     "type": "Steps",
+     "idea": "Langkah membuat Bottom Navigation: 1. Tambahkan BottomNavigationView pada layout. 2. Buat file menu (Beranda, Cari, Profil). 3. Hubungkan dengan NavController. 4. Atur opsi navigasi."
+    },
+    "beats": [
+     "Tono ingin membuat menu tab di bagian bawah aplikasi.",
+     "Profesor Juna menunjukkan langkah-langkah membuat Bottom Navigation dari penambahan layout hingga menghubungkannya dengan NavController.",
+     "Tono mencatat tab apa saja yang umum dibuat seperti Beranda, Cari, dan Profil."
+    ],
+    "interaction": "Klik setiap langkah untuk melihat cuplikan implementasi kodenya.",
+    "quiz": {
+     "question": "Berapa jumlah tab yang biasa ditampilkan oleh Bottom Navigation pada umumnya?",
+     "answer": "3 sampai 5 tab",
+     "distractors": [
+      "1 sampai 2 tab",
+      "6 sampai 8 tab",
+      "10 tab"
+     ]
+    },
+    "transitionToNext": "cut"
+   },
+   {
+    "title": "Mengatur Back Stack",
+    "concept": "Menggunakan kode Kotlin untuk mengelola back stack dan mencegah duplikasi layar.",
+    "sourcePages": [
+     3
+    ],
+    "background": "ruang-kerja",
+    "props": [
+     "laptop",
+     "server-rack"
+    ],
+    "cast": [
+     "tono"
+    ],
+    "metaphor": "Tumpukan piring di restoran di mana piring terakhir masuk adalah yang pertama diambil.",
+    "board": {
+     "type": "CodeBlock",
+     "idea": "Contoh kode Kotlin navController.navigate dengan launchSingleTop = true, popUpTo, saveState, dan restoreState."
+    },
+    "beats": [
+     "Tono menyadari layar aplikasi menumpuk ganda saat tombol ditekan berulang kali.",
+     "Profesor Juna menjelaskan fungsi kode launchSingleTop, saveState, dan restoreState dalam Kotlin.",
+     "Tono memahami bagaimana parameter ini menjaga riwayat navigasi dan posisi layar tetap rapi."
+    ],
+    "interaction": "Klik pada baris kode Kotlin untuk melihat fungsi masing-masing parameter.",
+    "quiz": {
+     "question": "Parameter apa yang digunakan untuk mencegah layar yang sama dibuat dua kali?",
+     "answer": "launchSingleTop = true",
+     "distractors": [
+      "saveState = true",
+      "restoreState = true",
+      "popUpTo"
+     ]
+    },
+    "transitionToNext": "fade"
+   },
+   {
+    "title": "Activity vs Fragment",
+    "concept": "Membandingkan karakteristik Activity dan Fragment serta merangkum navigasi aplikasi.",
+    "sourcePages": [
+     4
+    ],
+    "background": "ruang-kerja",
+    "props": [
+     "laptop",
+     "buku-tumpuk"
+    ],
+    "cast": [
+     "tono"
+    ],
+    "metaphor": "Rumah utama (Activity) versus kamar-kamar fleksibel di dalamnya (Fragment).",
+    "board": {
+     "type": "Compare",
+     "idea": "Perbandingan Activity (satu layar penuh, siklus hidup sendiri) dan Fragment (bagian dari layar, siklus hidup mengikuti induk, mudah dipakai ulang)."
+    },
+    "beats": [
+     "Tono bertanya kapan harus menggunakan Activity dan kapan menggunakan Fragment.",
+     "Profesor Juna merangkum perbedaan siklus hidup dan penggunaannya.",
+     "Mereka menyimpulkan pentingnya menggunakan Bottom Navigation dan back stack yang teratur."
+    ],
+    "interaction": "geser perbandingan untuk melihat perbedaan utama antara Activity dan Fragment.",
+    "quiz": {
+     "question": "Manakah pernyataan yang benar mengenai Fragment?",
+     "answer": "Bagian dari layar dengan siklus hidup yang mengikuti Activity induk",
+     "distractors": [
+      "Selalu berdiri sendiri sebagai satu layar penuh",
+      "Tidak dapat dipakai ulang di banyak layar",
+      "Tidak memiliki keterkaitan dengan Activity"
+     ]
+    },
+    "transitionToNext": "fade"
+   }
+  ],
+  "finalQuiz": [
+   {
+    "question": "Apa fungsi utama dari Navigation Component dalam pengembangan Android?",
+    "answer": "Membantu berpindah antar layar dengan NavController",
+    "distractors": [
+     "Mengelola basis data lokal",
+     "Mengirim data jaringan ke server",
+     "Mengatur tampilan animasi warna"
+    ]
+   },
+   {
+    "question": "Apa kegunaan dari saveState dan restoreState saat berpindah tab?",
+    "answer": "Menyimpan posisi layar saat berpindah tab",
+    "distractors": [
+     "Menghapus seluruh riwayat memori",
+     "Membuat Activity baru secara paksa",
+     "Menutup aplikasi secara otomatis"
+    ]
+   },
+   {
+    "question": "Komponen mana yang menyediakan satu layar penuh dengan siklus hidup sendiri?",
+    "answer": "Activity",
+    "distractors": [
+     "Fragment",
+     "BottomNavigationView",
+     "NavController"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "key": "scene-1",
+   "tab": "Scene 1",
+   "sub": "Komponen Aplikasi Android",
+   "background": "ruang-kerja",
+   "props": [
+    {
+     "asset": "laptop",
+     "x": 240,
+     "y": 470,
+     "scale": 1.4
+    },
+    {
+     "asset": "smartphone",
+     "x": 720,
+     "y": 460,
+     "scale": 1.4
+    }
+   ],
+   "extras": [
+    {
+     "id": "tono",
+     "name": "Tono",
+     "x": 850,
+     "y": 428,
+     "scale": 1.18,
+     "expr": "confused",
+     "tag": "#aaccff",
+     "fig": {
+      "skin": "#f5d0b1",
+      "hair": {
+       "style": "short",
+       "color": "#332211"
+      },
+      "hat": "none",
+      "top": "#4488cc",
+      "bottom": "#223344",
+      "item": "none"
+     }
+    }
+   ],
+   "board": {
+    "type": "ConceptMap",
+    "title": "Komponen Android",
+    "center": "Komponen Android",
+    "nodes": [
+     {
+      "label": "Activity",
+      "detail": "Satu layar penuh; mewakili satu halaman aplikasi."
+     },
+     {
+      "label": "Fragment",
+      "detail": "Bagian layar yang bisa dipakai ulang di banyak halaman."
+     },
+     {
+      "label": "Service",
+      "detail": "Berjalan di latar belakang tanpa menampilkan layar."
+     },
+     {
+      "label": "Broadcast Receiver",
+      "detail": "Mendengarkan pesan sistem lalu meresponsnya."
+     },
+     {
+      "label": "NavController",
+      "detail": "Mengelola perpindahan layar dan back stack."
+     }
+    ]
+   },
+   "lines": [
+    {
+     "who": "tono",
+     "expr": "confused",
+     "other": "neutral",
+     "text": "Prof, aku bingung. Bagaimana aplikasi Android berpindah dari satu halaman ke halaman lain?"
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "confused",
+     "text": "Aplikasi Android dibangun dari beberapa komponen, Tono. Aku tampilkan petanya di papan.",
+     "act": [
+      {
+       "op": "showBoard"
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "text": "Bayangkan sebuah gedung: tiap komponen adalah ruangan dengan tugas berbeda.",
+     "act": [
+      {
+       "op": "point"
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "text": "Activity adalah satu layar penuh, seperti satu halaman di gedung itu.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "text": "Fragment adalah bagian layar yang bisa dipakai ulang di banyak halaman.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 1
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "text": "Service berjalan di latar belakang tanpa menampilkan layar.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 2
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "text": "Broadcast Receiver mendengarkan pesan sistem lalu meresponsnya.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 3
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "text": "NavController mengelola perpindahan layar dan back stack.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 4
+      }
+     ]
+    },
+    {
+     "who": "tono",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Jadi komponennya seperti ruangan, dan NavController menghubungkannya. Aku siap lanjut ke Bottom Navigation.",
+     "act": [
+      {
+       "op": "rest"
+      }
+     ]
+    }
+   ],
+   "explore": "Klik tiap komponen di papan untuk membaca fungsinya, lalu lanjutkan.",
+   "quiz": {
+    "q": "Komponen Android manakah yang merepresentasikan bagian layar yang dapat dipakai ulang?",
+    "opts": [
+     "Service",
+     "Fragment",
+     "Activity",
+     "Broadcast Receiver"
+    ],
+    "ans": 1,
+    "ok": "Benar, Fragment adalah bagian layar yang dapat dipakai ulang di banyak halaman.",
+    "no": "Pikirkan komponen yang dirancang sebagai bagian layar dan bisa dipakai berulang."
+   }
+  },
+  {
+   "key": "scene-2",
+   "tab": "Scene 2",
+   "sub": "Bottom Navigation",
+   "background": "ruang-kerja",
+   "props": [
+    {
+     "asset": "smartphone",
+     "x": 250,
+     "y": 470,
+     "scale": 1.5
+    },
+    {
+     "asset": "monitor",
+     "x": 710,
+     "y": 470,
+     "scale": 1.2
+    }
+   ],
+   "extras": [
+    {
+     "id": "tono",
+     "name": "Tono",
+     "x": 840,
+     "y": 428,
+     "scale": 1.18,
+     "expr": "neutral",
+     "tag": "#aaccff",
+     "fig": {
+      "skin": "#f5d0b1",
+      "hair": {
+       "style": "short",
+       "color": "#332211"
+      },
+      "hat": "none",
+      "top": "#4488cc",
+      "bottom": "#223344",
+      "item": "none"
+     }
+    }
+   ],
+   "board": {
+    "type": "Steps",
+    "title": "Membuat Bottom Navigation",
+    "note": "Empat langkah dari layout sampai opsi navigasi.",
+    "steps": [
+     {
+      "label": "Tambahkan BottomNavigationView pada layout",
+      "detail": "Letakkan komponen di bagian bawah layout utama aplikasi."
+     },
+     {
+      "label": "Buat file menu (Beranda, Cari, Profil)",
+      "detail": "Buat file menu dengan item Beranda, Cari, dan Profil."
+     },
+     {
+      "label": "Hubungkan dengan NavController",
+      "detail": "Setel BottomNavigationView agar berpindah layar melalui NavController."
+     },
+     {
+      "label": "Atur opsi navigasi",
+      "detail": "Tentukan opsi navigasi saat tab dipilih."
+     }
+    ]
+   },
+   "lines": [
+    {
+     "who": "tono",
+     "expr": "neutral",
+     "other": "neutral",
+     "text": "Prof, saya ingin membuat menu tab di bagian bawah aplikasi. Bagaimana caranya?"
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "neutral",
+     "text": "Mari kita susun langkahnya. Tambahkan BottomNavigationView pada layout utama, lalu buat file menunya.",
+     "act": [
+      {
+       "op": "showBoard"
+      },
+      {
+       "op": "point"
+      },
+      {
+       "op": "highlight",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "neutral",
+     "text": "Setelah itu hubungkan dengan NavController dan atur opsi navigasi. Anggap saja seperti panel tombol di dasbor mobil.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 2
+      }
+     ]
+    },
+    {
+     "who": "tono",
+     "expr": "think",
+     "other": "neutral",
+     "text": "Jadi alurnya berurutan: layout, file menu, NavController, lalu opsi navigasi."
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "neutral",
+     "text": "Betul. Tab yang umum dibuat misalnya Beranda, Cari, dan Profil. Klik setiap langkah untuk melihat contoh kodenya.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 1
+      }
+     ]
+    },
+    {
+     "who": "tono",
+     "expr": "happy",
+     "other": "neutral",
+     "text": "Oke, saya catat: Beranda, Cari, dan Profil. Langkahnya sudah jelas."
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "neutral",
+     "text": "Nanti kita lanjut mengatur back stack agar riwayat perpindahan layar tetap rapi.",
+     "act": [
+      {
+       "op": "rest"
+      }
+     ]
+    }
+   ],
+   "explore": "Klik setiap langkah untuk melihat cuplikan implementasi kodenya, lalu lanjutkan.",
+   "quiz": {
+    "q": "Berapa jumlah tab yang biasa ditampilkan oleh Bottom Navigation pada umumnya?",
+    "opts": [
+     "1 sampai 2 tab",
+     "10 tab",
+     "3 sampai 5 tab",
+     "6 sampai 8 tab"
+    ],
+    "ans": 2,
+    "ok": "Tepat, Bottom Navigation umumnya menampilkan tiga sampai lima tab agar menu utama tetap ringkas.",
+    "no": "Hitung kisaran jumlah tab yang biasa dipakai pada menu bawah."
+   }
+  },
+  {
+   "key": "scene-3",
+   "tab": "Scene 3",
+   "sub": "Mengatur Back Stack",
+   "background": "ruang-kerja",
+   "props": [
+    {
+     "asset": "laptop",
+     "x": 240,
+     "y": 460,
+     "scale": 1.4
+    },
+    {
+     "asset": "server-rack",
+     "x": 720,
+     "y": 412,
+     "scale": 1
+    }
+   ],
+   "extras": [
+    {
+     "id": "tono",
+     "name": "Tono",
+     "x": 840,
+     "y": 428,
+     "scale": 1.18,
+     "expr": "confused",
+     "tag": "#aaccff",
+     "fig": {
+      "skin": "#f5d0b1",
+      "hair": {
+       "style": "short",
+       "color": "#332211"
+      },
+      "hat": "none",
+      "top": "#4488cc",
+      "bottom": "#223344",
+      "item": "none"
+     }
+    }
+   ],
+   "board": {
+    "type": "CodeBlock",
+    "title": "Mengatur Back Stack Kotlin",
+    "note": "Klik tiap baris kode untuk melihat fungsinya.",
+    "language": "Kotlin",
+    "lines": [
+     {
+      "code": "navController.navigate(route) {",
+      "note": "Memulai proses navigasi ke tujuan baru."
+     },
+     {
+      "code": "  launchSingleTop = true",
+      "note": "Mencegah layar yang sama dibuat dua kali di puncak stack."
+     },
+     {
+      "code": "  popUpTo(startDestinationId) {",
+      "note": "Pop layar hingga ke tujuan awal sebelum berpindah."
+     },
+     {
+      "code": "    saveState = true",
+      "note": "Menyimpan posisi dan isi layar saat ditinggalkan."
+     },
+     {
+      "code": "  }",
+      "note": "Penutup konfigurasi popUpTo."
+     },
+     {
+      "code": "  restoreState = true",
+      "note": "Memulihkan posisi layar saat dibuka kembali."
+     },
+     {
+      "code": "}",
+      "note": "Penutup blok opsi navigasi."
+     }
+    ]
+   },
+   "lines": [
+    {
+     "who": "tono",
+     "expr": "confused",
+     "text": "Prof, saat saya tekan tombol tab berulang kali, layarnya malah menumpuk ganda di back stack!"
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "think",
+     "text": "Itu karena kita perlu mengkonfigurasi navigasi Kotlin agar back stack tetap rapi.",
+     "act": [
+      {
+       "op": "showBoard"
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "think",
+     "other": "neutral",
+     "text": "Parameter launchSingleTop diset true agar layar tidak diduplikasi saat sudah ada di atas stack.",
+     "act": [
+      {
+       "op": "point"
+      },
+      {
+       "op": "highlight",
+       "i": 1
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "surprised",
+     "text": "Lalu saveState dan restoreState digunakan agar posisi dan isi layar sebelumnya tersimpan rapat.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 3
+      }
+     ]
+    },
+    {
+     "who": "tono",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Mirip tumpukan piring restoran ya! Layar lama disimpan dan diambil lagi tanpa bikin piring baru.",
+     "act": [
+      {
+       "op": "hop"
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Tepat sekali! Selanjutnya mari kita bandingkan perbedaan utama antara Activity dan Fragment.",
+     "act": [
+      {
+       "op": "rest"
+      }
+     ]
+    }
+   ],
+   "explore": "Klik setiap baris kode Kotlin pada papan untuk mempelajari fungsi parameter back stack, lalu lanjutkan.",
+   "quiz": {
+    "q": "Parameter apa yang digunakan untuk mencegah layar yang sama dibuat dua kali?",
+    "opts": [
+     "saveState = true",
+     "launchSingleTop = true",
+     "restoreState = true",
+     "popUpTo"
+    ],
+    "ans": 1,
+    "ok": "Benar! launchSingleTop = true memastikan tidak ada duplikasi jika layar tersebut sudah ada di puncak back stack.",
+    "no": "Kurang tepat. Carilah opsi yang mencegah pemuatan ulang instance layar yang sama di puncak stack."
+   }
+  },
+  {
+   "key": "scene-4",
+   "tab": "Scene 4",
+   "sub": "Activity vs Fragment",
+   "background": "ruang-kerja",
+   "props": [
+    {
+     "asset": "meja",
+     "x": 270,
+     "y": 455,
+     "scale": 0.9
+    },
+    {
+     "asset": "laptop",
+     "x": 255,
+     "y": 478,
+     "scale": 1.3
+    },
+    {
+     "asset": "buku-tumpuk",
+     "x": 710,
+     "y": 470,
+     "scale": 1.2
+    }
+   ],
+   "extras": [
+    {
+     "id": "tono",
+     "name": "Tono",
+     "x": 845,
+     "y": 428,
+     "scale": 1.18,
+     "expr": "neutral",
+     "tag": "#aaccff",
+     "fig": {
+      "skin": "#f5d0b1",
+      "hair": {
+       "style": "short",
+       "color": "#332211"
+      },
+      "hat": "none",
+      "top": "#4488cc",
+      "bottom": "#223344",
+      "item": "none"
+     }
+    }
+   ],
+   "board": {
+    "type": "Compare",
+    "title": "Activity vs Fragment",
+    "left": "Activity",
+    "right": "Fragment",
+    "rows": [
+     {
+      "aspect": "Cakupan layar",
+      "left": "Satu layar penuh",
+      "right": "Bagian dari layar"
+     },
+     {
+      "aspect": "Siklus hidup",
+      "left": "Memiliki siklus hidup sendiri",
+      "right": "Mengikuti Activity induk"
+     },
+     {
+      "aspect": "Penggunaan ulang",
+      "left": "Kurang fleksibel",
+      "right": "Mudah dipakai ulang"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "who": "tono",
+     "expr": "neutral",
+     "other": "neutral",
+     "text": "Prof, kapan sebaiknya saya memakai Activity dan kapan memakai Fragment?"
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "neutral",
+     "text": "Activity dipakai saat Anda butuh satu layar penuh dengan siklus hidup sendiri. Fragment adalah bagian dari layar.",
+     "act": [
+      {
+       "op": "showBoard"
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "think",
+     "text": "Karena itu, Activity berdiri sebagai satu layar utuh, sedangkan Fragment menempel di dalam sebuah layar.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "think",
+     "text": "Siklus hidup Fragment mengikuti Activity induk, jadi ia tidak berdiri sendiri.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 1
+      }
+     ]
+    },
+    {
+     "who": "tono",
+     "expr": "think",
+     "other": "happy",
+     "text": "Jadi Activity ibarat rumah utama, sedangkan Fragment seperti kamar-kamar fleksibel di dalamnya?"
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "think",
+     "text": "Betul, dan Fragment mudah dipakai ulang. Gunakan Bottom Navigation serta back stack yang rapi agar perpindahan tetap tertata.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 2
+      }
+     ]
+    },
+    {
+     "who": "tono",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Saya paham. Activity untuk layar penuh, Fragment untuk bagian layar yang dapat dipakai ulang."
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Tepat. Itulah rangkuman navigasi aplikasi Android: pilih komponen sesuai cakupan, lalu atur perpindahan layar dengan baik.",
+     "act": [
+      {
+       "op": "rest"
+      }
+     ]
+    }
+   ],
+   "explore": "Geser perbandingan untuk melihat perbedaan utama antara Activity dan Fragment, lalu lanjutkan.",
+   "quiz": {
+    "q": "Manakah pernyataan yang benar mengenai Fragment?",
+    "opts": [
+     "Selalu berdiri sendiri sebagai satu layar penuh",
+     "Bagian dari layar dengan siklus hidup yang mengikuti Activity induk",
+     "Tidak dapat dipakai ulang di banyak layar",
+     "Tidak memiliki keterkaitan dengan Activity"
+    ],
+    "ans": 1,
+    "ok": "Tepat, Fragment adalah bagian dari layar dan siklus hidupnya mengikuti Activity induk.",
+    "no": "Bandingkan lagi pernyataan Fragment dengan sifat satu layar penuh milik Activity."
+   }
+  }
+ ]
+}

@@ -1,0 +1,1063 @@
+{
+ "file": {
+  "name": "Demo — Siklus Air.pdf"
+ },
+ "storyboard": {
+  "lesson": {
+   "title": "Siklus Air",
+   "subject": "IPA",
+   "level": "SD",
+   "summary": "Air di bumi terus berpindah dalam sebuah siklus: menguap karena panas matahari, mengembun menjadi awan, turun sebagai hujan, lalu mengalir kembali ke laut. Siklus ini menjaga ketersediaan air bersih bagi makhluk hidup.",
+   "objectives": [
+    "Menyebutkan empat tahap siklus air secara berurutan",
+    "Menjelaskan pengaruh suhu terhadap laju penguapan",
+    "Menjelaskan mengapa siklus air penting bagi kehidupan"
+   ],
+   "keyConcepts": [
+    "penguapan",
+    "pengembunan",
+    "presipitasi",
+    "aliran permukaan",
+    "suhu"
+   ]
+  },
+  "cast": [
+   {
+    "id": "dina",
+    "name": "Dina",
+    "role": "siswi yang penasaran dan suka bereksperimen",
+    "fig": {
+     "skin": "#E8BE94",
+     "hair": {
+      "style": "long",
+      "color": "#2B2118"
+     },
+     "hat": "none",
+     "top": "#7BC4A8",
+     "bottom": "#3B4A66",
+     "labcoat": true,
+     "item": "beaker"
+    },
+    "tag": "#8DB7E8"
+   }
+  ],
+  "scenes": [
+   {
+    "title": "Hujan datang dari mana?",
+    "concept": "Air hujan bukan air baru; air yang sama terus berputar dalam siklus air.",
+    "sourcePages": [
+     1
+    ],
+    "background": "alam",
+    "props": [
+     "mountain",
+     "sea",
+     "cloud",
+     "tree"
+    ],
+    "cast": [
+     "dina"
+    ],
+    "metaphor": "Air seperti pelari estafet yang terus berpindah tempat tanpa pernah hilang.",
+    "board": {
+     "type": "FlowChain",
+     "idea": "Gambaran umum empat tahap: penguapan, pengembunan, hujan, aliran."
+    },
+    "beats": [
+     "Dina heran hujan deras turun padahal pagi cerah",
+     "Profesor Juna mengenalkan istilah siklus air",
+     "Papan menunjukkan empat tahap secara singkat"
+    ],
+    "interaction": "Klik tiap tahap di papan untuk membaca penjelasan singkatnya.",
+    "transitionToNext": "pan"
+   },
+   {
+    "title": "Penguapan",
+    "concept": "Panas matahari mengubah air laut, sungai, dan danau menjadi uap air; makin panas, makin cepat menguap.",
+    "sourcePages": [
+     2
+    ],
+    "background": "alam",
+    "props": [
+     "sun",
+     "sea"
+    ],
+    "cast": [
+     "dina"
+    ],
+    "board": {
+     "type": "FlowChain",
+     "idea": "Sorot tahap penguapan; penggeser suhu 10–40 °C mengubah laju penguapan."
+    },
+    "beats": [
+     "Profesor Juna menunjuk matahari yang memanaskan laut",
+     "Dina menebak apa yang terjadi bila suhu naik",
+     "Penggeser suhu dinaikkan dan laju penguapan bertambah"
+    ],
+    "interaction": "Geser suhu dan amati laju penguapan berubah.",
+    "quiz": {
+     "question": "Apa yang terjadi pada laju penguapan bila suhu naik?",
+     "answer": "Makin cepat",
+     "distractors": [
+      "Makin lambat",
+      "Tidak berubah",
+      "Berhenti"
+     ]
+    },
+    "transitionToNext": "zoom"
+   },
+   {
+    "title": "Pengembunan",
+    "concept": "Di ketinggian yang dingin, uap air mendingin dan mengembun menjadi titik air yang membentuk awan.",
+    "sourcePages": [
+     3
+    ],
+    "background": "alam",
+    "props": [
+     "mountain",
+     "cloud"
+    ],
+    "cast": [
+     "dina"
+    ],
+    "metaphor": "Seperti embun di gelas berisi es.",
+    "board": {
+     "type": "FlowChain",
+     "idea": "Sorot tahap pengembunan; jelaskan hubungan suhu dingin dan awan."
+    },
+    "beats": [
+     "Dina bertanya kenapa awan bisa melayang",
+     "Profesor Juna memakai analogi gelas es yang berembun",
+     "Papan menyorot tahap pengembunan"
+    ],
+    "interaction": "Klik tahap pengembunan dan bandingkan dengan tahap penguapan.",
+    "transitionToNext": "fade"
+   },
+   {
+    "title": "Hujan dan aliran",
+    "concept": "Titik air di awan membesar lalu jatuh sebagai hujan, kemudian mengalir di permukaan atau meresap ke tanah kembali ke laut.",
+    "sourcePages": [
+     4
+    ],
+    "background": "alam",
+    "props": [
+     "cloud",
+     "mountain",
+     "tree",
+     "sea"
+    ],
+    "cast": [
+     "dina"
+    ],
+    "board": {
+     "type": "FlowChain",
+     "idea": "Sorot tahap hujan lalu aliran; tunjukkan bahwa siklus kembali ke awal."
+    },
+    "beats": [
+     "Profesor Juna menjelaskan titik air yang makin berat lalu jatuh",
+     "Dina menyadari air hujan mengalir ke sungai lalu ke laut",
+     "Papan menunjukkan siklus kembali ke penguapan"
+    ],
+    "interaction": "Klik tahap hujan dan aliran secara berurutan.",
+    "transitionToNext": "walk"
+   },
+   {
+    "title": "Mengapa siklus air penting?",
+    "concept": "Siklus air terus menyediakan air bersih untuk minum, pertanian, dan makhluk hidup lain.",
+    "sourcePages": [
+     5
+    ],
+    "background": "alam",
+    "props": [
+     "tree",
+     "sun",
+     "sea"
+    ],
+    "cast": [
+     "dina"
+    ],
+    "board": {
+     "type": "FlowChain",
+     "idea": "Rangkuman empat tahap dan manfaat siklus air bagi kehidupan."
+    },
+    "beats": [
+     "Dina bertanya apa jadinya bila siklus air berhenti",
+     "Profesor Juna merangkum empat tahap",
+     "Keduanya menyebut manfaat air bersih sehari-hari"
+    ],
+    "interaction": "Ulangi menekan setiap tahap untuk merangkum siklus."
+   }
+  ],
+  "finalQuiz": [
+   {
+    "question": "Urutan siklus air yang benar adalah…",
+    "answer": "Penguapan, pengembunan, hujan, aliran",
+    "distractors": [
+     "Hujan, penguapan, aliran, pengembunan",
+     "Pengembunan, hujan, penguapan, aliran"
+    ]
+   },
+   {
+    "question": "Awan terbentuk karena…",
+    "answer": "Uap air mengembun di udara yang dingin",
+    "distractors": [
+     "Asap dari pabrik",
+     "Air laut terbang langsung ke langit"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "key": "scene-1",
+   "tab": "Scene 1",
+   "sub": "Hujan datang dari mana?",
+   "source": "skip",
+   "background": "alam",
+   "props": [
+    {
+     "asset": "sea",
+     "x": 480,
+     "y": 424
+    },
+    {
+     "asset": "mountain",
+     "x": 810,
+     "y": 424
+    },
+    {
+     "asset": "cloud",
+     "x": 820,
+     "y": 60
+    },
+    {
+     "asset": "tree",
+     "x": 760,
+     "y": 450
+    }
+   ],
+   "extras": [
+    {
+     "id": "dina",
+     "name": "Dina",
+     "x": 850,
+     "y": 428,
+     "scale": 1.18,
+     "expr": "confused",
+     "tag": "#8DB7E8",
+     "fig": {
+      "skin": "#E8BE94",
+      "hair": {
+       "style": "long",
+       "color": "#2B2118"
+      },
+      "hat": "none",
+      "top": "#7BC4A8",
+      "bottom": "#3B4A66",
+      "labcoat": true,
+      "item": "beaker"
+     }
+    }
+   ],
+   "board": {
+    "type": "FlowChain",
+    "title": "Siklus Air",
+    "note": "Air yang sama terus berputar; klik tiap tahap untuk membaca.",
+    "steps": [
+     {
+      "label": "Penguapan",
+      "detail": "Matahari memanaskan air laut, sungai, dan danau sehingga air berubah menjadi uap."
+     },
+     {
+      "label": "Pengembunan",
+      "detail": "Uap air mendingin di ketinggian dan berkumpul menjadi titik-titik air yang membentuk awan."
+     },
+     {
+      "label": "Hujan",
+      "detail": "Titik air di awan membesar dan jatuh ke bumi sebagai hujan."
+     },
+     {
+      "label": "Aliran",
+      "detail": "Air hujan mengalir di permukaan atau meresap ke tanah, lalu kembali ke laut."
+     }
+    ],
+    "meter": "putaran air",
+    "slider": {
+     "label": "suhu",
+     "min": 10,
+     "max": 40,
+     "start": 25,
+     "unit": "°C"
+    }
+   },
+   "lines": [
+    {
+     "who": "dina",
+     "expr": "confused",
+     "other": "neutral",
+     "text": "Pagi ini cerah sekali, tapi kok hujan turun deras ya? Airnya datang dari mana, Prof?"
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "confused",
+     "text": "Pertanyaan bagus, Dina. Air hujan bukan air baru; ia bagian dari perjalanan yang disebut siklus air.",
+     "act": [
+      {
+       "op": "showBoard"
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "surprised",
+     "other": "neutral",
+     "text": "Siklus air? Jadi air yang sama terus berputar, seperti pelari estafet yang berpindah tempat?"
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "surprised",
+     "text": "Tepat. Air menguap, berkumpul jadi awan, turun sebagai hujan, lalu mengalir kembali. Empat tahap itu terus berulang.",
+     "act": [
+      {
+       "op": "point"
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "think",
+     "other": "happy",
+     "text": "Kalau begitu, air yang tadi turun bisa jadi air laut yang pernah naik ke langit, ya."
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "think",
+     "text": "Betul. Mari kita lihat papan: tahap pertama penguapan, lalu pengembunan, hujan, dan aliran.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Aku mau coba klik tiap tahap supaya lebih paham urutannya."
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "happy",
+     "text": "Silakan. Setelah ini kita mulai dari tahap pertama, penguapan, untuk melihat bagaimana panas matahari mengangkat air.",
+     "act": [
+      {
+       "op": "rest"
+      }
+     ]
+    }
+   ],
+   "explore": "Klik keempat tahap di papan untuk membaca penjelasan singkatnya, lalu lanjutkan.",
+   "quiz": {
+    "q": "Air hujan berasal dari apa?",
+    "opts": [
+     "Air baru yang muncul dari langit",
+     "Air yang sama berputar dalam siklus air",
+     "Air yang langsung jatuh dari awan asap"
+    ],
+    "ans": 1,
+    "ok": "Air hujan adalah air yang sama terus berputar melalui penguapan, pengembunan, hujan, dan aliran.",
+    "no": "Pikirkan kembali: air hujan bukan air baru, melainkan bagian dari perjalanan yang terus berulang."
+   }
+  },
+  {
+   "key": "scene-2",
+   "tab": "Scene 2",
+   "sub": "Penguapan",
+   "background": "alam",
+   "props": [
+    {
+     "asset": "sun",
+     "x": 880,
+     "y": 70,
+     "scale": 1.2
+    },
+    {
+     "asset": "sea",
+     "x": 480,
+     "y": 424
+    },
+    {
+     "asset": "cloud",
+     "x": 780,
+     "y": 80,
+     "scale": 1
+    }
+   ],
+   "extras": [
+    {
+     "id": "dina",
+     "name": "Dina",
+     "x": 840,
+     "y": 428,
+     "scale": 1.18,
+     "expr": "neutral",
+     "tag": "#8DB7E8",
+     "fig": {
+      "skin": "#E8BE94",
+      "hair": {
+       "style": "long",
+       "color": "#2B2118"
+      },
+      "hat": "none",
+      "top": "#7BC4A8",
+      "bottom": "#3B4A66",
+      "labcoat": true,
+      "item": "beaker"
+     }
+    }
+   ],
+   "board": {
+    "type": "FlowChain",
+    "title": "Tahapan siklus air",
+    "note": "Perhatikan laju penguapan saat suhu berubah.",
+    "steps": [
+     {
+      "label": "Penguapan",
+      "detail": "Matahari memanaskan air laut, sungai, dan danau sehingga sebagian air berubah menjadi uap air."
+     },
+     {
+      "label": "Pengembunan",
+      "detail": "Uap air yang naik mendingin di ketinggian lalu mengembun menjadi titik-titik air kecil."
+     },
+     {
+      "label": "Hujan",
+      "detail": "Titik air di awan membesar dan jatuh ke permukaan bumi sebagai hujan."
+     },
+     {
+      "label": "Aliran",
+      "detail": "Air hujan mengalir di permukaan atau meresap ke tanah, lalu kembali ke laut dan sungai."
+     }
+    ],
+    "meter": "laju penguapan",
+    "slider": {
+     "label": "suhu",
+     "min": 10,
+     "max": 40,
+     "start": 20,
+     "unit": "°C"
+    }
+   },
+   "lines": [
+    {
+     "who": "dina",
+     "expr": "confused",
+     "other": "neutral",
+     "text": "Tadi pagi laut tampak tenang. Kalau matahari menyinarinya, airnya mau ke mana?"
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "neutral",
+     "text": "Air itu tidak hilang, Dina. Ia berubah menjadi uap air. Itulah tahap penguapan.",
+     "act": [
+      {
+       "op": "showBoard"
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "think",
+     "text": "Matahari memanaskan permukaan laut. Panas membuat sebagian air berubah menjadi uap yang naik ke udara.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "think",
+     "other": "neutral",
+     "text": "Kalau suhunya dinaikkan, apakah air laut akan menguap lebih cepat?"
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "think",
+     "text": "Kita coba geser penggeser suhunya. Perhatikan meter laju penguapan di papan.",
+     "act": [
+      {
+       "op": "setSlider",
+       "to": 35
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "surprised",
+     "other": "happy",
+     "text": "Wah, meter laju penguapan ikut naik saat suhu digeser ke kanan."
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Benar. Makin panas air, makin cepat ia menguap. Uap itu naik dan mendingin di ketinggian.",
+     "act": [
+      {
+       "op": "hop"
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "happy",
+     "other": "neutral",
+     "text": "Jadi air laut bisa berpindah ke udara. Nanti uap itu jadi awan, ya?"
+    }
+   ],
+   "explore": "Geser penggeser suhu dan amati meter laju penguapan, lalu lanjutkan.",
+   "quiz": {
+    "q": "Apa yang terjadi pada laju penguapan bila suhu naik?",
+    "opts": [
+     "Makin lambat",
+     "Makin cepat",
+     "Tidak berubah",
+     "Berhenti"
+    ],
+    "ans": 1,
+    "ok": "Benar. Suhu yang lebih tinggi membuat air lebih cepat berubah menjadi uap, jadi laju penguapan meningkat.",
+    "no": "Amati lagi meter laju penguapan saat suhu dinaikkan. Apakah nilainya bertambah atau berkurang?"
+   }
+  },
+  {
+   "key": "scene-3",
+   "tab": "Scene 3",
+   "sub": "Pengembunan",
+   "background": "alam",
+   "props": [
+    {
+     "asset": "mountain",
+     "x": 150,
+     "y": 424,
+     "scale": 0.6
+    },
+    {
+     "asset": "cloud",
+     "x": 800,
+     "y": 70,
+     "scale": 0.9
+    },
+    {
+     "asset": "sun",
+     "x": 900,
+     "y": 60,
+     "scale": 0.8
+    },
+    {
+     "asset": "tree",
+     "x": 70,
+     "y": 470,
+     "scale": 0.8
+    }
+   ],
+   "extras": [
+    {
+     "id": "dina",
+     "name": "Dina",
+     "x": 850,
+     "y": 428,
+     "scale": 1.18,
+     "expr": "neutral",
+     "tag": "#8DB7E8",
+     "fig": {
+      "skin": "#E8BE94",
+      "hair": {
+       "style": "long",
+       "color": "#2B2118"
+      },
+      "hat": "none",
+      "top": "#7BC4A8",
+      "bottom": "#3B4A66",
+      "labcoat": true,
+      "item": "beaker"
+     }
+    }
+   ],
+   "board": {
+    "type": "FlowChain",
+    "title": "Pengembunan: uap air menjadi awan",
+    "note": "Dingin di ketinggian membuat uap air mengembun.",
+    "steps": [
+     {
+      "label": "Penguapan",
+      "detail": "Matahari memanaskan air laut, sungai, dan danau sehingga berubah menjadi uap air."
+     },
+     {
+      "label": "Pengembunan",
+      "detail": "Di ketinggian yang dingin, uap air mendingin menjadi titik-titik air yang berkumpul membentuk awan."
+     },
+     {
+      "label": "Hujan",
+      "detail": "Titik air di awan membesar dan menjadi berat, lalu jatuh sebagai hujan."
+     },
+     {
+      "label": "Aliran",
+      "detail": "Air hujan mengalir di permukaan atau meresap, lalu kembali ke laut dan melanjutkan siklus."
+     }
+    ],
+    "meter": "awan terbentuk",
+    "slider": {
+     "label": "Suhu udara",
+     "min": 5,
+     "max": 35,
+     "start": 30,
+     "unit": "°C"
+    }
+   },
+   "lines": [
+    {
+     "who": "dina",
+     "expr": "confused",
+     "other": "neutral",
+     "text": "Profesor Juna, tadi kita membahas air yang menguap. Kenapa awan bisa melayang di langit?"
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "confused",
+     "text": "Awan terbentuk dari uap air yang mendingin di ketinggian. Prosesnya disebut pengembunan.",
+     "act": [
+      {
+       "op": "showBoard"
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "think",
+     "other": "happy",
+     "text": "Jadi uap air tadi berubah lagi? Apa yang membuatnya berubah?"
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "think",
+     "text": "Di ketinggian udara lebih dingin. Uap air mendingin lalu mengembun menjadi titik-titik air kecil yang berkumpul menjadi awan.",
+     "act": [
+      {
+       "op": "point"
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "surprised",
+     "other": "happy",
+     "text": "Seperti gelas berisi es yang berembun di luar, ya? Titik air muncul karena permukaannya dingin."
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "surprised",
+     "text": "Betul. Embun di gelas es dan awan sama-sama terbentuk saat uap air bertemu udara dingin."
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "happy",
+     "text": "Ayo geser suhunya lebih rendah. Saat udara makin dingin, uap air lebih mudah mengembun.",
+     "act": [
+      {
+       "op": "setSlider",
+       "to": 12
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Jadi pengembunan terjadi setelah penguapan, ketika uap air didinginkan. Setelah itu titik air jatuh sebagai hujan, kan?",
+     "act": [
+      {
+       "op": "hop"
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Tepat. Di adegan berikutnya kita akan melihat bagaimana titik air jatuh dan mengalir kembali."
+    }
+   ],
+   "explore": "Geser penggeser suhu dan klik tahap pengembunan, lalu bandingkan dengan tahap penguapan. lanjutkan",
+   "quiz": {
+    "q": "Apa yang terjadi pada uap air saat udara di ketinggian dingin?",
+    "opts": [
+     "Menguap lebih cepat",
+     "Mengembun menjadi titik air",
+     "Langsung menjadi batu",
+     "Hilang dari udara"
+    ],
+    "ans": 1,
+    "ok": "Benar. Uap air yang mendingin mengembun menjadi titik-titik air kecil dan membentuk awan.",
+    "no": "Coba ingat lagi apa yang terjadi ketika uap air bertemu udara dingin di ketinggian."
+   }
+  },
+  {
+   "key": "scene-4",
+   "tab": "Scene 4",
+   "sub": "Hujan dan aliran",
+   "background": "alam",
+   "props": [
+    {
+     "asset": "cloud",
+     "x": 100,
+     "y": 70,
+     "scale": 1
+    },
+    {
+     "asset": "mountain",
+     "x": 120,
+     "y": 424,
+     "scale": 0.6
+    },
+    {
+     "asset": "tree",
+     "x": 195,
+     "y": 450,
+     "scale": 0.8
+    },
+    {
+     "asset": "sea",
+     "x": 480,
+     "y": 424,
+     "scale": 1
+    }
+   ],
+   "extras": [
+    {
+     "id": "dina",
+     "name": "Dina",
+     "x": 840,
+     "y": 428,
+     "scale": 1.18,
+     "expr": "neutral",
+     "tag": "#8DB7E8",
+     "fig": {
+      "skin": "#E8BE94",
+      "hair": {
+       "style": "long",
+       "color": "#2B2118"
+      },
+      "hat": "none",
+      "top": "#7BC4A8",
+      "bottom": "#3B4A66",
+      "labcoat": true,
+      "item": "beaker"
+     }
+    }
+   ],
+   "board": {
+    "type": "FlowChain",
+    "title": "Hujan dan Aliran",
+    "note": "Titik air makin berat, jatuh, lalu mengalir ke laut.",
+    "steps": [
+     {
+      "label": "Penguapan",
+      "detail": "Matahari memanaskan air laut, sungai, dan danau; air berubah menjadi uap air."
+     },
+     {
+      "label": "Pengembunan",
+      "detail": "Uap air naik, mendingin di ketinggian, lalu mengembun menjadi titik air yang membentuk awan."
+     },
+     {
+      "label": "Hujan",
+      "detail": "Titik air di awan makin besar dan berat, lalu jatuh ke bumi sebagai hujan."
+     },
+     {
+      "label": "Aliran",
+      "detail": "Air hujan mengalir di permukaan atau meresap ke tanah, lalu kembali ke laut."
+     }
+    ],
+    "meter": "berat titik air",
+    "slider": {
+     "label": "besar titik air",
+     "min": 1,
+     "max": 5,
+     "start": 2,
+     "unit": "mm"
+    }
+   },
+   "lines": [
+    {
+     "who": "dina",
+     "expr": "neutral",
+     "other": "neutral",
+     "text": "Awan tadi ternyata kumpulan titik air. Tapi kenapa titik airnya bisa turun sebagai hujan?",
+     "act": [
+      {
+       "op": "showBoard"
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "think",
+     "text": "Karena titik-titik air di awan terus berkumpul. Makin banyak, titik airnya makin besar dan berat.",
+     "act": [
+      {
+       "op": "point"
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "surprised",
+     "other": "neutral",
+     "text": "Jadi hujan turun karena titik air di awan sudah terlalu berat?",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 2
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "surprised",
+     "text": "Betul. Saat tak tertahan lagi, titik air itu jatuh ke bumi sebagai hujan."
+    },
+    {
+     "who": "dina",
+     "expr": "think",
+     "other": "neutral",
+     "text": "Air hujan yang jatuh ke gunung dan pohon-pohon itu mau ke mana?"
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "think",
+     "text": "Sebagian mengalir di permukaan tanah menuju sungai, sebagian meresap ke tanah. Lalu semuanya kembali ke laut.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 3
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Berarti air hujan tidak hilang. Ia mengalir ke laut, lalu siklusnya kembali ke penguapan."
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Tepat. Siklus air terus berputar, dan nanti kita lihat mengapa siklus ini penting.",
+     "act": [
+      {
+       "op": "hop"
+      }
+     ]
+    }
+   ],
+   "explore": "Klik tahap hujan lalu aliran untuk melihat air kembali ke laut, lalu lanjutkan.",
+   "quiz": {
+    "q": "Air hujan yang jatuh ke bumi lalu mengalir atau meresap. Ia kembali ke mana?",
+    "opts": [
+     "Matahari",
+     "Laut",
+     "Awan saja"
+    ],
+    "ans": 1,
+    "ok": "Benar. Air kembali ke laut melalui aliran permukaan atau peresapan ke tanah.",
+    "no": "Ingat jalan air setelah hujan jatuh: dari daratan menuju kumpulan air yang luas."
+   }
+  },
+  {
+   "key": "scene-5",
+   "tab": "Scene 5",
+   "sub": "Mengapa siklus air penting?",
+   "background": "alam",
+   "props": [
+    {
+     "asset": "tree",
+     "x": 320,
+     "y": 470
+    },
+    {
+     "asset": "sun",
+     "x": 880,
+     "y": 70
+    },
+    {
+     "asset": "sea",
+     "x": 480,
+     "y": 424
+    }
+   ],
+   "extras": [
+    {
+     "id": "dina",
+     "name": "Dina",
+     "x": 845,
+     "y": 428,
+     "scale": 1.18,
+     "expr": "neutral",
+     "tag": "#8DB7E8",
+     "fig": {
+      "skin": "#E8BE94",
+      "hair": {
+       "style": "long",
+       "color": "#2B2118"
+      },
+      "hat": "none",
+      "top": "#7BC4A8",
+      "bottom": "#3B4A66",
+      "labcoat": true,
+      "item": "beaker"
+     }
+    }
+   ],
+   "board": {
+    "type": "FlowChain",
+    "title": "Mengapa siklus air penting?",
+    "steps": [
+     {
+      "label": "Penguapan",
+      "detail": "Matahari memanaskan air laut, sungai, dan danau sehingga air berubah menjadi uap air."
+     },
+     {
+      "label": "Pengembunan",
+      "detail": "Uap air mendingin di ketinggian dan berkumpul menjadi titik-titik air yang membentuk awan."
+     },
+     {
+      "label": "Hujan",
+      "detail": "Titik air di awan membesar dan jatuh ke bumi sebagai hujan."
+     },
+     {
+      "label": "Aliran",
+      "detail": "Air hujan mengalir di permukaan atau meresap, lalu kembali ke laut dan siklus berulang."
+     }
+    ],
+    "meter": "manfaat air bersih",
+    "slider": {
+     "label": "tahap siklus",
+     "min": 1,
+     "max": 4,
+     "start": 1
+    }
+   },
+   "lines": [
+    {
+     "who": "dina",
+     "expr": "neutral",
+     "text": "Profesor Juna, kalau siklus air berhenti, apakah kita akan kehabisan air bersih?"
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "neutral",
+     "text": "Justru itu. Siklus air membuat air yang sama terus berputar dan tetap tersedia untuk kehidupan.",
+     "act": [
+      {
+       "op": "showBoard"
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "think",
+     "text": "Rangkumannya ada empat tahap: penguapan, pengembunan, hujan, lalu aliran.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "neutral",
+     "other": "neutral",
+     "text": "Air menguap, berkumpul jadi awan, turun sebagai hujan, lalu mengalir kembali ke laut.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 1
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Karena siklus ini, air bersih tersedia untuk minum, pertanian, dan makhluk hidup lain.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 2
+      }
+     ]
+    },
+    {
+     "who": "dina",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Jadi hujan memberi air bersih untuk minum dan pertanian. Tanpa siklus, semua itu bisa terhenti.",
+     "act": [
+      {
+       "op": "highlight",
+       "i": 3
+      }
+     ]
+    },
+    {
+     "who": "juna",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Betul. Air hujan tidak hilang, tetapi kembali lagi untuk kebutuhan makhluk hidup."
+    },
+    {
+     "who": "dina",
+     "expr": "happy",
+     "other": "happy",
+     "text": "Ternyata siklus air menjaga kita tetap punya air bersih setiap hari.",
+     "act": [
+      {
+       "op": "hop"
+      }
+     ]
+    }
+   ],
+   "explore": "Tekan keempat tahap di papan untuk merangkum siklus air, lalu lanjutkan.",
+   "quiz": {
+    "q": "Mengapa siklus air penting bagi kehidupan?",
+    "opts": [
+     "Menyediakan air bersih secara terus-menerus",
+     "Membuat semua sungai mengering",
+     "Menghentikan hujan selamanya"
+    ],
+    "ans": 0,
+    "ok": "Karena siklus air terus menyediakan air bersih untuk minum, pertanian, dan makhluk hidup lain.",
+    "no": "Pikirkan kembali apa yang dibawa hujan ke sawah dan kebutuhan sehari-hari."
+   }
+  }
+ ]
+}

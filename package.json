@@ -12,7 +12,7 @@
     "dev:backend": "npm run dev -w backend",
     "build": "npm run build -w frontend",
     "lint": "npm run lint -w frontend",
-    "test": "node --test \"shared/**/*.test.js\" && node scripts/check-assets.mjs",
+    "test": "node --test \"shared/**/*.test.js\" && node scripts/check-assets.mjs && node scripts/check-demos.mjs",
     "check:assets": "node scripts/check-assets.mjs"
   }
 }
