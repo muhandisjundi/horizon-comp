@@ -13,9 +13,11 @@ export function LessonInfo({ file, storyboard, scenes, index, onIndex, onReset }
             {lesson.subject} · {lesson.level} · {storyboard.scenes.length} scene
           </p>
         </div>
-        <button type="button" onClick={onReset} className="flex-none rounded-xl border border-line bg-white px-3.5 py-2 text-sm font-semibold hover:border-ink">
+        {onReset && (
+          <button type="button" onClick={onReset} className="flex-none rounded-xl border border-line bg-white px-3.5 py-2 text-sm font-semibold hover:border-ink">
           Unggah materi lain
         </button>
+        )}
       </div>
 
       <ol className="mb-0 mt-3 grid list-none gap-1.5 p-0 sm:grid-cols-2">

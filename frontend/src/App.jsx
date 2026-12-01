@@ -1,8 +1,9 @@
 // Halaman utama: unggah PDF → Agent 1 (storyboard) → Agent 2 (scene, scene 1 dulu)
 // → pemutar materi, keterangan berkas, kuis opsional, dan rangkuman.
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { parseScene } from '@horizon/shared/schema/scene'
 import { parseStoryboard } from '@horizon/shared/schema/storyboard'
+import { Brand } from './components/Brand'
 import { DevLibrary } from './components/DevLibrary'
 import { HeroPreview } from './components/HeroPreview'
 import { LessonInfo } from './components/LessonInfo'
@@ -107,55 +108,80 @@ function Home() {
   }
 
   return (
-    <div className="mx-auto max-w-[1040px] px-4 pb-12 pt-5">
-      <header className="mb-3 flex items-center justify-between gap-3">
-        <p className="m-0 text-lg font-extrabold">
-          Profesor Juna
-          <small className="block text-xs font-medium text-muted">Materi PDF jadi video belajar interaktif</small>
-        </p>
-        {storyboard && (
-          <nav className="flex gap-1.5 text-[13px] font-semibold">
-            <a href="#kuis" className="rounded-full border border-line bg-paper px-3 py-1.5 hover:border-ink">Kuis</a>
-            <a href="#rangkuman" className="rounded-full border border-line bg-paper px-3 py-1.5 hover:border-ink">Rangkuman</a>
-          </nav>
-        )}
-      </header>
-
-      <main>
-        {!storyboard ? (
-          <section className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-[#EAF6FA] shadow-[0_18px_40px_-20px_rgba(43,33,24,.5)] sm:aspect-video">
-            <HeroPreview />
-            <div className="absolute inset-0 flex items-center justify-center bg-ink/10">
-              <UploadCard
-                busy={!!status}
-                status={status}
-                error={error}
-                onFile={start}
-                onDemo={loadDemo}
-                onDevLesson={import.meta.env.DEV ? loadLesson : undefined}
+    <main>
+      {!storyboard ? (
+        <HeroPreview>
+          <UploadCard
+            busy={!!status}
+            status={status}
+            error={error}
+            onFile={start}
+            onDemo={loadDemo}
+            onDevLesson={import.meta.env.DEV ? loadLesson : undefined}
+          />
+        </HeroPreview>
+      ) : (
+        <>
+          {/* Section 1 — pemutar, layar penuh berlatar gelap */}
+          <section className="snap-start flex min-h-[100svh] flex-col items-center bg-frame px-4 pb-10 pt-5">
+            <div className="mb-3 flex w-full max-w-[1100px] items-center justify-between gap-3">
+              <Brand dark subtitle={storyboard.lesson.title} />
+              <button type="button" onClick={reset} className="rounded-full border border-[#4A3E31] px-3.5 py-1.5 text-[13px] font-semibold text-cream hover:border-yolk">
+                Unggah materi lain
+              </button>
+            </div>
+            <div className="w-full" style={{ maxWidth: 'min(1100px, calc((100svh - 300px) * 16 / 9))', minWidth: 'min(100%, 560px)' }}>
+              <LessonPlayer
+                prerecorded={prerecorded}
+                storyboard={storyboard}
+                scenes={scenes}
+                index={index}
+                onIndex={setIndex}
+                onRetry={(i) => {
+                  setSceneAt(run.current, i, null)
+                  loadScene(run.current, storyboard, i)
+                }}
+                onFinished={() => document.getElementById('kuis')?.scrollIntoView({ behavior: 'smooth' })}
               />
             </div>
+            <div className="w-full max-w-[1100px]">
+              <LessonInfo file={file} storyboard={storyboard} scenes={scenes} index={index} onIndex={setIndex} />
+            </div>
           </section>
-        ) : (
-          <>
-            <LessonPlayer
-              prerecorded={prerecorded}
-              storyboard={storyboard}
-              scenes={scenes}
-              index={index}
-              onIndex={setIndex}
-              onRetry={(i) => {
-                setSceneAt(run.current, i, null)
-                loadScene(run.current, storyboard, i)
-              }}
-              onFinished={() => document.getElementById('kuis')?.scrollIntoView({ behavior: 'smooth' })}
-            />
-            <LessonInfo file={file} storyboard={storyboard} scenes={scenes} index={index} onIndex={setIndex} onReset={reset} />
-            <QuizSection storyboard={storyboard} scenes={scenes} />
-            <SummarySection storyboard={storyboard} />
-          </>
-        )}
-      </main>
+
+          {/* Section 2 — kuis */}
+          <section className="snap-start flex min-h-[100svh] items-center bg-[#F3E7D0] px-4 py-16">
+            <Reveal className="mx-auto w-full max-w-[920px]">
+              <QuizSection storyboard={storyboard} scenes={scenes} />
+            </Reveal>
+          </section>
+
+          {/* Section 3 — rangkuman */}
+          <section className="snap-start flex min-h-[100svh] items-center bg-bg px-4 py-16">
+            <Reveal className="mx-auto w-full max-w-[920px]">
+              <SummarySection storyboard={storyboard} />
+            </Reveal>
+          </section>
+        </>
+      )}
+    </main>
+  )
+}
+
+/** Konten muncul perlahan (naik + memudar) saat section masuk layar. */
+function Reveal({ className = '', children }) {
+  const ref = useRef(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || shown) return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setShown(true), { threshold: 0.15 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [shown])
+  return (
+    <div ref={ref} className={`${className} transition-all duration-700 ease-out ${shown ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+      {children}
     </div>
   )
 }
