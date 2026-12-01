@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { parseScene } from '@horizon/shared/schema/scene'
 import { parseStoryboard } from '@horizon/shared/schema/storyboard'
+import { Backdrop } from './components/Backdrop'
 import { Brand } from './components/Brand'
 import { DevLibrary } from './components/DevLibrary'
 import { HeroPreview } from './components/HeroPreview'
@@ -122,15 +123,17 @@ function Home() {
         </HeroPreview>
       ) : (
         <>
-          {/* Section 1 — pemutar, layar penuh berlatar gelap */}
-          <section className="snap-start flex min-h-[100svh] flex-col items-center bg-frame px-4 pb-10 pt-5">
-            <div className="mb-3 flex w-full max-w-[1100px] items-center justify-between gap-3">
-              <Brand dark subtitle={storyboard.lesson.title} />
-              <button type="button" onClick={reset} className="rounded-full border border-[#4A3E31] px-3.5 py-1.5 text-[13px] font-semibold text-cream hover:border-yolk">
+          {/* Section 1 — pemutar, layar penuh dengan latar dekoratif terang */}
+          <section className="snap-start relative isolate flex min-h-[100svh] flex-col items-center px-4 pb-10 pt-5">
+            <Backdrop tone="sky" />
+            <div className="w-full" style={{ maxWidth: 'min(1100px, calc((100svh - 300px) * 16 / 9))', minWidth: 'min(100%, 560px)' }}>
+            <div className="mb-3 flex w-full items-center justify-between gap-3">
+              <Brand subtitle={storyboard.lesson.title} />
+              <button type="button" onClick={reset} className="flex-none rounded-full border-2 border-ink bg-paper px-3.5 py-1.5 text-[13px] font-bold text-ink shadow-[3px_3px_0_#2B2118] hover:bg-yolk">
                 Unggah materi lain
               </button>
             </div>
-            <div className="w-full" style={{ maxWidth: 'min(1100px, calc((100svh - 300px) * 16 / 9))', minWidth: 'min(100%, 560px)' }}>
+            <div className="w-full">
               <LessonPlayer
                 prerecorded={prerecorded}
                 storyboard={storyboard}
@@ -144,20 +147,23 @@ function Home() {
                 onFinished={() => document.getElementById('kuis')?.scrollIntoView({ behavior: 'smooth' })}
               />
             </div>
-            <div className="w-full max-w-[1100px]">
+            <div className="w-full">
               <LessonInfo file={file} storyboard={storyboard} scenes={scenes} index={index} onIndex={setIndex} />
+            </div>
             </div>
           </section>
 
           {/* Section 2 — kuis */}
-          <section className="snap-start flex min-h-[100svh] items-center bg-[#F3E7D0] px-4 py-16">
+          <section className="snap-start relative isolate flex min-h-[100svh] items-center px-4 py-16">
+            <Backdrop tone="sand" />
             <Reveal className="mx-auto w-full max-w-[920px]">
               <QuizSection storyboard={storyboard} scenes={scenes} />
             </Reveal>
           </section>
 
           {/* Section 3 — rangkuman */}
-          <section className="snap-start flex min-h-[100svh] items-center bg-bg px-4 py-16">
+          <section className="snap-start relative isolate flex min-h-[100svh] items-center px-4 py-16">
+            <Backdrop tone="mint" />
             <Reveal className="mx-auto w-full max-w-[920px]">
               <SummarySection storyboard={storyboard} />
             </Reveal>
