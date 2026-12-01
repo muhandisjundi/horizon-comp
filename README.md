@@ -35,6 +35,14 @@ Sebagian besar materi belajar dibagikan sebagai PDF atau slide yang padat teks. 
 
 Tombol speaker di pemutar dipakai untuk menyalakan atau mematikan suara.
 
+### Catatan untuk juri
+
+- Untuk melihat hasil akhir dengan cepat, silakan mulai dari "atau coba materi demo". Materi demo sudah diproses sebelumnya, jadi langsung bisa diputar lengkap dengan suara, kuis, dan rangkuman tanpa menunggu AI.
+- Untuk mencoba unggah PDF sendiri, gunakan PDF berbasis teks yang pendek, sekitar 3 sampai 10 halaman dan maksimal 4 MB. PDF hasil pindaian (gambar tanpa teks) kurang cocok.
+- Proses unggahan memakai layanan AI tier gratis (Google Gemini dan OpenRouter) serta ElevenLabs untuk suara. Layanan ini punya kuota dan kadang sedang sibuk, sehingga sesekali pembuatan materi bisa lebih lama atau gagal. Bila itu terjadi, tunggu beberapa menit lalu coba lagi, atau gunakan tombol "Coba lagi" pada scene yang gagal.
+- Bila kuota suara ElevenLabs habis, pemutar otomatis beralih ke suara bawaan browser. Materi tetap bisa diputar, hanya suaranya terdengar lebih kaku.
+- Untuk mencegah penyalahgunaan, server membatasi jumlah permintaan dari satu alamat IP per jam. Bila muncul pesan "Terlalu banyak permintaan", tunggu sebentar lalu coba lagi.
+
 ## Tech stack
 
 | Bagian | Teknologi |
