@@ -21,7 +21,7 @@ export async function generateJson({ apiKey, model, system, userText, pdfBase64,
       authorization: `Bearer ${apiKey}`,
       'content-type': 'application/json',
       // Identitas aplikasi (opsional) untuk dashboard OpenRouter; tanpa data pribadi.
-      'x-title': 'Crack the Egg',
+      'x-title': 'Profesor Juna',
     },
     body: JSON.stringify({
       model,

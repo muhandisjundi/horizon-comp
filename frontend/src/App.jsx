@@ -110,8 +110,8 @@ function Home() {
     <div className="mx-auto max-w-[1040px] px-4 pb-12 pt-5">
       <header className="mb-3 flex items-center justify-between gap-3">
         <p className="m-0 text-lg font-extrabold">
-          Crack the Egg
-          <small className="block text-xs font-medium text-muted">Belajar bersama Profesor Juna</small>
+          Profesor Juna
+          <small className="block text-xs font-medium text-muted">Materi PDF jadi video belajar interaktif</small>
         </p>
         {storyboard && (
           <nav className="flex gap-1.5 text-[13px] font-semibold">

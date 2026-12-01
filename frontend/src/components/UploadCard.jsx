@@ -84,9 +84,6 @@ export function UploadCard({ busy, status, error, onFile, onDevLesson, onDemo })
               {shownError}
             </p>
           )}
-          <p className="mb-0 mt-3 text-[11px] leading-snug text-muted">
-            Isi PDF dikirim ke penyedia AI untuk diproses dan tidak disimpan di server kami.
-          </p>
           {onDevLesson && (
             <label className="mt-2 inline-block cursor-pointer text-[11px] font-semibold text-teal underline">
               (dev) muat hasil uji .json

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Backend pipeline 2 agent (Sutradara + Animator) untuk Crack the Egg",
+  "description": "Backend pipeline 2 agent (Sutradara + Animator) untuk Profesor Juna",
   "engines": {
     "node": ">=22"
   },

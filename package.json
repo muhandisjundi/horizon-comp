@@ -1,7 +1,7 @@
 {
   "name": "horizon",
   "private": true,
-  "description": "Crack the Egg — monorepo: frontend (React), backend (agent AI), shared (skema & katalog)",
+  "description": "Profesor Juna — monorepo: frontend (React), backend (agent AI), shared (skema & katalog)",
   "workspaces": [
     "shared",
     "frontend",
